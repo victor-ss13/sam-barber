@@ -1,0 +1,4457 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "faXut",
+          "x": 0,
+          "y": -260,
+          "name": "Componentes",
+          "gap": 48,
+          "padding": 24,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "wXOwa",
+              "name": "Barber Pole",
+              "reusable": true,
+              "width": 18,
+              "height": 44,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "cornerRadius": [
+                    3,
+                    3,
+                    0,
+                    0
+                  ],
+                  "id": "Dt0dx",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Top Cap",
+                  "fill": "$text",
+                  "width": 18,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "cornerRadius": [
+                    0,
+                    0,
+                    3,
+                    3
+                  ],
+                  "id": "mwEsj",
+                  "x": 0,
+                  "y": 39,
+                  "name": "Bottom Cap",
+                  "fill": "$text",
+                  "width": 18,
+                  "height": 5
+                },
+                {
+                  "type": "frame",
+                  "id": "BQ5Jf",
+                  "x": 2,
+                  "y": 5,
+                  "name": "Stripes",
+                  "clip": true,
+                  "width": 14,
+                  "height": 34,
+                  "fill": "$pole-white",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "NeJJT",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Red Stripes",
+                      "geometry": "M0-18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z",
+                      "viewBox": [
+                        0,
+                        0,
+                        14,
+                        34
+                      ],
+                      "fill": "$pole-red",
+                      "width": 14,
+                      "height": 34
+                    },
+                    {
+                      "type": "path",
+                      "id": "q7K78I",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Blue Stripes",
+                      "geometry": "M0-9l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z m0 18l14-9 0 5-14 9z",
+                      "viewBox": [
+                        0,
+                        0,
+                        14,
+                        34
+                      ],
+                      "fill": "$pole-blue",
+                      "width": 14,
+                      "height": 34
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "z2BO5",
+              "name": "Demo Band",
+              "reusable": true,
+              "width": 390,
+              "fill": "$surface",
+              "padding": [
+                8,
+                24
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "PnRut",
+                  "name": "Demo Text",
+                  "fill": "$muted",
+                  "content": "Site de demonstração. Esta barbearia não existe.",
+                  "lineHeight": 1.4,
+                  "fontFamily": "Barlow",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "COylK",
+              "name": "Header",
+              "reusable": true,
+              "width": 390,
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                12,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "L88rE",
+                  "name": "Brand",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "b1GUH",
+                      "type": "ref",
+                      "ref": "wXOwa",
+                      "name": "Header Pole"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fS9oZ",
+                      "name": "Wordmark",
+                      "fill": "$text",
+                      "content": "SAM Barber",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 28,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "igUOq",
+                  "name": "Site Link",
+                  "height": 48,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ER81X",
+                      "name": "Site Link Text",
+                      "fill": "$text",
+                      "content": "Voltar ao site",
+                      "lineHeight": 1.4,
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "o2iI2I",
+              "name": "Button Filled",
+              "reusable": true,
+              "width": 342,
+              "height": 52,
+              "fill": "$accent",
+              "cornerRadius": 3,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "q2TkfM",
+                  "name": "Button Label",
+                  "fill": "$on-accent",
+                  "content": "Continuar",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Barlow",
+                  "fontSize": 18,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "oBdNR",
+          "x": 0,
+          "y": 0,
+          "name": "1 Serviço",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "Npj8T",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "x2h6a",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "H9UnWB",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c9WF9L",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L9uVX",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "m2vTJ7",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GgDgh",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 1 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Sfh3R",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "Qmsqx",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "FDyY6",
+                                  "name": "Bar 2",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "v2lBq",
+                                  "name": "Bar 3",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "VtGYc",
+                                  "name": "Bar 4",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "CGQNk",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Qual serviço?",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 50,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "a32cE",
+                      "name": "Service Options",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "hURMV",
+                          "name": "Option Corte",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 3,
+                          "stroke": "$text",
+                          "strokeWidth": 2,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "GJzsC",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$text",
+                              "cornerRadius": 12,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "YN0Nr",
+                                  "name": "Check Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$on-accent"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IyGwM",
+                              "name": "Service Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "APRte",
+                                  "name": "Service Name",
+                                  "fill": "$text",
+                                  "content": "Corte",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tVOfv",
+                                  "name": "Duration",
+                                  "fill": "$muted",
+                                  "content": "30 min",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "jjzBo",
+                              "name": "Price",
+                              "fill": "$text",
+                              "content": "R$ 50",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 26,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "weJKK",
+                          "name": "Option Barba",
+                          "width": "fill_container",
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "llKRZ",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 12,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TpTQg",
+                              "name": "Service Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "kprqX",
+                                  "name": "Service Name",
+                                  "fill": "$text",
+                                  "content": "Barba",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "VJCn2",
+                                  "name": "Duration",
+                                  "fill": "$muted",
+                                  "content": "30 min",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "GyOJP",
+                              "name": "Price",
+                              "fill": "$text",
+                              "content": "R$ 35",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 26,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t4KJR",
+                          "name": "Option Corte e barba",
+                          "width": "fill_container",
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bNXF1",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 12,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "efxas",
+                              "name": "Service Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "t9StI",
+                                  "name": "Service Name",
+                                  "fill": "$text",
+                                  "content": "Corte e barba",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "o7ds5G",
+                                  "name": "Duration",
+                                  "fill": "$muted",
+                                  "content": "60 min",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "I5ja24",
+                              "name": "Price",
+                              "fill": "$text",
+                              "content": "R$ 75",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 26,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g7vxU",
+                          "name": "Option Sobrancelha",
+                          "width": "fill_container",
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "H35gj",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 12,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IeXgU",
+                              "name": "Service Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p0G8d9",
+                                  "name": "Service Name",
+                                  "fill": "$text",
+                                  "content": "Sobrancelha",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "q7PGD",
+                                  "name": "Duration",
+                                  "fill": "$muted",
+                                  "content": "15 min",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "Psbiu",
+                              "name": "Price",
+                              "fill": "$text",
+                              "content": "R$ 20",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 26,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "f4NvEf",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Continuar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "kAVGn",
+          "x": 470,
+          "y": 0,
+          "name": "2 Barbeiro",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "ChaTy",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "IBHTd",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "b2ZLK",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "o5aGuQ",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BR7ly",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yxEHE",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K3wIs",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 2 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k9XKRw",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "kChos",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "ujyj0",
+                                  "name": "Bar 2",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "qTZAI",
+                                  "name": "Bar 3",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "H35DV",
+                                  "name": "Bar 4",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jkRcE",
+                          "name": "Back Link",
+                          "height": 48,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "MUU9w",
+                              "name": "Back Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "cHVqZ",
+                              "name": "Back Text",
+                              "fill": "$text",
+                              "content": "Voltar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "EUCSR",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Com quem?",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 50,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zA4QI",
+                      "name": "Barber Options",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "dhPyt",
+                          "name": "Option Caio",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 3,
+                          "stroke": "$text",
+                          "strokeWidth": 2,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yzJHK",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$text",
+                              "cornerRadius": 12,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "U44lu",
+                                  "name": "Check Icon",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$on-accent"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oQAdU",
+                              "name": "Initial Box",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "$bg",
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WPYhX",
+                                  "name": "Initial",
+                                  "fill": "$text",
+                                  "content": "C",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "mQekn",
+                              "name": "Barber Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GT8N5",
+                                  "name": "Barber Name",
+                                  "fill": "$text",
+                                  "content": "Caio",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "C95cF",
+                                  "name": "Days",
+                                  "fill": "$muted",
+                                  "content": "Terça a sábado",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a4rzG",
+                          "name": "Option Renato",
+                          "width": "fill_container",
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "e2lRpG",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 12,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oap0u",
+                              "name": "Initial Box",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "$bg",
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jOQ8Z",
+                                  "name": "Initial",
+                                  "fill": "$text",
+                                  "content": "R",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vqWS0",
+                              "name": "Barber Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "m0md3v",
+                                  "name": "Barber Name",
+                                  "fill": "$text",
+                                  "content": "Renato",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tlNps",
+                                  "name": "Days",
+                                  "fill": "$muted",
+                                  "content": "Terça a sexta",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f9rr6v",
+                          "name": "Option Téo",
+                          "width": "fill_container",
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 16,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "J2qtgO",
+                              "name": "Check Mark",
+                              "width": 24,
+                              "height": 24,
+                              "cornerRadius": 12,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "g9pAY",
+                              "name": "Initial Box",
+                              "width": 48,
+                              "height": 48,
+                              "fill": "$bg",
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "x0M12N",
+                                  "name": "Initial",
+                                  "fill": "$text",
+                                  "content": "T",
+                                  "lineHeight": 1.2,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 24,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IUJqu",
+                              "name": "Barber Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hVLRN",
+                                  "name": "Barber Name",
+                                  "fill": "$text",
+                                  "content": "Téo",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wMF7q",
+                                  "name": "Days",
+                                  "fill": "$muted",
+                                  "content": "Quarta a sábado",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "m2YA5R",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Continuar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DZ5AS",
+          "x": 940,
+          "y": 0,
+          "name": "3 Dia e hora",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "A4JwiJ",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "pbmjR",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "qrSQQ",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "XF2Sc",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "TK82f",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NPIM0",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SntFF",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 3 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BSY4a",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "Lb4RY",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "nuCjZ",
+                                  "name": "Bar 2",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "Zbvil",
+                                  "name": "Bar 3",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "pZs4F",
+                                  "name": "Bar 4",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "lSgdZ",
+                          "name": "Back Link",
+                          "height": 48,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ZIkfh",
+                              "name": "Back Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Lrp2d",
+                              "name": "Back Text",
+                              "fill": "$text",
+                              "content": "Voltar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "r8sBkz",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Qual horário?",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 50,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "t9ANc",
+                      "name": "Summary",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Corte com Caio, 30 min, R$ 50",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 24,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KXD2u",
+                      "name": "Days",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "GV6z5",
+                          "name": "Month",
+                          "fill": "$text",
+                          "content": "Janeiro de 2027",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dw1VM",
+                          "name": "Day Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "UqV1f",
+                              "name": "Day Ter 5",
+                              "width": "fill_container",
+                              "height": 96,
+                              "fill": "$surface",
+                              "cornerRadius": 3,
+                              "stroke": "$text",
+                              "strokeWidth": 2,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yMmOy",
+                                  "name": "Weekday",
+                                  "fill": "$text",
+                                  "content": "Ter",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "J2pD8",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "5",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "nioQF",
+                                  "name": "Day Check",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "uQmg6",
+                              "name": "Day Qua 6",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WpOre",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qua",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "usVZp",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "6",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "utlW8",
+                              "name": "Day Qui 7",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "e79K8D",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qui",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "PmxEq",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "7",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YvZwZ",
+                              "name": "Day Sex 8",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "OqASE",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sex",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "UIKij",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "8",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MninU",
+                              "name": "Day Sáb 9",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "F8Ite",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sáb",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "kto0b",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "9",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LmGAb",
+                      "name": "Manhã Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QRRR2",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Manhã",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VW3wd",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "azv7n",
+                              "name": "Time 09:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jrKYN",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZbkUx",
+                              "name": "Time 09:45",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Z7HIkc",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:45",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Vgtbz",
+                              "name": "Time 10:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pZQKO",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "10:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "asBAz",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hXI3r",
+                              "name": "Time 10:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$accent",
+                              "cornerRadius": 3,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "iqSXE",
+                                  "name": "Time Check",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$on-accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "r7acAH",
+                                  "name": "Time Text",
+                                  "fill": "$on-accent",
+                                  "content": "10:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HBiGF",
+                              "name": "Time 11:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Ruatr",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "11:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "P479h",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dOAAx",
+                      "name": "Tarde Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "lt0dS",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Tarde",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pT3LO",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "KgvBl",
+                              "name": "Time 13:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HhXW2",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "A1MtX",
+                              "name": "Time 13:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "d2yXe",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TgKEc",
+                              "name": "Time 14:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cdL2E",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "14:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U7z7vB",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bnCW2",
+                              "name": "Time 16:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Orpud",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fNXq0",
+                              "name": "Time 16:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cltDR",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kGFb4",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cUEXc",
+                      "name": "Noite Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x6qaM4",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Noite",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ESh6X",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "n8TjP",
+                              "name": "Time 18:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "cdK8h",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "u8Yly",
+                              "name": "Time 18:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r70IY",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "eqg3l",
+                              "name": "Time 19:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "N6JPi",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "19:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "LSjqM",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Continuar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "twV4P",
+          "x": 1410,
+          "y": 0,
+          "name": "4 Dados",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "U6Rnd",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "G8Cmg",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "jjqQv",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "M8dfg",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wPx9g",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PUxQl",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "ovbbX",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 4 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "G2j8W",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "PEI7a",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "RLl71",
+                                  "name": "Bar 2",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "jQ9pn",
+                                  "name": "Bar 3",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "OPAhl",
+                                  "name": "Bar 4",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "L6aDA",
+                          "name": "Back Link",
+                          "height": 48,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "sFSdE",
+                              "name": "Back Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "P37Ea",
+                              "name": "Back Text",
+                              "fill": "$text",
+                              "content": "Voltar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "krAAB",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Seus dados",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 50,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "BWTap",
+                      "name": "Summary",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Corte com Caio. Terça, 5 de janeiro, às 10:15. R$ 50",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 24,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BxNph",
+                      "name": "Notice",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "padding": [
+                        12,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oNPly",
+                          "name": "Notice Text",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Os campos já vêm com dados de exemplo. Não use dados reais.",
+                          "lineHeight": 1.4,
+                          "fontFamily": "Barlow",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c7BHC",
+                      "name": "Form",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MQCGl",
+                          "name": "Field Nome",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "s2uqN",
+                              "name": "Field Label",
+                              "fill": "$text",
+                              "content": "Nome",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YETiP",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "height": 52,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JMZ4m",
+                                  "name": "Input Value",
+                                  "fill": "$text",
+                                  "content": "Pessoa",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ggAwB",
+                          "name": "Field Sobrenome",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XRLLy",
+                              "name": "Field Label",
+                              "fill": "$text",
+                              "content": "Sobrenome",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BNxy8",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "height": 52,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UkwnC",
+                                  "name": "Input Value",
+                                  "fill": "$text",
+                                  "content": "Exemplo",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "akYXw",
+                          "name": "Field Celular",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "lOOFU",
+                              "name": "Field Label",
+                              "fill": "$text",
+                              "content": "Celular",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rgbfk",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "height": 52,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "q5Bu2e",
+                                  "name": "Input Value",
+                                  "fill": "$text",
+                                  "content": "(11) 90000-0000",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tnChe",
+                          "name": "Field E-mail (opcional)",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WUL1m",
+                              "name": "Field Label",
+                              "fill": "$text",
+                              "content": "E-mail (opcional)",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "f9JZu",
+                              "name": "Input",
+                              "width": "fill_container",
+                              "height": 52,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "padding": [
+                                0,
+                                16
+                              ],
+                              "alignItems": "center"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "lzzOh",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Confirmar agendamento"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "VlSO7",
+          "x": 1880,
+          "y": 0,
+          "name": "5 Horário perdido",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "ws4hM",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "a2zW1E",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "KWbmG",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "kvGOo",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N3i6x",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "G3glEz",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LHbdo",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 3 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Kp81M",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "TYljF",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "QnzUM",
+                                  "name": "Bar 2",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "ztE1F",
+                                  "name": "Bar 3",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "kkUGZ",
+                                  "name": "Bar 4",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "WnggI",
+                          "name": "Back Link",
+                          "height": 48,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "hsGmS",
+                              "name": "Back Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "IWoFs",
+                              "name": "Back Text",
+                              "fill": "$text",
+                              "content": "Voltar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZJ2DR",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Qual horário?",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 50,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "l04Hs",
+                      "name": "Summary",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Corte com Caio, 30 min, R$ 50",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 24,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aI3bg",
+                      "name": "Days",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IfJXf",
+                          "name": "Month",
+                          "fill": "$text",
+                          "content": "Janeiro de 2027",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "f5OCob",
+                          "name": "Day Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "DJgMV",
+                              "name": "Day Ter 5",
+                              "width": "fill_container",
+                              "height": 96,
+                              "fill": "$surface",
+                              "cornerRadius": 3,
+                              "stroke": "$text",
+                              "strokeWidth": 2,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "IQj3H",
+                                  "name": "Weekday",
+                                  "fill": "$text",
+                                  "content": "Ter",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BcLVw",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "5",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "bEQBU",
+                                  "name": "Day Check",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "F2Pec8",
+                              "name": "Day Qua 6",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gui7G",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qua",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "CQejF",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "6",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "A7nbI9",
+                              "name": "Day Qui 7",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fgsvg",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qui",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mLvpe",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "7",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VsNSo",
+                              "name": "Day Sex 8",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "W6qJGY",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sex",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "CqMDe",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "8",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "b10P8y",
+                              "name": "Day Sáb 9",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nbrka",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sáb",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "I8bEM",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "9",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pYQ0W",
+                      "name": "Error Message",
+                      "width": "fill_container",
+                      "stroke": "$error",
+                      "strokeWidth": {
+                        "left": 3
+                      },
+                      "gap": 8,
+                      "padding": [
+                        12,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "OD3v6",
+                          "name": "Error Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "circle-alert",
+                          "library": "lucide",
+                          "fill": "$error"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JFDXV",
+                          "name": "Error Text",
+                          "fill": "$error",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Esse horário acabou de ser reservado. Escolha outro. Seus dados continuam salvos.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ikDLu",
+                      "name": "Manhã Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "G9ovl3",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Manhã",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "y9QSR",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Kw5XH",
+                              "name": "Time 09:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JPg57",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ISVp8",
+                              "name": "Time 09:45",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mLgx8",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:45",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IzCwP",
+                              "name": "Time 10:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nrqUp",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "10:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "yNvJa",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "aW4Ov",
+                              "name": "Time 11:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GmKsj",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "11:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Lcpch",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            },
+                            {
+                              "type": "frame",
+                              "id": "IEBxT",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n6TVjv",
+                      "name": "Tarde Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "LDDwO",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Tarde",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VOT07",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "i5DuT",
+                              "name": "Time 13:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "d9wIJ",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "v6Y7D",
+                              "name": "Time 13:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PCQtz",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dBnG8",
+                              "name": "Time 14:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "i9C2SE",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "14:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kVgtm",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "yS70C",
+                              "name": "Time 16:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "MfLoY",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "d87bGJ",
+                              "name": "Time 16:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jvExa",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hVCQi",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "kWxgR",
+                      "name": "Noite Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eV3ZT",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Noite",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "RvlzT",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "aA9d2",
+                              "name": "Time 18:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "D5JQ6z",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "vFGhm",
+                              "name": "Time 18:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sBwrF",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "SGZYn",
+                              "name": "Time 19:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jIlZF",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "19:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "rCEii",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Continuar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "W30kIQ",
+          "x": 2350,
+          "y": 0,
+          "name": "6 Confirmação",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "k44iT",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "DtHSF",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "Z5gWAI",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "t3qdEz",
+                  "name": "Column",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gXcbk",
+                      "name": "Title",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Horário marcado",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 50,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "FK0QO",
+                      "name": "Summary",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Corte com Caio. Terça, 5 de janeiro, às 10:15. R$ 50",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 24,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zEBWS",
+                      "name": "Cancel Note",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Você pode cancelar até 8:15 do mesmo dia.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X7QRwZ",
+                      "name": "WhatsApp Block",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i463r",
+                          "name": "WhatsApp Label",
+                          "fill": "$muted",
+                          "content": "Mensagem simulada de WhatsApp",
+                          "lineHeight": 1.4,
+                          "fontFamily": "Barlow",
+                          "fontSize": 16,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "foO9M",
+                          "name": "WhatsApp Text",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Pessoa, seu corte com Caio está marcado para terça, 5 de janeiro, às 10:15. Para ver ou cancelar, use o link.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "TgPqW",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Ver agendamento"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rRgSA",
+                      "name": "Site Link",
+                      "width": "fill_container",
+                      "height": 48,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z3X7M",
+                          "name": "Site Link Text",
+                          "fill": "$text",
+                          "content": "Voltar ao site",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "k4tGHg",
+          "x": 0,
+          "y": 1300,
+          "name": "7 Desktop Dia e hora",
+          "clip": true,
+          "width": 1440,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "YNcU2",
+              "type": "ref",
+              "ref": "z2BO5",
+              "name": "Demo Band",
+              "width": "fill_container"
+            },
+            {
+              "id": "UHDWV",
+              "type": "ref",
+              "ref": "COylK",
+              "name": "Header",
+              "width": "fill_container",
+              "padding": [
+                12,
+                120
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "D44PqS",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                64,
+                24,
+                96,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T14PT",
+                  "name": "Column",
+                  "width": 640,
+                  "layout": "vertical",
+                  "gap": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "nl85Q",
+                      "name": "Step Head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "avfRj",
+                          "name": "Progress",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Y1TZOg",
+                              "name": "Progress Text",
+                              "fill": "$muted",
+                              "content": "Passo 3 de 4",
+                              "lineHeight": 1.4,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "e1lbT0",
+                              "name": "Progress Bars",
+                              "width": "fill_container",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "id": "kuHWG",
+                                  "name": "Bar 1",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "rxa5w",
+                                  "name": "Bar 2",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "E545ii",
+                                  "name": "Bar 3",
+                                  "fill": "$text",
+                                  "width": "fill_container",
+                                  "height": 4
+                                },
+                                {
+                                  "type": "rectangle",
+                                  "id": "G4Qdu",
+                                  "name": "Bar 4",
+                                  "fill": "$line-strong",
+                                  "width": "fill_container",
+                                  "height": 4
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O8Wm5f",
+                          "name": "Back Link",
+                          "height": 48,
+                          "gap": 4,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Z62hT",
+                              "name": "Back Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "I7sUqi",
+                              "name": "Back Text",
+                              "fill": "$text",
+                              "content": "Voltar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Tbl57",
+                          "name": "Title",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Qual horário?",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 76,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "UrCEI",
+                      "name": "Summary",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Corte com Caio, 30 min, R$ 50",
+                      "lineHeight": 1.2,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 24,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R8nPHF",
+                      "name": "Days",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "rXZAI",
+                          "name": "Month",
+                          "fill": "$text",
+                          "content": "Janeiro de 2027",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fKX2k",
+                          "name": "Day Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "B1cqP",
+                              "name": "Day Ter 5",
+                              "width": "fill_container",
+                              "height": 96,
+                              "fill": "$surface",
+                              "cornerRadius": 3,
+                              "stroke": "$text",
+                              "strokeWidth": 2,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "s2iDR",
+                                  "name": "Weekday",
+                                  "fill": "$text",
+                                  "content": "Ter",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "iYrUO",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "5",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "kL1aI",
+                                  "name": "Day Check",
+                                  "width": 16,
+                                  "height": 16,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "POOne",
+                              "name": "Day Qua 6",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "J09kYO",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qua",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "C6lok",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "6",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YnogX",
+                              "name": "Day Qui 7",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lgRIR",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Qui",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ep7bN",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "7",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "j2OOVh",
+                              "name": "Day Sex 8",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "DttTx",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sex",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "dBY8q",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "8",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lnWtx",
+                              "name": "Day Sáb 9",
+                              "width": "fill_container",
+                              "height": 96,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "layout": "vertical",
+                              "gap": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "o9NrKr",
+                                  "name": "Weekday",
+                                  "fill": "$muted",
+                                  "content": "Sáb",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "DBqnP",
+                                  "name": "Day Number",
+                                  "fill": "$text",
+                                  "content": "9",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 26,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nUHet",
+                      "name": "Manhã Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aBWdM",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Manhã",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nI4X1",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LN3A5",
+                              "name": "Time 09:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mfHJe",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "RsZTY",
+                              "name": "Time 09:45",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZjTo0",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "09:45",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "JvQZe",
+                              "name": "Time 10:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Zc55Z",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "10:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WNAHL",
+                              "name": "Time 10:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "fill": "$accent",
+                              "cornerRadius": 3,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "tFh5S",
+                                  "name": "Time Check",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "check",
+                                  "library": "lucide",
+                                  "fill": "$on-accent"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "B7NIZG",
+                                  "name": "Time Text",
+                                  "fill": "$on-accent",
+                                  "content": "10:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BhYXN",
+                              "name": "Time 11:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oPv1h",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "11:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sm5mi",
+                      "name": "Tarde Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mClA6",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Tarde",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BDJGH",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ADnJr",
+                              "name": "Time 13:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ing4t",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fP40U",
+                              "name": "Time 13:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "yvKda",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "13:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "V8qScS",
+                              "name": "Time 14:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Q0YJi",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "14:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Kh042",
+                              "name": "Time 16:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "MNfdU",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jlQFi",
+                              "name": "Time 16:15",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "N51A1",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "16:15",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KIToW",
+                      "name": "Noite Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "L0SE6",
+                          "name": "Group Label",
+                          "fill": "$text",
+                          "content": "Noite",
+                          "lineHeight": 1.5,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "a9kTK",
+                          "name": "Time Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cRxxs",
+                              "name": "Time 18:00",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A0oUN",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:00",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WOODk",
+                              "name": "Time 18:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UH8h0",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "18:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WYAzT",
+                              "name": "Time 19:30",
+                              "width": "fill_container",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 6,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "TVt3l",
+                                  "name": "Time Text",
+                                  "fill": "$text",
+                                  "content": "19:30",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 18,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "J02IHA",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VOfq3",
+                              "name": "Empty Slot",
+                              "width": "fill_container",
+                              "height": 48
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "vh0Iy",
+                      "type": "ref",
+                      "ref": "o2iI2I",
+                      "name": "Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "q2TkfM": {
+                          "content": "Continuar"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#EEECE9"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#E0DDD8"
+    },
+    "text": {
+      "type": "color",
+      "value": "#241C17"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#5F554D"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#4A3225"
+    },
+    "on-accent": {
+      "type": "color",
+      "value": "#F6F4F1"
+    },
+    "line": {
+      "type": "color",
+      "value": "#241C1729"
+    },
+    "line-strong": {
+      "type": "color",
+      "value": "#7C7168"
+    },
+    "error": {
+      "type": "color",
+      "value": "#96400B"
+    },
+    "success": {
+      "type": "color",
+      "value": "#45592B"
+    },
+    "pole-red": {
+      "type": "color",
+      "value": "#C4202B"
+    },
+    "pole-white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "pole-blue": {
+      "type": "color",
+      "value": "#1F4C9A"
+    }
+  }
+}

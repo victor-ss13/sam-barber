@@ -1,0 +1,3017 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "Iu6xo",
+          "x": 0,
+          "y": 0,
+          "name": "Home · Celular 390",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "yQf9I",
+              "name": "Demo Band",
+              "width": "fill_container",
+              "fill": "$band",
+              "padding": [
+                8,
+                20
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cSjgS",
+                  "name": "Demo Notice",
+                  "fill": "$muted",
+                  "content": "Site de demonstração. Esta barbearia não existe.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "Barlow",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "i90hx",
+              "name": "Header",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                12,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "pBhZE",
+                  "name": "Brand",
+                  "gap": 10,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "mN99R",
+                      "name": "Barber Pole Small",
+                      "width": 16,
+                      "height": 44,
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HcxUS",
+                          "name": "Pole Top",
+                          "width": "fill_container",
+                          "height": 6,
+                          "fill": "$text",
+                          "cornerRadius": [
+                            2,
+                            2,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j3VDhD",
+                          "name": "Pole Body",
+                          "clip": true,
+                          "width": 11,
+                          "height": "fill_container",
+                          "fill": "#FFFFFF",
+                          "stroke": "$text",
+                          "strokeWidth": {
+                            "right": 1,
+                            "left": 1
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "h7M4G",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Red Stripes",
+                              "geometry": "M0-6.05l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z",
+                              "viewBox": [
+                                0,
+                                0,
+                                11,
+                                32
+                              ],
+                              "fill": "#C4202B",
+                              "width": 11,
+                              "height": 32
+                            },
+                            {
+                              "type": "path",
+                              "id": "dWlhc",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Blue Stripes",
+                              "geometry": "M0 0l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z",
+                              "viewBox": [
+                                0,
+                                0,
+                                11,
+                                32
+                              ],
+                              "fill": "#1F4C9A",
+                              "width": 11,
+                              "height": 32
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HBjwX",
+                          "name": "Pole Base",
+                          "width": "fill_container",
+                          "height": 6,
+                          "fill": "$text",
+                          "cornerRadius": [
+                            1,
+                            1,
+                            2,
+                            2
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "VUqIu",
+                      "name": "Brand Name",
+                      "fill": "$text",
+                      "content": "SAM Barber",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 26,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PLAs9",
+                  "name": "Menu Button",
+                  "height": 48,
+                  "cornerRadius": 3,
+                  "stroke": "$control",
+                  "strokeWidth": 1,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OKrCt",
+                      "name": "Button Label",
+                      "fill": "$text",
+                      "content": "Menu",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "NIejn",
+                      "name": "Menu Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "menu",
+                      "library": "lucide",
+                      "fill": "$text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jociZ",
+              "name": "Hero",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                32,
+                20,
+                40,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "vHKzn",
+                  "name": "Hero Title",
+                  "fill": "$text",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Escolha o horário. O resto é na cadeira.",
+                  "lineHeight": 0.98,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 52,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.5
+                },
+                {
+                  "type": "text",
+                  "id": "bS6cQ",
+                  "name": "Hero Support",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Marque seu corte em poucos passos, sem criar conta.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "Barlow",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "uJKtt",
+                  "name": "Hero Actions",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 10,
+                  "padding": [
+                    4,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qu1zc",
+                      "name": "Agendar horário Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$action",
+                      "cornerRadius": 3,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IdgHv",
+                          "name": "Button Label",
+                          "fill": "$on-action",
+                          "content": "Agendar horário",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zBH50",
+                      "name": "Ver serviços e preços Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$control",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        22
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "SPCsc",
+                          "name": "Button Label",
+                          "fill": "$text",
+                          "content": "Ver serviços e preços",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "f3dFL",
+                  "name": "Services Table",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": [
+                    16,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MIESY",
+                      "name": "Table Head",
+                      "width": "fill_container",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "bottom": 2
+                      },
+                      "padding": [
+                        0,
+                        0,
+                        10,
+                        0
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "RaK4g",
+                          "name": "Table Title",
+                          "fill": "$text",
+                          "content": "Serviços e preços",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "AvIBC",
+                          "name": "Table Hint",
+                          "fill": "$muted",
+                          "content": "Toque para agendar",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j3r7F",
+                      "name": "Row Corte",
+                      "width": "fill_container",
+                      "height": 64,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "llQnQ",
+                          "name": "Service",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "v3LEV",
+                              "name": "Service Name",
+                              "fill": "$text",
+                              "content": "Corte",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "O2qhR",
+                              "name": "Duration",
+                              "fill": "$muted",
+                              "content": "30 min",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "a8YgGY",
+                          "name": "Price",
+                          "fill": "$text",
+                          "content": "R$ 50",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 26,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "u3fqU",
+                          "name": "Row Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jw7Rj",
+                      "name": "Row Barba",
+                      "width": "fill_container",
+                      "height": 64,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "e6yBwY",
+                          "name": "Service",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vqRU7",
+                              "name": "Service Name",
+                              "fill": "$text",
+                              "content": "Barba",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "k2nds",
+                              "name": "Duration",
+                              "fill": "$muted",
+                              "content": "30 min",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "iJEGE",
+                          "name": "Price",
+                          "fill": "$text",
+                          "content": "R$ 35",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 26,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "q0iAq",
+                          "name": "Row Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "w9UDp",
+                      "name": "Row Corte e barba",
+                      "width": "fill_container",
+                      "height": 64,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "i5Odb3",
+                          "name": "Service",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TBWV1",
+                              "name": "Service Name",
+                              "fill": "$text",
+                              "content": "Corte e barba",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "kXdGx",
+                              "name": "Duration",
+                              "fill": "$muted",
+                              "content": "60 min",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "E1bvW",
+                          "name": "Price",
+                          "fill": "$text",
+                          "content": "R$ 75",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 26,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "Y3DHLM",
+                          "name": "Row Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "p44yg3",
+                      "name": "Row Sobrancelha",
+                      "width": "fill_container",
+                      "height": 64,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TUL5J",
+                          "name": "Service",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pIq55",
+                              "name": "Service Name",
+                              "fill": "$text",
+                              "content": "Sobrancelha",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "TDkRx",
+                              "name": "Duration",
+                              "fill": "$muted",
+                              "content": "15 min",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 15,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "iAiri",
+                          "name": "Price",
+                          "fill": "$text",
+                          "content": "R$ 20",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 26,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "XdUY4",
+                          "name": "Row Arrow",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hUQct",
+              "name": "Quem atende",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                40,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "g3jRQi",
+                  "name": "Quem atende Title",
+                  "fill": "$text",
+                  "content": "Quem atende",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 36,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "GbNZa",
+                  "name": "Barbers",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "M1qI20",
+                      "name": "Barber Caio",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        12,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tsT8g",
+                          "name": "Initial",
+                          "width": 56,
+                          "height": 56,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "xQyMB",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "C",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 30,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V2ZQBr",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "W9MGgz",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Caio",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lUG12",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Terça a sábado",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "i0auG",
+                      "name": "Barber Renato",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        12,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VWjkw",
+                          "name": "Initial",
+                          "width": 56,
+                          "height": 56,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "rPdjm",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "R",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 30,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IKKOK",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J2LF4",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Renato",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "mnHEG",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Terça a sexta",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XawfE",
+                      "name": "Barber Téo",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        12,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oxSsz",
+                          "name": "Initial",
+                          "width": 56,
+                          "height": 56,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LdwxF",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "T",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 30,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HAhLo",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "GH2Gq",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Téo",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 24,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KLEe5",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Quarta a sábado",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XuTgM",
+              "name": "Como funciona",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                40,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "dl6O2",
+                  "name": "Como funciona Title",
+                  "fill": "$text",
+                  "content": "Como funciona",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 36,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "yCMr7",
+                  "name": "Step Escolha",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kF5iL",
+                      "name": "Step Number",
+                      "fill": "$muted",
+                      "content": "01",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zgeav",
+                      "name": "Step Text",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Ju0Bj",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Escolha",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 24,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "v9LSU",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Serviço, barbeiro e horário.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ajs4A",
+                  "name": "Step Confirme",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "u8Tnxv",
+                      "name": "Step Number",
+                      "fill": "$muted",
+                      "content": "02",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BJnE2",
+                      "name": "Step Text",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M7AVSz",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Confirme",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 24,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HPJCA",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Só nome e celular. Sem criar conta.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eUdnI",
+                  "name": "Step Receba o link",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "rdvqS",
+                      "name": "Step Number",
+                      "fill": "$muted",
+                      "content": "03",
+                      "lineHeight": 1.3,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "GIQ6T",
+                      "name": "Step Text",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MerZV",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Receba o link",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 24,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "TBAMC",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Se precisar, cancele por ele até 2 horas antes.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "K57Rso",
+              "name": "Horário e local",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                40,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UHQm6",
+                  "name": "Horário e local Title",
+                  "fill": "$text",
+                  "content": "Horário e local",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 36,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "GUyCU",
+                  "name": "Horário Block",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Wmzvi",
+                      "name": "Horário Label",
+                      "fill": "$muted",
+                      "content": "Horário",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MFL5U",
+                      "name": "Horário Value",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Terça a sexta, das 9h às 20h. Sábado, das 9h às 18h.",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "U0rtAx",
+                  "name": "Local Block",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OO7A1",
+                      "name": "Local Label",
+                      "fill": "$muted",
+                      "content": "Local",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZaKci",
+                      "name": "Local Value",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Rua de exemplo, 100. Endereço fictício.",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DiteP",
+              "name": "Fechamento",
+              "width": "fill_container",
+              "fill": "$band",
+              "layout": "vertical",
+              "gap": 28,
+              "padding": [
+                56,
+                20
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oSZvk",
+                  "name": "Barber Pole Large",
+                  "width": 72,
+                  "height": 260,
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q57VP",
+                      "name": "Pole Top",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$text",
+                      "cornerRadius": [
+                        11,
+                        11,
+                        1,
+                        1
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "PMSp4",
+                      "name": "Pole Body",
+                      "clip": true,
+                      "width": 50,
+                      "height": "fill_container",
+                      "fill": "#FFFFFF",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "right": 1,
+                        "left": 1
+                      },
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "xNTyL",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Red Stripes",
+                          "geometry": "M0-27.5l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z",
+                          "viewBox": [
+                            0,
+                            0,
+                            50,
+                            188
+                          ],
+                          "fill": "#C4202B",
+                          "width": 50,
+                          "height": 188
+                        },
+                        {
+                          "type": "path",
+                          "id": "Fp0RK",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Blue Stripes",
+                          "geometry": "M0 0l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z",
+                          "viewBox": [
+                            0,
+                            0,
+                            50,
+                            188
+                          ],
+                          "fill": "#1F4C9A",
+                          "width": 50,
+                          "height": 188
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DVlWf",
+                      "name": "Pole Base",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$text",
+                      "cornerRadius": [
+                        1,
+                        1,
+                        11,
+                        11
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Myy85",
+                  "name": "Closing Name",
+                  "fill": "$text",
+                  "content": "SAM Barber",
+                  "lineHeight": 0.9,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 88,
+                  "fontWeight": "600",
+                  "letterSpacing": -1
+                },
+                {
+                  "type": "frame",
+                  "id": "WPqNn",
+                  "name": "Agendar horário Button",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "$action",
+                  "cornerRadius": 3,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    22
+                  ],
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kxq58",
+                      "name": "Button Label",
+                      "fill": "$on-action",
+                      "content": "Agendar horário",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r1849V",
+              "name": "Rodapé",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                28,
+                20,
+                40,
+                20
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "QgvQ5",
+                  "name": "Footer Note",
+                  "fill": "$muted",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Projeto de portfólio. Nenhum agendamento é real.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "Barlow",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "A0lTrI",
+                  "name": "Footer Links",
+                  "width": "fill_container",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "z2L0G",
+                      "name": "Ver como admin Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$control",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D5K65",
+                          "name": "Button Label",
+                          "fill": "$text",
+                          "content": "Ver como admin",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X8jXp9",
+                      "name": "Ver como barbeiro Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$control",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        12
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "S8VIC4",
+                          "name": "Button Label",
+                          "fill": "$text",
+                          "content": "Ver como barbeiro",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ZpekC",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 1165,
+              "name": "Sticky CTA (após hero)",
+              "width": 390,
+              "fill": "$bg",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "padding": [
+                14,
+                20,
+                18,
+                20
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NkBmo",
+                  "name": "Agendar horário Button",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "$action",
+                  "cornerRadius": 3,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vtYOm",
+                      "name": "Button Label",
+                      "fill": "$on-action",
+                      "content": "Agendar horário",
+                      "fontFamily": "Barlow",
+                      "fontSize": 17,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "hgqUY",
+          "x": 510,
+          "y": 0,
+          "name": "Home · Desktop 1440",
+          "clip": true,
+          "width": 1440,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "taW2T",
+              "name": "Demo Band",
+              "width": "fill_container",
+              "fill": "$band",
+              "padding": [
+                8,
+                120
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KD8ES",
+                  "name": "Demo Notice",
+                  "fill": "$muted",
+                  "content": "Site de demonstração. Esta barbearia não existe.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "Barlow",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "A4IRY",
+              "name": "Header",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                16,
+                120
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GLGMA",
+                  "name": "Brand",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "J3BTF",
+                      "name": "Barber Pole Small",
+                      "width": 16,
+                      "height": 44,
+                      "layout": "vertical",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "xkKQv",
+                          "name": "Pole Top",
+                          "width": "fill_container",
+                          "height": 6,
+                          "fill": "$text",
+                          "cornerRadius": [
+                            2,
+                            2,
+                            1,
+                            1
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZEEL3",
+                          "name": "Pole Body",
+                          "clip": true,
+                          "width": 11,
+                          "height": "fill_container",
+                          "fill": "#FFFFFF",
+                          "stroke": "$text",
+                          "strokeWidth": {
+                            "right": 1,
+                            "left": 1
+                          },
+                          "layout": "none",
+                          "children": [
+                            {
+                              "type": "path",
+                              "id": "VQS7P",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Red Stripes",
+                              "geometry": "M0-6.05l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z",
+                              "viewBox": [
+                                0,
+                                0,
+                                11,
+                                32
+                              ],
+                              "fill": "#C4202B",
+                              "width": 11,
+                              "height": 32
+                            },
+                            {
+                              "type": "path",
+                              "id": "B7xsj",
+                              "x": 0,
+                              "y": 0,
+                              "name": "Blue Stripes",
+                              "geometry": "M0 0l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z m0 12.1l11-6.05 0 3.025-11 6.05z",
+                              "viewBox": [
+                                0,
+                                0,
+                                11,
+                                32
+                              ],
+                              "fill": "#1F4C9A",
+                              "width": 11,
+                              "height": 32
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "sSKaU",
+                          "name": "Pole Base",
+                          "width": "fill_container",
+                          "height": 6,
+                          "fill": "$text",
+                          "cornerRadius": [
+                            1,
+                            1,
+                            2,
+                            2
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "mDvmd",
+                      "name": "Brand Name",
+                      "fill": "$text",
+                      "content": "SAM Barber",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 28,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Yb2dG",
+                  "name": "Nav",
+                  "gap": 40,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "A6n0TU",
+                      "name": "Nav Serviços",
+                      "fill": "$text",
+                      "content": "Serviços",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GwXzm",
+                      "name": "Nav Barbeiros",
+                      "fill": "$text",
+                      "content": "Barbeiros",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EYDX4",
+                      "name": "Nav Onde fica",
+                      "fill": "$text",
+                      "content": "Onde fica",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sCMh7",
+                      "name": "Agendar horário Button",
+                      "height": 48,
+                      "fill": "$action",
+                      "cornerRadius": 3,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        24
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "q4PmRz",
+                          "name": "Button Label",
+                          "fill": "$on-action",
+                          "content": "Agendar horário",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "k0jL40",
+              "name": "Hero",
+              "width": "fill_container",
+              "gap": 96,
+              "padding": [
+                88,
+                120,
+                104,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "M7XfF",
+                  "name": "Hero Copy",
+                  "width": 440,
+                  "layout": "vertical",
+                  "gap": 24,
+                  "padding": [
+                    16,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "TQPhC",
+                      "name": "Hero Title",
+                      "fill": "$text",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Escolha o horário. O resto é na cadeira.",
+                      "lineHeight": 0.96,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 76,
+                      "fontWeight": "600",
+                      "letterSpacing": -1
+                    },
+                    {
+                      "type": "text",
+                      "id": "kuj9g",
+                      "name": "Hero Support",
+                      "fill": "$muted",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Marque seu corte em poucos passos, sem criar conta.",
+                      "lineHeight": 1.45,
+                      "fontFamily": "Barlow",
+                      "fontSize": 20,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jQgEC",
+                      "name": "Hero Actions",
+                      "gap": 12,
+                      "padding": [
+                        12,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "e6ztg",
+                          "name": "Agendar horário Button",
+                          "height": 52,
+                          "fill": "$action",
+                          "cornerRadius": 3,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            24
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "zVWE7",
+                              "name": "Button Label",
+                              "fill": "$on-action",
+                              "content": "Agendar horário",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tXFls",
+                          "name": "Ver serviços e preços Button",
+                          "height": 52,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "gap": 10,
+                          "padding": [
+                            0,
+                            24
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gVpSy",
+                              "name": "Button Label",
+                              "fill": "$text",
+                              "content": "Ver serviços e preços",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 17,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bwP1D",
+                  "name": "Services Table",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "z0jRz",
+                      "name": "Table Head",
+                      "width": "fill_container",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "bottom": 2
+                      },
+                      "padding": [
+                        0,
+                        0,
+                        14,
+                        0
+                      ],
+                      "justifyContent": "space_between",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "d9Xy9",
+                          "name": "Table Title",
+                          "fill": "$text",
+                          "content": "Serviços e preços",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 40,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Mhltl",
+                          "name": "Table Hint",
+                          "fill": "$muted",
+                          "content": "Clique em um serviço para agendar",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I0X9H",
+                      "name": "Row Corte",
+                      "width": "fill_container",
+                      "height": 92,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 24,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "a6CGre",
+                          "name": "Service Name",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Corte",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "scbcD",
+                          "name": "Duration",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 100,
+                          "content": "30 min",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "a7SKq",
+                          "name": "Price",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": 110,
+                          "content": "R$ 50",
+                          "lineHeight": 1.45,
+                          "textAlign": "right",
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 36,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "C6v4bJ",
+                          "name": "Row Arrow",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "mzBzF",
+                      "name": "Row Barba",
+                      "width": "fill_container",
+                      "height": 92,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 24,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Dvdkk",
+                          "name": "Service Name",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Barba",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "gr9Aa",
+                          "name": "Duration",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 100,
+                          "content": "30 min",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "znRFY",
+                          "name": "Price",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": 110,
+                          "content": "R$ 35",
+                          "lineHeight": 1.45,
+                          "textAlign": "right",
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 36,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "c1wERY",
+                          "name": "Row Arrow",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "T65MK",
+                      "name": "Row Corte e barba",
+                      "width": "fill_container",
+                      "height": 92,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 24,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "GduQZ",
+                          "name": "Service Name",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Corte e barba",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "xkWlw",
+                          "name": "Duration",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 100,
+                          "content": "60 min",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Cdknn",
+                          "name": "Price",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": 110,
+                          "content": "R$ 75",
+                          "lineHeight": 1.45,
+                          "textAlign": "right",
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 36,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "xrshS",
+                          "name": "Row Arrow",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Lqgwf",
+                      "name": "Row Sobrancelha",
+                      "width": "fill_container",
+                      "height": 92,
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 24,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zAmgu",
+                          "name": "Service Name",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Sobrancelha",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "M9ydsy",
+                          "name": "Duration",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": 100,
+                          "content": "15 min",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "W7bos",
+                          "name": "Price",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": 110,
+                          "content": "R$ 20",
+                          "lineHeight": 1.45,
+                          "textAlign": "right",
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 36,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "IeCKt",
+                          "name": "Row Arrow",
+                          "width": 24,
+                          "height": 24,
+                          "icon": "arrow-right",
+                          "library": "lucide",
+                          "fill": "$text"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "LpL4D",
+              "name": "Quem atende",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "gap": 96,
+              "padding": [
+                72,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "wEfBn",
+                  "name": "Quem atende Heading",
+                  "width": 440,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "i14St",
+                      "name": "Quem atende Title",
+                      "fill": "$text",
+                      "content": "Quem atende",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jsJAv",
+                  "name": "Quem atende Content",
+                  "width": "fill_container",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CKsKV",
+                      "name": "Barber Caio",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "YGrkC",
+                          "name": "Initial",
+                          "width": 96,
+                          "height": 96,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Lp63y",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "C",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 52,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BDLhh",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "H8uDb",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Caio",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 28,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ku6fl",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Terça a sábado",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cb5uI",
+                      "name": "Barber Renato",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tWORJ",
+                          "name": "Initial",
+                          "width": 96,
+                          "height": 96,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pF3YW",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "R",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 52,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "N8txfx",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J2pMa",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Renato",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 28,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "weldc",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Terça a sexta",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rV1H2",
+                      "name": "Barber Téo",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vC5se",
+                          "name": "Initial",
+                          "width": 96,
+                          "height": 96,
+                          "cornerRadius": 3,
+                          "stroke": "$control",
+                          "strokeWidth": 1,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hhsdH",
+                              "name": "Initial Letter",
+                              "fill": "$text",
+                              "content": "T",
+                              "lineHeight": 1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 52,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "tP9Y9",
+                          "name": "Barber Info",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "DDzKl",
+                              "name": "Barber Name",
+                              "fill": "$text",
+                              "content": "Téo",
+                              "lineHeight": 1.1,
+                              "fontFamily": "Barlow Condensed",
+                              "fontSize": 28,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l83qI2",
+                              "name": "Barber Days",
+                              "fill": "$muted",
+                              "content": "Quarta a sábado",
+                              "lineHeight": 1.45,
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CMogw",
+              "name": "Como funciona",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "gap": 96,
+              "padding": [
+                72,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bmiMH",
+                  "name": "Como funciona Heading",
+                  "width": 440,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "qQemp",
+                      "name": "Como funciona Title",
+                      "fill": "$text",
+                      "content": "Como funciona",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Q9jks",
+                  "name": "Como funciona Content",
+                  "width": "fill_container",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DMeEh",
+                      "name": "Step Escolha",
+                      "width": "fill_container",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        16,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "HYK1p",
+                          "name": "Step Number",
+                          "fill": "$muted",
+                          "content": "01",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 20,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mrQfL",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Escolha",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "DIfe2",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Serviço, barbeiro e horário.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "d5NF1x",
+                      "name": "Step Confirme",
+                      "width": "fill_container",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        16,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r1ZA4",
+                          "name": "Step Number",
+                          "fill": "$muted",
+                          "content": "02",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 20,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Kq72c",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Confirme",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "kU3Aj",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Só nome e celular. Sem criar conta.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YEPc4",
+                      "name": "Step Receba o link",
+                      "width": "fill_container",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "top": 2
+                      },
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": [
+                        16,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "je5GM",
+                          "name": "Step Number",
+                          "fill": "$muted",
+                          "content": "03",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 20,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mKhdu",
+                          "name": "Step Title",
+                          "fill": "$text",
+                          "content": "Receba o link",
+                          "lineHeight": 1.1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XC0J6",
+                          "name": "Step Desc",
+                          "fill": "$muted",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Se precisar, cancele por ele até 2 horas antes.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "iWKqG",
+              "name": "Horário e local",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 1
+              },
+              "gap": 96,
+              "padding": [
+                72,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JH9Ra",
+                  "name": "Horário e local Heading",
+                  "width": 440,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "N7cPQf",
+                      "name": "Horário e local Title",
+                      "fill": "$text",
+                      "content": "Horário e local",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 48,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mAE2u",
+                  "name": "Horário e local Content",
+                  "width": "fill_container",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Velpg",
+                      "name": "Horário Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "m0IGS",
+                          "name": "Horário Label",
+                          "fill": "$muted",
+                          "content": "Horário",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "JNAs7",
+                          "name": "Horário Value",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Terça a sexta, das 9h às 20h. Sábado, das 9h às 18h.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 22,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Qef17",
+                      "name": "Local Block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "E3Z83",
+                          "name": "Local Label",
+                          "fill": "$muted",
+                          "content": "Local",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 15,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yEFMo",
+                          "name": "Local Value",
+                          "fill": "$text",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Rua de exemplo, 100. Endereço fictício.",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 22,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "zT0Ij",
+              "name": "Fechamento",
+              "width": "fill_container",
+              "fill": "$band",
+              "gap": 64,
+              "padding": [
+                96,
+                120
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rusXC",
+                  "name": "Barber Pole Large",
+                  "width": 72,
+                  "height": 260,
+                  "layout": "vertical",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Qz3Vn",
+                      "name": "Pole Top",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$text",
+                      "cornerRadius": [
+                        11,
+                        11,
+                        1,
+                        1
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "UIzZ7",
+                      "name": "Pole Body",
+                      "clip": true,
+                      "width": 50,
+                      "height": "fill_container",
+                      "fill": "#FFFFFF",
+                      "stroke": "$text",
+                      "strokeWidth": {
+                        "right": 1,
+                        "left": 1
+                      },
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "X9a348",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Red Stripes",
+                          "geometry": "M0-27.5l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z",
+                          "viewBox": [
+                            0,
+                            0,
+                            50,
+                            188
+                          ],
+                          "fill": "#C4202B",
+                          "width": 50,
+                          "height": 188
+                        },
+                        {
+                          "type": "path",
+                          "id": "C8OxoK",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Blue Stripes",
+                          "geometry": "M0 0l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z m0 55l50-27.5 0 13.75-50 27.5z",
+                          "viewBox": [
+                            0,
+                            0,
+                            50,
+                            188
+                          ],
+                          "fill": "#1F4C9A",
+                          "width": 50,
+                          "height": 188
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qGz08",
+                      "name": "Pole Base",
+                      "width": "fill_container",
+                      "height": 36,
+                      "fill": "$text",
+                      "cornerRadius": [
+                        1,
+                        1,
+                        11,
+                        11
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uKEVw",
+                  "name": "Closing Copy",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 36,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "S1iBBb",
+                      "name": "Closing Name",
+                      "fill": "$text",
+                      "content": "SAM Barber",
+                      "lineHeight": 0.85,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 240,
+                      "fontWeight": "600",
+                      "letterSpacing": -4
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g8379",
+                      "name": "Agendar horário Button",
+                      "height": 56,
+                      "fill": "$action",
+                      "cornerRadius": 3,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        32
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wwWqO",
+                          "name": "Button Label",
+                          "fill": "$on-action",
+                          "content": "Agendar horário",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Y5R4R",
+              "name": "Rodapé",
+              "width": "fill_container",
+              "padding": [
+                32,
+                120
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Y01b4y",
+                  "name": "Footer Note",
+                  "fill": "$muted",
+                  "content": "Projeto de portfólio. Nenhum agendamento é real.",
+                  "lineHeight": 1.45,
+                  "fontFamily": "Barlow",
+                  "fontSize": 15,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "hEGhX",
+                  "name": "Footer Links",
+                  "gap": 10,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "I8iJd",
+                      "name": "Ver como admin Button",
+                      "height": 48,
+                      "cornerRadius": 3,
+                      "stroke": "$control",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        24
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "V6Zeg",
+                          "name": "Button Label",
+                          "fill": "$text",
+                          "content": "Ver como admin",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RegFR",
+                      "name": "Ver como barbeiro Button",
+                      "height": 48,
+                      "cornerRadius": 3,
+                      "stroke": "$control",
+                      "strokeWidth": 1,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        24
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o0jbb",
+                          "name": "Button Label",
+                          "fill": "$text",
+                          "content": "Ver como barbeiro",
+                          "lineHeight": 1.45,
+                          "fontFamily": "Barlow",
+                          "fontSize": 17,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#EEECE9"
+    },
+    "band": {
+      "type": "color",
+      "value": "#E0DDD8"
+    },
+    "text": {
+      "type": "color",
+      "value": "#241C17"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#5F554D"
+    },
+    "action": {
+      "type": "color",
+      "value": "#4A3225"
+    },
+    "on-action": {
+      "type": "color",
+      "value": "#F6F4F1"
+    },
+    "control": {
+      "type": "color",
+      "value": "#7C7168"
+    },
+    "line": {
+      "type": "color",
+      "value": "#241C1729"
+    }
+  }
+}

@@ -1,0 +1,3013 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "jTceI",
+          "x": 0,
+          "y": -400,
+          "name": "Barber Pole",
+          "reusable": true,
+          "width": 20,
+          "height": 44,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "rectangle",
+              "cornerRadius": [
+                3,
+                3,
+                0,
+                0
+              ],
+              "id": "QuzJv",
+              "name": "Cap Top",
+              "fill": "$text",
+              "width": 20,
+              "height": 6
+            },
+            {
+              "type": "frame",
+              "id": "H049XG",
+              "name": "Stripes",
+              "clip": true,
+              "width": 20,
+              "height": 32,
+              "fill": "$pole-white",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "ftbK3",
+                  "x": -10,
+                  "y": -14,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-red",
+                  "width": 44,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "id": "o29Xu",
+                  "x": -10,
+                  "y": -3,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-blue",
+                  "width": 44,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L20JWZ",
+                  "x": -10,
+                  "y": 8,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-red",
+                  "width": 44,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "id": "SvgAM",
+                  "x": -10,
+                  "y": 19,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-blue",
+                  "width": 44,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "id": "CLEtz",
+                  "x": -10,
+                  "y": 30,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-red",
+                  "width": 44,
+                  "height": 5
+                },
+                {
+                  "type": "rectangle",
+                  "id": "eLZqN",
+                  "x": -10,
+                  "y": 41,
+                  "name": "Stripe",
+                  "rotation": 29.999999999999996,
+                  "fill": "$pole-blue",
+                  "width": 44,
+                  "height": 5
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "cornerRadius": [
+                0,
+                0,
+                3,
+                3
+              ],
+              "id": "qNnjw",
+              "name": "Cap Bottom",
+              "fill": "$text",
+              "width": 20,
+              "height": 6
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "O2X4pB",
+          "x": 100,
+          "y": -400,
+          "name": "Internal Header",
+          "reusable": true,
+          "width": 390,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "tkW5t",
+              "name": "Demo Band",
+              "width": "fill_container",
+              "fill": "$surface",
+              "padding": [
+                8,
+                16
+              ],
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "qN4ca",
+                  "name": "Demo Text",
+                  "fill": "$muted",
+                  "content": "Site de demonstração. Esta barbearia não existe.",
+                  "fontFamily": "Barlow",
+                  "fontSize": 16,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cex9d",
+              "name": "Header Bar",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                12,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GHpZ9",
+                  "name": "Brand",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "lKzr7",
+                      "type": "ref",
+                      "ref": "jTceI",
+                      "name": "Header Pole"
+                    },
+                    {
+                      "type": "text",
+                      "id": "y7S7D",
+                      "name": "Brand Name",
+                      "fill": "$text",
+                      "content": "SAM Barber",
+                      "lineHeight": 1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 28,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X3PHIH",
+                  "name": "Session",
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "C1Cab8",
+                      "name": "Role",
+                      "fill": "$muted",
+                      "content": "Vendo como barbeiro",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ORCg8",
+                      "name": "Sair Link",
+                      "height": 48,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "WJdzK",
+                          "name": "Sair Label",
+                          "fill": "$text",
+                          "content": "Sair",
+                          "fontFamily": "Barlow",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KtOPk",
+          "x": 0,
+          "y": 0,
+          "name": "Agenda do barbeiro",
+          "clip": true,
+          "width": 390,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "ESoBu",
+              "type": "ref",
+              "ref": "O2X4pB",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "owAgB",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                32,
+                24,
+                48,
+                24
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "koIzp",
+                  "name": "Title",
+                  "fill": "$text",
+                  "content": "Minha agenda",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 48,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "gj25u",
+                  "name": "Date Nav",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "JTQrQ",
+                      "name": "Date",
+                      "fill": "$text",
+                      "content": "Terça, 5 de janeiro de 2027",
+                      "lineHeight": 1.1,
+                      "fontFamily": "Barlow Condensed",
+                      "fontSize": 26,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "I6zM84",
+                      "name": "Date Buttons",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "jehyr",
+                          "name": "Dia anterior Button",
+                          "width": "fill_container",
+                          "height": 48,
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "Aqfu7",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "chevron-left",
+                              "library": "lucide",
+                              "fill": "$text"
+                            },
+                            {
+                              "type": "text",
+                              "id": "OMQGc",
+                              "name": "Dia anterior Label",
+                              "fill": "$text",
+                              "content": "Dia anterior",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "u4PaMU",
+                          "name": "Próximo dia Button",
+                          "width": "fill_container",
+                          "height": 48,
+                          "cornerRadius": 3,
+                          "stroke": "$line-strong",
+                          "strokeWidth": 1,
+                          "gap": 8,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HoQdT",
+                              "name": "Próximo dia Label",
+                              "fill": "$text",
+                              "content": "Próximo dia",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "l64qi",
+                              "name": "Icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "$text"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "B1KMF",
+                          "name": "Hoje Link",
+                          "height": 48,
+                          "padding": [
+                            0,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "B7gSPI",
+                              "name": "Hoje Label",
+                              "fill": "$text",
+                              "content": "Hoje",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "MT0CE",
+                  "name": "Novo Button",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "$accent",
+                  "cornerRadius": 3,
+                  "gap": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KyotK",
+                      "name": "Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "plus",
+                      "library": "lucide",
+                      "fill": "$on-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HmdJy",
+                      "name": "Novo Label",
+                      "fill": "$on-accent",
+                      "content": "Novo agendamento",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "se5mz",
+                  "name": "Day List",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ai5bV",
+                      "name": "Row 09:30",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "e9l0fI",
+                          "name": "Time",
+                          "fill": "$text",
+                          "content": "09:30",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "egFFT",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hv10j",
+                              "name": "Service",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Sobrancelha",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "C7asyB",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Ana S•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BbCyt",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "qo5bJ",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "circle-check",
+                                  "library": "lucide",
+                                  "fill": "$success"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "H23jj",
+                                  "name": "Status Label",
+                                  "fill": "$success",
+                                  "content": "Concluído",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "m20NKg",
+                          "name": "Chevron",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sxAI9",
+                      "name": "Row 10:15",
+                      "width": "fill_container",
+                      "fill": "$surface",
+                      "stroke": "$error",
+                      "strokeWidth": {
+                        "bottom": 1,
+                        "left": 4
+                      },
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        16,
+                        16,
+                        12
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w2RolH",
+                          "name": "Time",
+                          "fill": "$text",
+                          "content": "10:15",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V32zQl",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "S1dd9q",
+                              "name": "Service",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Corte",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "aRSoN",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Pessoa E•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Vx9bg",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "TkyPo",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "circle-alert",
+                                  "library": "lucide",
+                                  "fill": "$error"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "IMfcR",
+                                  "name": "Status Label",
+                                  "fill": "$error",
+                                  "content": "Aguardando resultado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "YRTqS",
+                          "name": "Chevron",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ULjWE",
+                      "name": "Now Line",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "padding": [
+                        8,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Nnmik",
+                          "name": "Now Label",
+                          "fill": "$text",
+                          "content": "Agora, 11:00",
+                          "fontFamily": "Barlow",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "kHfZm",
+                          "name": "Now Rule",
+                          "fill": "$text",
+                          "width": "fill_container",
+                          "height": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "p9zPS",
+                      "name": "Row 12:00",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EZbUz",
+                          "name": "Time",
+                          "fill": "$text",
+                          "content": "12:00",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "n0FJO",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Ca4Jz",
+                              "name": "Service",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Corte e barba",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "IKZQf",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Bruno L•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i3VGq",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "xNcPM",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "s4uT4",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "YiE1P",
+                          "name": "Chevron",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bbMH8",
+                      "name": "Row 15:00",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 16,
+                      "padding": [
+                        16,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "wYVY6",
+                          "name": "Time",
+                          "fill": "$text",
+                          "content": "15:00",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 32,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nDn5I",
+                          "name": "Info",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Li2wC",
+                              "name": "Service",
+                              "fill": "$text",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Corte e barba",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "i7V1g",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Davi M•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GmExP",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "dIo0V",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BnIio",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "icon",
+                          "id": "FVGRY",
+                          "name": "Chevron",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "chevron-right",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "KgwSq",
+          "x": 470,
+          "y": 0,
+          "name": "Detalhe do agendamento",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "o18dp1",
+              "type": "ref",
+              "ref": "O2X4pB",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "QuH2R",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                16,
+                24,
+                48,
+                24
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "xUjY0",
+                  "name": "Back Link",
+                  "height": 48,
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "B7DiFm",
+                      "name": "Back Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "chevron-left",
+                      "library": "lucide",
+                      "fill": "$text"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n0vEv",
+                      "name": "Back Label",
+                      "fill": "$text",
+                      "content": "Voltar à agenda",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ILmkL",
+                  "name": "Title",
+                  "fill": "$text",
+                  "content": "Corte",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 48,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "O8KId",
+                  "name": "Status Block",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "stroke": "$error",
+                  "strokeWidth": {
+                    "left": 4
+                  },
+                  "gap": 8,
+                  "padding": [
+                    12,
+                    16,
+                    12,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "KtX21",
+                      "name": "Status Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "circle-alert",
+                      "library": "lucide",
+                      "fill": "$error"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BBygL",
+                      "name": "Status Label",
+                      "fill": "$error",
+                      "content": "Aguardando resultado",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kIpTP",
+                  "name": "Details",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "prDM7",
+                      "name": "Detail Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "A59i7",
+                          "name": "Detail Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "calendar",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "HnpYK",
+                          "name": "Detail Value",
+                          "fill": "$text",
+                          "content": "Terça, 5 de janeiro, 10:15 às 10:45",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Wbsuw",
+                      "name": "Detail Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Bz95R",
+                          "name": "Detail Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "user",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "fCGSA",
+                          "name": "Detail Value",
+                          "fill": "$text",
+                          "content": "Pessoa E•••",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BC6vT",
+                      "name": "Detail Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "nVZIc",
+                          "name": "Detail Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "phone",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "pUD9D",
+                          "name": "Detail Value",
+                          "fill": "$text",
+                          "content": "(11) 9••••-••00",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lv0KW",
+                      "name": "Detail Row",
+                      "width": "fill_container",
+                      "stroke": "$line",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "gap": 12,
+                      "padding": [
+                        14,
+                        0
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "DKDR2",
+                          "name": "Detail Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "banknote",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FWqVO",
+                          "name": "Detail Value",
+                          "fill": "$text",
+                          "content": "R$ 50",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bwylA",
+                  "name": "Actions",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": [
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "NhbEh",
+                      "name": "Marcar como concluído Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$accent",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "s8NWy",
+                          "name": "Marcar como concluído Label",
+                          "fill": "$on-accent",
+                          "content": "Marcar como concluído",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vy4bH",
+                      "name": "Registrar falta Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "t3DVbf",
+                          "name": "Registrar falta Label",
+                          "fill": "$text",
+                          "content": "Registrar falta",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "cC8Zs",
+                      "name": "Cancelar agendamento Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IHNyE",
+                          "name": "Cancelar agendamento Label",
+                          "fill": "$text",
+                          "content": "Cancelar agendamento",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "I6nJD",
+          "x": 940,
+          "y": 0,
+          "name": "Cancelar com motivo",
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "cDOj0",
+              "type": "ref",
+              "ref": "O2X4pB",
+              "name": "Header",
+              "width": "fill_container"
+            },
+            {
+              "type": "frame",
+              "id": "o36Yf",
+              "name": "Content",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": [
+                16,
+                24,
+                48,
+                24
+              ],
+              "children": [
+                {
+                  "type": "text",
+                  "id": "oPblN",
+                  "name": "Title",
+                  "fill": "$text",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Cancelar agendamento",
+                  "lineHeight": 1,
+                  "fontFamily": "Barlow Condensed",
+                  "fontSize": 44,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "f8BmGE",
+                  "name": "Body",
+                  "fill": "$text",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Corte, terça, 5 de janeiro, às 10:15. O cliente será avisado do cancelamento, mas não do motivo.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Barlow",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "ENeiU",
+                  "name": "Field",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zacnu",
+                      "name": "Field Label",
+                      "fill": "$text",
+                      "content": "Motivo",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S2fJ7",
+                      "name": "Textarea",
+                      "width": "fill_container",
+                      "height": 160,
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JvE0R",
+                  "name": "Actions",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": [
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EFfvR",
+                      "name": "Cancelar agendamento Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "fill": "$accent",
+                      "cornerRadius": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "vyMrE",
+                          "name": "Cancelar agendamento Label",
+                          "fill": "$on-accent",
+                          "content": "Cancelar agendamento",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "QlOi0",
+                      "name": "Voltar Button",
+                      "width": "fill_container",
+                      "height": 52,
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "MzPm8",
+                          "name": "Voltar Label",
+                          "fill": "$text",
+                          "content": "Voltar",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "q9T7Hh",
+          "x": 0,
+          "y": 1000,
+          "name": "Agenda do admin",
+          "clip": true,
+          "width": 1440,
+          "fill": "$bg",
+          "layout": "vertical",
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "t4vlky",
+              "type": "ref",
+              "ref": "O2X4pB",
+              "name": "Header",
+              "width": "fill_container",
+              "descendants": {
+                "cex9d": {
+                  "padding": [
+                    12,
+                    120
+                  ]
+                },
+                "C1Cab8": {
+                  "content": "Vendo como admin"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "TLnpL",
+              "name": "Menu",
+              "width": "fill_container",
+              "stroke": "$line",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "gap": 32,
+              "padding": [
+                0,
+                120
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "TSFGZ",
+                  "name": "Agenda Tab",
+                  "height": 52,
+                  "stroke": "$text",
+                  "strokeWidth": {
+                    "bottom": 3
+                  },
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "B7suK",
+                      "name": "Agenda Label",
+                      "fill": "$text",
+                      "content": "Agenda",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "dyrXU",
+                  "name": "Serviços Tab",
+                  "height": 52,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "KFgVn",
+                      "name": "Serviços Label",
+                      "fill": "$muted",
+                      "content": "Serviços",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t9bKyL",
+                  "name": "Barbeiros Tab",
+                  "height": 52,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Jtdb9",
+                      "name": "Barbeiros Label",
+                      "fill": "$muted",
+                      "content": "Barbeiros",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Smrhe",
+                  "name": "Avisos Tab",
+                  "height": 52,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GIGKH",
+                      "name": "Avisos Label",
+                      "fill": "$muted",
+                      "content": "Avisos",
+                      "fontFamily": "Barlow",
+                      "fontSize": 18,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "o8eTt8",
+              "name": "Content",
+              "width": 1200,
+              "layout": "vertical",
+              "padding": [
+                48,
+                0,
+                64,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "s7uNtI",
+                  "name": "Toolbar",
+                  "width": "fill_container",
+                  "padding": [
+                    0,
+                    0,
+                    24,
+                    0
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "koKiC",
+                      "name": "Title Group",
+                      "layout": "vertical",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "BZPNP",
+                          "name": "Title",
+                          "fill": "$text",
+                          "content": "Agenda",
+                          "lineHeight": 1,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 64,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QUBpx",
+                          "name": "Date Nav",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HxDzV",
+                              "name": "Dia anterior Button",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 8,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "aNzGU",
+                                  "name": "Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "chevron-left",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "D2fWoc",
+                                  "name": "Dia anterior Label",
+                                  "fill": "$text",
+                                  "content": "Dia anterior",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LJC0C",
+                              "name": "Date Wrap",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jJ9HM",
+                                  "name": "Date",
+                                  "fill": "$text",
+                                  "content": "Terça, 5 de janeiro de 2027",
+                                  "lineHeight": 1.1,
+                                  "fontFamily": "Barlow Condensed",
+                                  "fontSize": 28,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Algl5",
+                              "name": "Próximo dia Button",
+                              "height": 48,
+                              "cornerRadius": 3,
+                              "stroke": "$line-strong",
+                              "strokeWidth": 1,
+                              "gap": 8,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "DXibx",
+                                  "name": "Próximo dia Label",
+                                  "fill": "$text",
+                                  "content": "Próximo dia",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon",
+                                  "id": "bnvFP",
+                                  "name": "Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "chevron-right",
+                                  "library": "lucide",
+                                  "fill": "$text"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TFeuN",
+                              "name": "Hoje Link",
+                              "height": 48,
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "C9csMU",
+                                  "name": "Hoje Label",
+                                  "fill": "$text",
+                                  "content": "Hoje",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RpL5T",
+                      "name": "Novo Button",
+                      "height": 52,
+                      "fill": "$accent",
+                      "cornerRadius": 3,
+                      "gap": 8,
+                      "padding": [
+                        0,
+                        24
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "rxPnf",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "plus",
+                          "library": "lucide",
+                          "fill": "$on-accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "h2iCtT",
+                          "name": "Novo Label",
+                          "fill": "$on-accent",
+                          "content": "Novo agendamento",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Rf0q1",
+                  "name": "Column Heads",
+                  "width": "fill_container",
+                  "stroke": "$text",
+                  "strokeWidth": {
+                    "bottom": 2
+                  },
+                  "padding": [
+                    0,
+                    0,
+                    0,
+                    80
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "y1lne8",
+                      "name": "Caio Head",
+                      "width": "fill_container",
+                      "padding": [
+                        0,
+                        12,
+                        12,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ngo2i",
+                          "name": "Caio Name",
+                          "fill": "$text",
+                          "content": "Caio",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ULjty",
+                      "name": "Renato Head",
+                      "width": "fill_container",
+                      "padding": [
+                        0,
+                        12,
+                        12,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hEUpK",
+                          "name": "Renato Name",
+                          "fill": "$text",
+                          "content": "Renato",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Fn09p",
+                      "name": "Téo Head",
+                      "width": "fill_container",
+                      "padding": [
+                        0,
+                        12,
+                        12,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "iQ1qy",
+                          "name": "Téo Name",
+                          "fill": "$text",
+                          "content": "Téo",
+                          "lineHeight": 1.2,
+                          "fontFamily": "Barlow Condensed",
+                          "fontSize": 28,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UNh21",
+                  "name": "Grid",
+                  "width": "fill_container",
+                  "height": 1440,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "F85VrP",
+                      "x": 80,
+                      "y": 16,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "e9yzJ",
+                      "x": 0,
+                      "y": 5,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "09:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "AMfsp",
+                      "x": 80,
+                      "y": 144,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "fCCh7",
+                      "x": 0,
+                      "y": 133,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "10:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "vHa8C",
+                      "x": 80,
+                      "y": 272,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "VP0H1",
+                      "x": 0,
+                      "y": 261,
+                      "name": "Hour Label",
+                      "enabled": false,
+                      "fill": "$muted",
+                      "content": "11:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "f7C2Ow",
+                      "x": 80,
+                      "y": 400,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "n2Rtb",
+                      "x": 0,
+                      "y": 389,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "12:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "e6LNjs",
+                      "x": 80,
+                      "y": 528,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZJIjx",
+                      "x": 0,
+                      "y": 517,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "13:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "FUu6p",
+                      "x": 80,
+                      "y": 656,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "pwvpQ",
+                      "x": 0,
+                      "y": 645,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "14:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "oz6Ys",
+                      "x": 80,
+                      "y": 784,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "Cj0Gp",
+                      "x": 0,
+                      "y": 773,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "15:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "Dp2G8",
+                      "x": 80,
+                      "y": 912,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "S1GiZ",
+                      "x": 0,
+                      "y": 901,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "16:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "F27yd",
+                      "x": 80,
+                      "y": 1040,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "Eg409",
+                      "x": 0,
+                      "y": 1029,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "17:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "JkVvk",
+                      "x": 80,
+                      "y": 1168,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "RmSnM",
+                      "x": 0,
+                      "y": 1157,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "18:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "ypfik",
+                      "x": 80,
+                      "y": 1296,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "jMii5",
+                      "x": 0,
+                      "y": 1285,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "19:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "W6gskw",
+                      "x": 80,
+                      "y": 1424,
+                      "name": "Hour Rule",
+                      "fill": "$line",
+                      "width": 1120,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "KQ3x7",
+                      "x": 0,
+                      "y": 1413,
+                      "name": "Hour Label",
+                      "fill": "$muted",
+                      "content": "20:00",
+                      "fontFamily": "Barlow",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "jgiXZ",
+                      "x": 453.3333333333333,
+                      "y": 0,
+                      "name": "Column Rule",
+                      "fill": "$line",
+                      "width": 1,
+                      "height": 1440
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "jKSMk",
+                      "x": 826.6666666666666,
+                      "y": 0,
+                      "name": "Column Rule",
+                      "fill": "$line",
+                      "width": 1,
+                      "height": 1440
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OOesB",
+                      "x": 827.6666666666666,
+                      "y": 16,
+                      "name": "Téo Off",
+                      "width": 372.3333333333333,
+                      "height": 1408,
+                      "fill": "$surface",
+                      "gap": 8,
+                      "padding": 24,
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "GFodp",
+                          "name": "Off Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "calendar-off",
+                          "library": "lucide",
+                          "fill": "$muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "CH5Ty",
+                          "name": "Off Label",
+                          "fill": "$muted",
+                          "content": "Não atende hoje",
+                          "fontFamily": "Barlow",
+                          "fontSize": 18,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ApPuE",
+                      "x": 88,
+                      "y": 82,
+                      "name": "Block 09:30",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 60,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "AVaAe",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CoVMt",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "09:30",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "lvrkH",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Sobrancelha",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qdv56",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "X2dH5",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Ana S•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Xmq4q",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "Tqf3j",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "circle-check",
+                                  "library": "lucide",
+                                  "fill": "$success"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "UHX2B",
+                                  "name": "Status Label",
+                                  "fill": "$success",
+                                  "content": "Concluído",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qYuIY",
+                      "x": 88,
+                      "y": 178,
+                      "name": "Block 10:15",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 60,
+                      "fill": "$surface",
+                      "cornerRadius": 3,
+                      "stroke": "$error",
+                      "strokeWidth": {
+                        "top": 1,
+                        "right": 1,
+                        "bottom": 1,
+                        "left": 4
+                      },
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        8
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "J8rQI",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JQqXp",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "10:15",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "fPQrE",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Corte",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Qh3LY",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "f82XVE",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Pessoa E•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "n0Nxsr",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "frDY7",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "circle-alert",
+                                  "library": "lucide",
+                                  "fill": "$error"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xMHtV",
+                                  "name": "Status Label",
+                                  "fill": "$error",
+                                  "content": "Aguardando resultado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LOyTp",
+                      "x": 88,
+                      "y": 402,
+                      "name": "Block 12:00",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 124,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "p4BKh",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "NIVNF",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "12:00",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "JPsFy",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Corte e barba",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZBN21",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "U1q2s",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Bruno L•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kldts",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "mTbN6",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cFhzn",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bzGhx",
+                      "x": 88,
+                      "y": 786,
+                      "name": "Block 15:00",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 124,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ITvXT",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pIj5V",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "15:00",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "DzuHW",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Corte e barba",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pInJ3",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "UI8fv",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Davi M•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Q6iCth",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "Q6OtI",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "w36Ye9",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yQpHA",
+                      "x": 461.3333333333333,
+                      "y": 18,
+                      "name": "Block 09:00",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 60,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VP7Vd",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TOVza",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "09:00",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "VkyD3",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Corte",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pG3FE",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "qEGFK",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Igor P•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "i4auib",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "XUPjV",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "circle-x",
+                                  "library": "lucide",
+                                  "fill": "$error"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "W91DA",
+                                  "name": "Status Label",
+                                  "fill": "$error",
+                                  "content": "Falta",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "T4ubCk",
+                      "x": 461.3333333333333,
+                      "y": 338,
+                      "name": "Block 11:30",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 60,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "I5uSIg",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OCVSq",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "11:30",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "yMiCJ",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Barba",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AweXv",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XtkzI",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Leo C•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "alEGP",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "ZmKQC",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "oMjGv",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lZ6EP",
+                      "x": 461.3333333333333,
+                      "y": 658,
+                      "name": "Block 14:00",
+                      "clip": true,
+                      "width": 357.3333333333333,
+                      "height": 60,
+                      "fill": "$bg",
+                      "cornerRadius": 3,
+                      "stroke": "$line-strong",
+                      "strokeWidth": 1,
+                      "layout": "vertical",
+                      "gap": 4,
+                      "padding": [
+                        8,
+                        12,
+                        4,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "CFGv0",
+                          "name": "Line 1",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "K9tgcz",
+                              "name": "Time",
+                              "fill": "$text",
+                              "content": "14:00",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "MUevB",
+                              "name": "Service",
+                              "fill": "$text",
+                              "content": "Corte",
+                              "fontFamily": "Barlow",
+                              "fontSize": 18,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ZbvPG",
+                          "name": "Line 2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "qFao0",
+                              "name": "Client",
+                              "fill": "$muted",
+                              "content": "Rui T•••",
+                              "fontFamily": "Barlow",
+                              "fontSize": 16,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YljHc",
+                              "name": "Status",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "s4FQx",
+                                  "name": "Status Icon",
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "calendar",
+                                  "library": "lucide",
+                                  "fill": "$muted"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xuCMB",
+                                  "name": "Status Label",
+                                  "fill": "$muted",
+                                  "content": "Agendado",
+                                  "fontFamily": "Barlow",
+                                  "fontSize": 16,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "AiBg3",
+                      "x": 72,
+                      "y": 271,
+                      "name": "Now Rule",
+                      "fill": "$text",
+                      "width": 1128,
+                      "height": 2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Bvm07",
+                      "x": 88,
+                      "y": 258,
+                      "name": "Now Tag",
+                      "height": 28,
+                      "fill": "$text",
+                      "cornerRadius": 3,
+                      "padding": [
+                        0,
+                        8
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r0oan",
+                          "name": "Now Label",
+                          "fill": "$on-accent",
+                          "content": "Agora, 11:00",
+                          "fontFamily": "Barlow",
+                          "fontSize": 16,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "bg": {
+      "type": "color",
+      "value": "#EEECE9"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#E0DDD8"
+    },
+    "text": {
+      "type": "color",
+      "value": "#241C17"
+    },
+    "muted": {
+      "type": "color",
+      "value": "#5F554D"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#4A3225"
+    },
+    "on-accent": {
+      "type": "color",
+      "value": "#F6F4F1"
+    },
+    "line": {
+      "type": "color",
+      "value": "#241C1729"
+    },
+    "line-strong": {
+      "type": "color",
+      "value": "#7C7168"
+    },
+    "error": {
+      "type": "color",
+      "value": "#96400B"
+    },
+    "success": {
+      "type": "color",
+      "value": "#45592B"
+    },
+    "pole-red": {
+      "type": "color",
+      "value": "#C4202B"
+    },
+    "pole-white": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "pole-blue": {
+      "type": "color",
+      "value": "#1F4C9A"
+    }
+  }
+}
