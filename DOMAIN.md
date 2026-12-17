@@ -1,0 +1,225 @@
+# DOMAIN: SAM Barber
+
+Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade para banco, servidor e telas.
+
+**R** é regra aprovada. Os testes citam o número, que nunca é reaproveitado.
+
+## 1. Palavras do negócio
+
+| Termo | Significado | No código |
+|---|---|---|
+| Serviço | O que a barbearia oferece, com duração e preço | `Service` |
+| Barbeiro | Quem atende | `Barber` |
+| Expediente | Dias e horas em que o barbeiro trabalha toda semana | `WorkingHours` |
+| Folga | Período em que o barbeiro não atende | `TimeOff` |
+| Agendamento | Reserva de um serviço com um barbeiro, num horário | `Appointment` |
+| Cliente | Quem agenda, com ou sem conta | `customer` |
+| Conta | Cadastro opcional do cliente | `CustomerAccount` |
+| Código | 6 dígitos que provam que o celular ou o e-mail é da pessoa | `VerificationCode` |
+| Falta | O cliente não apareceu | `no_show` |
+| Link de cancelamento | Endereço secreto que abre um único agendamento | `cancelToken` |
+| Aviso | Mensagem enviada ao cliente | `Notification` |
+
+## 2. Pessoas e permissões
+
+| Ação | Cliente | Barbeiro | Admin |
+|---|---|---|---|
+| Cadastrar serviços, barbeiros, expedientes e folgas | Não | Não | Sim |
+| Agendar | Sim | Sim, na própria agenda (R15) | Sim |
+| Ver agenda | Só os próprios agendamentos, pelo link ou com código | Só a própria | Todas |
+| Cancelar | Pelo link ou com código, dentro do prazo | Só os da própria agenda (R15), com motivo | Sim, com motivo |
+| Marcar conclusão ou falta | Não | Só na própria agenda (R15) | Sim |
+| Corrigir conclusão ou falta | Não | Não | Sim |
+
+## 3. Regras
+
+### Base
+
+- **R1.** O admin cadastra serviços com duração e preço.
+- **R2.** O admin cadastra barbeiros, com expediente e folgas.
+- **R3.** O cliente escolhe serviço, barbeiro e horário livre, e agenda sem criar conta.
+- **R4.** Nome, sobrenome e celular são obrigatórios para agendar.
+- **R5.** Dois agendamentos ativos do mesmo barbeiro nunca ocupam o mesmo horário, nem em parte.
+- **R6.** O cliente cancela pelo link até 2 horas antes do horário. Faltando exatamente 2 horas, ainda pode.
+- **R7.** Uma folga é cadastrada com pelo menos 2 semanas (14 dias) de antecedência.
+- **R8.** Ao cadastrar a folga, os agendamentos daquele período são cancelados e os clientes, avisados.
+- **R9.** Admin e barbeiro também agendam, cancelam e registram falta.
+- **R10.** O barbeiro informa o motivo quando cancela.
+- **R11.** O agendamento atendido é marcado como concluído.
+- **R12.** O admin vê todas as agendas; o barbeiro vê só a dele.
+- **R13.** O cliente recebe o link de cancelamento e os avisos pelo WhatsApp.
+
+### Complementares
+
+- **R14.** E-mail é um campo opcional do agendamento. Se preenchido, o aviso também vai por e-mail.
+- **R15.** O barbeiro só age na própria agenda.
+- **R16.** Imprevisto com menos de 2 semanas não é folga: barbeiro ou admin cancela cada agendamento, com motivo.
+- **R17.** O admin também informa o motivo quando cancela.
+- **R18.** O motivo é interno. O cliente recebe só o aviso de cancelamento e o convite para remarcar, porque o texto pode ter algo pessoal.
+- **R19.** O cliente agenda para até 30 dias à frente.
+- **R20.** Quem agenda com menos de 2 horas de antecedência é avisado, antes de confirmar, de que não poderá cancelar pelo link.
+- **R21.** Passado o prazo, o link mostra o agendamento e o telefone da barbearia, sem o botão de cancelar.
+- **R22.** Conclusão e falta só podem ser marcadas depois do horário de início.
+- **R23.** Cada agendamento tem um serviço, e todo barbeiro faz todos os serviços.
+- **R24.** Os horários são oferecidos de 15 em 15 minutos, e o serviço inteiro precisa caber no expediente.
+- **R25.** O agendamento guarda nome, duração e preço do serviço no momento da reserva. Mudança posterior não o altera.
+- **R26.** Mudar o expediente não cancela o que já está marcado; o sistema mostra ao admin os agendamentos que ficaram fora.
+- **R27.** Serviço ou barbeiro com histórico é desativado, não apagado. Um barbeiro com agendamentos futuros não pode ser desativado.
+- **R28.** Um celular pode ter no máximo 2 agendamentos futuros feitos pelo site.
+- **R29.** Todos os horários seguem o fuso de São Paulo.
+- **R30.** Falha no envio do aviso não desfaz o agendamento nem o cancelamento. A falha fica visível ao admin.
+- **R35.** Só o admin corrige uma conclusão ou falta marcada por engano, e fica registrado quem mudou e quando.
+
+### Acesso do cliente
+
+- **R36.** O site nunca mostra agendamentos só com o número do celular. Sempre pede um código.
+- **R37.** O cliente entra com o celular e um código de 6 dígitos, enviado pelo WhatsApp. Não existe senha de cliente.
+- **R38.** O código vale 5 minutos, funciona uma vez e aceita até 5 tentativas. Cada contato recebe no máximo 5 códigos por hora, com 1 minuto entre eles.
+- **R39.** A resposta ao pedir o código é a mesma, tenha o contato agendamentos ou conta, ou não.
+- **R40.** Sem conta, o código abre só os agendamentos futuros daquele celular, para ver ou cancelar no prazo de R6. O acesso dura 30 minutos.
+- **R41.** Depois de validar o código, o cliente pode criar a conta com nome, sobrenome e e-mail opcional. Ele fica conectado por 30 dias, e os dados já vêm preenchidos ao agendar.
+- **R42.** A conta mostra os agendamentos futuros e o histórico a partir da criação dela, com os filtros Próximos, Anteriores e Cancelados. O histórico de antes não aparece, porque o número pode ter sido de outra pessoa.
+- **R43.** O cliente pode excluir a conta. Os agendamentos futuros continuam válidos e acessíveis pelo link.
+- **R44.** A conta de cliente nunca dá acesso à área interna.
+- **R46.** A conta tem identidade própria. Trocar o celular ou o e-mail não cria outra conta nem perde o histórico.
+- **R47.** O e-mail confirmado por código também serve para entrar e recuperar a conta. E-mail não confirmado não serve.
+- **R48.** Trocar o celular da conta exige um código no número novo e outro no número antigo ou no e-mail confirmado.
+
+### Só para a demo pública
+
+- **R31.** O visitante entra na área interna por dois botões, "Ver como admin" e "Ver como barbeiro", sem senha.
+- **R32.** Os avisos são simulados: o sistema mostra a mensagem que seria enviada, sem enviar nada.
+- **R33.** O formulário já vem com dados fictícios e pede para não usar dados reais. Na área interna, sobrenome e celular aparecem mascarados, porque qualquer visitante pode entrar nela.
+- **R34.** Todos os dados voltam ao exemplo inicial uma vez por dia.
+- **R45.** O código aparece na tela, marcado como simulado. Por isso, agendamento, busca e conta só aceitam celulares de uma faixa de exemplo, e nenhum número real é guardado.
+
+## 4. Estados do agendamento
+
+| De | Para | Quem causa | Efeito |
+|---|---|---|---|
+| — | Agendado | Cliente, barbeiro ou admin | Ocupa o horário e envia o link |
+| Agendado | Cancelado pelo cliente | Cliente, até 2 horas antes | Libera o horário |
+| Agendado | Cancelado pela barbearia | Barbeiro, admin ou folga | Libera o horário, guarda o motivo e avisa o cliente |
+| Agendado | Concluído | Barbeiro ou admin | Encerra |
+| Agendado | Falta | Barbeiro ou admin | Encerra |
+| Concluído | Falta | Admin, para corrigir | Registra quem mudou e quando |
+| Falta | Concluído | Admin, para corrigir | Registra quem mudou e quando |
+
+Transição fora da tabela é erro, e o sistema recusa. Repetir o cancelamento não gera um segundo aviso.
+
+## 5. Dados
+
+🔒 marca dado pessoal.
+
+```mermaid
+erDiagram
+  BARBER ||--o{ WORKING_HOURS : "trabalha em"
+  BARBER ||--o{ TIME_OFF : "tem"
+  BARBER ||--o{ APPOINTMENT : "atende"
+  SERVICE ||--o{ APPOINTMENT : "é reservado em"
+  APPOINTMENT ||--o{ NOTIFICATION : "gera"
+  APPOINTMENT ||--o{ APPOINTMENT_EVENT : "registra"
+  USER |o--o| BARBER : "acessa como"
+  USER ||--o| CUSTOMER_ACCOUNT : "acessa como"
+  CUSTOMER_ACCOUNT |o--o{ APPOINTMENT : "reúne"
+
+  USER {
+    uuid id PK
+    text email UK "🔒 opcional para cliente"
+    timestamptz email_verified_at "opcional"
+    text phone UK "🔒 só cliente"
+    enum role "admin, barber ou customer"
+  }
+  CUSTOMER_ACCOUNT {
+    uuid id PK
+    uuid user_id FK "único"
+    text first_name "🔒"
+    text last_name "🔒"
+    timestamptz created_at
+  }
+  VERIFICATION_CODE {
+    uuid id PK
+    text contact "🔒 celular ou e-mail"
+    text code_hash
+    int attempts
+    timestamptz expires_at
+    timestamptz used_at "opcional"
+  }
+  BARBER {
+    uuid id PK
+    uuid user_id FK "único, opcional"
+    text name "🔒"
+    boolean active
+  }
+  SERVICE {
+    uuid id PK
+    text name
+    int duration_minutes "maior que zero"
+    int price_cents "zero ou mais"
+    boolean active
+  }
+  WORKING_HOURS {
+    uuid id PK
+    uuid barber_id FK
+    int weekday
+    time starts_at
+    time ends_at "depois do início"
+  }
+  TIME_OFF {
+    uuid id PK
+    uuid barber_id FK
+    timestamptz starts_at
+    timestamptz ends_at "depois do início"
+    timestamptz created_at
+  }
+  APPOINTMENT {
+    uuid id PK
+    uuid barber_id FK
+    uuid service_id FK
+    uuid customer_account_id FK "opcional"
+    text service_name "cópia"
+    int price_cents "cópia"
+    timestamptz starts_at
+    timestamptz ends_at "depois do início"
+    enum status
+    text customer_first_name "🔒"
+    text customer_last_name "🔒"
+    text customer_phone "🔒"
+    text customer_email "🔒 opcional"
+    text cancel_token_hash UK
+    text cancel_reason "opcional; pode ter dado pessoal"
+    uuid canceled_by FK "opcional"
+    timestamptz created_at
+  }
+  APPOINTMENT_EVENT {
+    uuid id PK
+    uuid appointment_id FK
+    enum from_status "vazio na criação"
+    enum to_status
+    enum actor "customer, barber, admin ou system"
+    uuid user_id FK "opcional"
+    timestamptz created_at
+  }
+  NOTIFICATION {
+    uuid id PK
+    uuid appointment_id FK
+    enum channel "whatsapp ou email"
+    enum kind
+    enum status
+    timestamptz created_at
+  }
+```
+
+O próprio banco impede a sobreposição de R5, com uma restrição de exclusão por barbeiro e intervalo que ignora os cancelados. O fim de um atendimento pode ser o começo do seguinte.
+
+`APPOINTMENT_EVENT` guarda cada mudança de estado, com quem fez e quando.
+
+As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do Better Auth, que pode dar outros nomes e colunas. Ele exige e-mail em todo usuário: para cliente sem e-mail, a solução é definida na fatia da entrada por código.
+
+## 6. Pendências
+
+| Pendência | Quando resolver |
+|---|---|
+| Faixa de celulares de exemplo que não pertença a ninguém | Antes da fatia 4 |
+| Número que muda de dono: quem recebe o número antigo de alguém conseguiria entrar na conta dessa pessoa | Antes de qualquer uso real. Não afeta a demo |
+| Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
