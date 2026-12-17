@@ -1,0 +1,37 @@
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# next.js / build output
+.next/
+out/
+/build
+/coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# env files: ignore all, keep only the example
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+*.log
+
+# vercel
+.vercel/
+
+# cloudflare
+.wrangler/
+
+# design: mockup copies and heavy, regenerable PNGs
+design/assets/
+design/*.png
+
+# internal material: kept locally, never tracked
+/images/
+.impeccable/
+Claude outputs/
