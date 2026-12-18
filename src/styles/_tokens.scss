@@ -1,0 +1,74 @@
+// Values from DESIGN.md (keep both in step). Names from the site standards.
+@use "mixins" as *;
+
+:root {
+  // Colors, named by role
+  --color-bg: #eeece9;
+  --color-surface: #e0ddd8;
+  --color-text: #241c17;
+  --color-muted: #5f554d;
+  --color-accent: #4a3225;
+  --color-accent-hover: #33211a;
+  --color-on-accent: #f6f4f1;
+  --color-line: rgba(36, 28, 23, 0.16); // decorative dividers only
+  --color-line-strong: #7c7168; // borders of controls
+  --color-error: #96400b;
+  --color-success: #45592b;
+  // Barber pole only
+  --color-pole-red: #c4202b;
+  --color-pole-white: #ffffff;
+  --color-pole-blue: #1f4c9a;
+
+  // Focus
+  --color-focus: #241c17;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  // Type. The vw cap keeps large text from overflowing a phone at 200%
+  --text-wordmark: clamp(min(5.25rem, 21.5vw), 16vw, 15rem);
+  --text-h1: clamp(min(3.25rem, 13vw), 5.4vw, 4.75rem);
+  --text-h2: clamp(min(2.25rem, 11vw), 3.4vw, 3rem);
+  --text-h3: clamp(min(1.5rem, 9vw), 2vw, 1.75rem);
+  --text-price: clamp(min(1.625rem, 9vw), 2.5vw, 2.25rem);
+  --text-body: 1.125rem;
+  --text-label: 1rem;
+  --measure: 65ch;
+
+  // Spacing: only these values
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  // Shape
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --hairline: 1px;
+  --rule-accent: 4px; // line on the left of an error
+  --button-h: 52px;
+
+  // Motion
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --stagger: 80ms;
+  --ease-out: ease-out;
+  --ease-emphasis: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Layout
+  --container-max: 1200px;
+  --column-max: 640px;
+  --gutter: var(--space-24);
+  --section-pad: var(--space-48);
+  --header-h: 72px;
+
+  @include from(lg) {
+    --section-pad: var(--space-96);
+  }
+}

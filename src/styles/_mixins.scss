@@ -1,0 +1,33 @@
+@use "sass:map";
+
+// Media queries do not accept var(), so breakpoints are Sass values
+$breakpoints: (
+  md: 768px,
+  lg: 1024px,
+  xl: 1440px,
+);
+
+@mixin from($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error "Unknown breakpoint: #{$bp}. Use md, lg or xl.";
+  }
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Motion is opt-in: static is the default
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin tap-target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: var(--space-48);
+  min-height: var(--space-48);
+}
