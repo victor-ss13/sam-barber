@@ -1,0 +1,40 @@
+import { betterAuth } from "better-auth";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { describeError, log } from "../log";
+
+type AuthConfig<TSchema extends Record<string, unknown>> = {
+  db: NodePgDatabase<TSchema>;
+  secret: string;
+  baseURL: string;
+};
+
+export function createAuth<TSchema extends Record<string, unknown>>(config: AuthConfig<TSchema>) {
+  return betterAuth({
+    secret: config.secret,
+    baseURL: config.baseURL,
+    // The adapter reads the tables from the schema given to drizzle()
+    database: drizzleAdapter(config.db, { provider: "pg" }),
+    advanced: { database: { generateId: "uuid" } },
+    // Nobody signs up as staff: accounts are created by db:create-admin
+    emailAndPassword: { enabled: true, disableSignUp: true },
+    user: {
+      additionalFields: {
+        // input: false = never accepted from a request. The default is the least access
+        role: { type: "string", required: true, input: false, defaultValue: "customer" },
+      },
+    },
+    // In the database because instances do not share memory. On in development too
+    rateLimit: { enabled: true, storage: "database" },
+    telemetry: { enabled: false },
+    logger: {
+      // The library's messages and arguments may carry query parameters: they are dropped
+      log: (level, _message, ...args) => {
+        const error = args.find((arg) => arg instanceof Error);
+        log(level, { result: `auth_library_${level}`, ...(error ? describeError(error) : {}) });
+      },
+    },
+  });
+}
+
+export type Auth = ReturnType<typeof createAuth>;
