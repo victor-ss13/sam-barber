@@ -1,0 +1,31 @@
+# Development database for computers with Docker. Nothing else in the project depends on it.
+name: sam-barber
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: sam_barber
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: sam_barber
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # PostgreSQL 18 keeps the data in a version folder below this one
+      - pgdata:/var/lib/postgresql
+    configs:
+      - source: create-test-db
+        target: /docker-entrypoint-initdb.d/10-create-test-db.sql
+    healthcheck:
+      # Over TCP: the temporary server of the first start only listens on the socket
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sam_barber", "-d", "sam_barber"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  pgdata:
+
+configs:
+  create-test-db:
+    content: CREATE DATABASE sam_barber_test;
