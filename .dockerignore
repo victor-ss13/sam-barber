@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+.env
+.env.*
+*.log
+design
+Claude outputs
+tests
+vitest.config.mts
