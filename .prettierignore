@@ -1,0 +1,7 @@
+*.md
+design/
+.claude/
+.impeccable/
+Claude outputs/
+package-lock.json
+drizzle/

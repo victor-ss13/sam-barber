@@ -1,0 +1,8 @@
+#!/bin/sh
+# Removes attribution trailers from every commit message.
+# Enable once per clone: git config core.hooksPath .githooks
+msg_file="$1"
+tmp_file="$msg_file.tmp"
+grep -v -i -E '^(co-authored-by:|claude-session:)|generated with \[?claude code' "$msg_file" > "$tmp_file"
+git stripspace < "$tmp_file" > "$msg_file"
+rm -f "$tmp_file"
