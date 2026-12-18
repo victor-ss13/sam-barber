@@ -20,6 +20,7 @@ The standards assume a static site. Here there is a server, so these do **not** 
 - Every internal page and action calls `requireRole` (`src/app/_auth/require-role.ts`). `proxy.ts` alone is not protection.
 - Only `compose.yaml` may depend on Docker: application, scripts and tests use the database address alone. The other computer uses a cloud database.
 - Logs never carry passwords, cookies, codes, e-mails, phones, names or database error messages.
+- `experimental.authInterrupts` (`forbidden()`, the real 403) is experimental in Next.js: check it at every Next update, including an HTTP request to `/equipe` as a customer, which the tests do not cover.
 - Before using an API, read the documentation of the installed version (`node_modules/next/dist/docs/`, the types of `better-auth`).
 
 ## Source of truth
