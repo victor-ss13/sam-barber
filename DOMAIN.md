@@ -69,6 +69,9 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R29.** Todos os horários seguem o fuso de São Paulo.
 - **R30.** Falha no envio do aviso não desfaz o agendamento nem o cancelamento. A falha fica visível ao admin.
 - **R35.** Só o admin corrige uma conclusão ou falta marcada por engano, e fica registrado quem mudou e quando.
+- **R49.** O nome do serviço é único, sem diferenciar maiúsculas de minúsculas, inclusive entre os desativados.
+- **R50.** A duração do serviço é um múltiplo de 15 minutos.
+- **R51.** Serviço nunca é excluído, com ou sem histórico: só desativado e reativado.
 
 ### Acesso do cliente
 
