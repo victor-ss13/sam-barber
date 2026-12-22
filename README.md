@@ -97,6 +97,17 @@ The image gets no secret at build time. At run time it needs `DATABASE_URL`, `BE
 
 - **The database refuses the password after a new `.env`:** the Docker volume keeps the password of its first start. `docker compose down -v` erases this project's local data; then start again.
 
-## Publish
+## Publishing
 
-Not set up yet.
+Only `main` is published, on Vercel, with the database on Neon. Both run in São Paulo (`gru1` in `vercel.json`). Other branches are not deployed: `**` also covers names with a slash, and `main` stays on because a branch that matches a rule set to `true` is deployed.
+
+Variables required in Production: `DATABASE_URL` (the address with the pooler), `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`.
+
+To change the database:
+
+1. Apply the migration with the direct address, without the pooler: `DATABASE_URL=<direct address> npm run db:migrate`.
+2. Only then push the code.
+
+A column that is dropped or renamed takes two publications: first the code that no longer uses it, then the migration.
+
+A `DATABASE_URL` already set in the terminal wins over the one in `.env`: `--env-file-if-exists` does not replace a variable that exists.
