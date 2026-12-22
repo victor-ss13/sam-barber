@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { requireRole } from "@/app/_auth/require-role";
 import { SignOutButton } from "@/components/SignOutButton";
 import { locales, rootLocale } from "@/i18n/locales";
@@ -13,10 +14,18 @@ export default async function StaffPage() {
 
   return (
     <main id="main" className="container page">
-      <h1>{dict.staff.title}</h1>
+      <h1 className="page-title">{dict.staff.title}</h1>
       <p>
         {dict.staff.signedInAs} <strong>{dict.staff.roles[role]}</strong>.
       </p>
+      {/* Only the admin sees the link. The page behind it checks the role again. */}
+      {role === "admin" ? (
+        <p>
+          <Link href="/equipe/servicos" className="link-tap">
+            {dict.staff.servicesLink}
+          </Link>
+        </p>
+      ) : null}
       <SignOutButton label={dict.staff.signOut} failed={dict.staff.signOutFailed} />
     </main>
   );

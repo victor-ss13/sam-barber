@@ -158,3 +158,30 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+// Secondary action next to a filled button. Add it to .button
+.button-outline {
+  border-color: var(--color-line-strong);
+  background: transparent;
+  color: var(--color-text);
+
+  &:hover {
+    background: var(--color-surface);
+  }
+}
+
+a.button {
+  text-decoration: none;
+}
+
+// Page title of the internal area: h1 in the h2 size (DESIGN.md)
+.page-title {
+  font-size: var(--text-h2);
+  line-height: 1.1;
+}
+
+// A plain link with the minimum touch size
+.link-tap {
+  @include tap-target;
+  justify-content: flex-start;
+}

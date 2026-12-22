@@ -1,0 +1,42 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-24);
+
+  label {
+    font-weight: 500;
+  }
+
+  input {
+    min-height: var(--space-48);
+    padding-inline: var(--space-12);
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--color-error);
+    border-left-width: var(--rule-accent);
+  }
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+
+// Error below the field, with an icon. The field points to it with aria-describedby
+.error {
+  margin: 0;
+  color: var(--color-error);
+
+  svg {
+    margin-right: var(--space-8);
+    vertical-align: middle;
+  }
+}
