@@ -255,8 +255,8 @@ test("R27 and R51: deactivating and reactivating keep the record", async () => {
 });
 
 test("R51: the module has no way to delete a service", async () => {
-  const module = await import("@/server/catalog/services");
-  expect(Object.keys(module).filter((name) => /delete|remove|destroy/i.test(name))).toEqual([]);
+  const catalog = await import("@/server/catalog/services");
+  expect(Object.keys(catalog).filter((name) => /delete|remove|destroy/i.test(name))).toEqual([]);
 });
 
 describe("editing", () => {
