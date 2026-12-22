@@ -2,7 +2,8 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { getEnv } from "../env";
 import { describeError, log } from "../log";
-import * as schema from "./schema";
+import * as businessSchema from "./business-schema";
+import * as authSchema from "./schema";
 
 // Kept on globalThis so that hot reload in development does not open a new pool each time
 const cache = globalThis as unknown as { pool?: Pool };
@@ -22,4 +23,4 @@ export function getPool() {
   return cache.pool;
 }
 
-export const getDb = () => drizzle(getPool(), { schema });
+export const getDb = () => drizzle(getPool(), { schema: { ...authSchema, ...businessSchema } });
