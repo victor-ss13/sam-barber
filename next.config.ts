@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Self-contained server for the Docker image
   output: "standalone",
+  // In development Next prints the arguments of every Server Action: names and e-mails
+  logging: { serverFunctions: false },
   experimental: {
     // One root layout per language, so the 404 needs global-not-found
     globalNotFound: true,

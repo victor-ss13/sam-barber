@@ -7,7 +7,7 @@ import { locales, rootLocale } from "@/i18n/locales";
 import { formatPriceInput } from "@/server/catalog/money";
 import { findService } from "@/server/catalog/services";
 import { getDb } from "@/server/db/client";
-import styles from "../services.module.scss";
+import styles from "@/styles/register.module.scss";
 import { setServiceActiveAction, updateServiceAction } from "../actions";
 
 const { dict } = locales[rootLocale];

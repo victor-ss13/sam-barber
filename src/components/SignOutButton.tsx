@@ -7,9 +7,10 @@ import { ErrorMessage } from "@/components/ErrorMessage";
 type SignOutButtonProps = {
   label: string;
   failed: string;
+  className?: string;
 };
 
-export function SignOutButton({ label, failed }: SignOutButtonProps) {
+export function SignOutButton({ label, failed, className = "button" }: SignOutButtonProps) {
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -30,7 +31,7 @@ export function SignOutButton({ label, failed }: SignOutButtonProps) {
   return (
     <>
       <ErrorMessage>{error}</ErrorMessage>
-      <button type="button" className="button" onClick={signOut}>
+      <button type="button" className={className} onClick={signOut}>
         {label}
       </button>
     </>

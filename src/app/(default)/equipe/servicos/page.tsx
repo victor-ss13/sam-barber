@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/app/_auth/require-role";
+import { ActiveStatus } from "@/components/ActiveStatus";
 import { locales, rootLocale } from "@/i18n/locales";
 import { listServices } from "@/server/catalog/services";
 import { formatPrice } from "@/server/catalog/money";
 import { getDb } from "@/server/db/client";
-import styles from "./services.module.scss";
+import styles from "@/styles/register.module.scss";
 
 const { dict } = locales[rootLocale];
 const text = dict.services;
@@ -42,20 +43,7 @@ export default async function ServicesPage() {
                   {item.durationMinutes} {text.minutes} · {formatPrice(item.priceCents)}
                 </span>
               </div>
-              <span className={item.active ? styles.active : styles.inactive}>
-                {item.active ? (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="2" />
-                    <path d="M6 10.5l3 3 5-6" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                ) : (
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="2" />
-                    <path d="M6 10h8" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                )}
-                {item.active ? text.active : text.inactive}
-              </span>
+              <ActiveStatus active={item.active} labels={text} />
               <Link href={`/equipe/servicos/${item.id}`} className="link-tap">
                 {text.edit}
                 <span className="sr-only"> {item.name}</span>

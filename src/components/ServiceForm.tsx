@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useRef, type MouseEvent } from "react";
+import { Field } from "@/components/Field";
 import type { Dictionary } from "@/i18n/pt";
 import type { FormState, FormValues } from "@/app/(default)/equipe/servicos/form-state";
-import styles from "./ServiceForm.module.scss";
 
 type ServiceFormProps = {
   // A Server Action, already bound to the id when it edits
@@ -11,15 +11,6 @@ type ServiceFormProps = {
   initialValues: FormValues;
   labels: Dictionary["services"]["form"];
 };
-
-function ErrorIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="2" />
-      <path d="M10 5.5v5.5M10 13.5v1" stroke="currentColor" strokeWidth="2" />
-    </svg>
-  );
-}
 
 export function ServiceForm({ action, initialValues, labels }: ServiceFormProps) {
   const [state, formAction, pending] = useActionState(action, {
@@ -35,60 +26,31 @@ export function ServiceForm({ action, initialValues, labels }: ServiceFormProps)
 
   const { values, errors } = state;
   const fields = [
-    { key: "name", label: labels.name, hint: "", inputMode: undefined, autoComplete: "off" },
-    {
-      key: "duration",
-      label: labels.duration,
-      hint: labels.durationHint,
-      inputMode: "numeric",
-      autoComplete: "off",
-    },
-    {
-      key: "price",
-      label: labels.price,
-      hint: labels.priceHint,
-      inputMode: "decimal",
-      autoComplete: "off",
-    },
+    { key: "name", label: labels.name, hint: "", inputMode: undefined },
+    { key: "duration", label: labels.duration, hint: labels.durationHint, inputMode: "numeric" },
+    { key: "price", label: labels.price, hint: labels.priceHint, inputMode: "decimal" },
   ] as const;
 
   return (
     // noValidate: the rules run on the server, and the error text comes from our dictionary
     <form ref={form} action={formAction} noValidate>
-      {fields.map(({ key, label, hint, inputMode, autoComplete }) => {
+      {fields.map(({ key, label, hint, inputMode }) => {
         const code = errors[key];
-        const message = code ? (labels.errors[key] as Record<string, string>)[code] : undefined;
-        const hintId = `${key}-hint`;
-        const errorId = `${key}-error`;
         return (
-          <div className={styles.field} key={key}>
-            <label htmlFor={key}>{label}</label>
-            {hint ? (
-              <p id={hintId} className={styles.hint}>
-                {hint}
-              </p>
-            ) : null}
-            <input
-              id={key}
-              name={key}
-              // type="text": number inputs accept "1e3" and format by the browser language
-              type="text"
-              inputMode={inputMode}
-              autoComplete={autoComplete}
-              defaultValue={values[key]}
-              aria-required="true"
-              aria-invalid={message ? "true" : undefined}
-              aria-describedby={
-                [hint ? hintId : "", message ? errorId : ""].filter(Boolean).join(" ") || undefined
-              }
-            />
-            {message ? (
-              <p id={errorId} className={styles.error}>
-                <ErrorIcon />
-                {message}
-              </p>
-            ) : null}
-          </div>
+          <Field
+            key={key}
+            id={key}
+            name={key}
+            label={label}
+            hint={hint}
+            error={code ? (labels.errors[key] as Record<string, string>)[code] : undefined}
+            // type="text": number inputs accept "1e3" and format by the browser language
+            type="text"
+            inputMode={inputMode}
+            autoComplete="off"
+            defaultValue={values[key]}
+            aria-required="true"
+          />
         );
       })}
       <button

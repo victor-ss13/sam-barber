@@ -1,0 +1,32 @@
+.access {
+  margin-top: var(--space-48);
+  padding-top: var(--space-24);
+  border-top: var(--hairline) solid var(--color-line-strong);
+}
+
+.note {
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+
+.second {
+  margin-top: var(--space-24);
+}
+
+.password {
+  margin-block: var(--space-24);
+  padding: var(--space-16);
+  border-left: var(--rule-accent) solid var(--color-text);
+  background: var(--color-surface);
+
+  h3 {
+    margin-top: 0;
+  }
+
+  code {
+    display: block;
+    font-size: var(--text-h3);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+}

@@ -20,12 +20,24 @@ export default async function StaffPage() {
       </p>
       {/* Only the admin sees the link. The page behind it checks the role again. */}
       {role === "admin" ? (
-        <p>
-          <Link href="/equipe/servicos" className="link-tap">
-            {dict.staff.servicesLink}
-          </Link>
-        </p>
+        <>
+          <p>
+            <Link href="/equipe/servicos" className="link-tap">
+              {dict.staff.servicesLink}
+            </Link>
+          </p>
+          <p>
+            <Link href="/equipe/barbeiros" className="link-tap">
+              {dict.staff.barbersLink}
+            </Link>
+          </p>
+        </>
       ) : null}
+      <p>
+        <Link href="/equipe/senha" className="link-tap">
+          {dict.staff.changePasswordLink}
+        </Link>
+      </p>
       <SignOutButton label={dict.staff.signOut} failed={dict.staff.signOutFailed} />
     </main>
   );

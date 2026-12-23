@@ -4,6 +4,9 @@ import { createAuth, type Auth } from "./create-auth";
 
 let auth: Auth | undefined;
 
+export const hashPassword = async (password: string) =>
+  (await getAuth().$context).password.hash(password);
+
 // Created on first use: importing this file needs no environment variable
 export function getAuth(): Auth {
   auth ??= createAuth({
