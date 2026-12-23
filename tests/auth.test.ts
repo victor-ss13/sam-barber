@@ -58,14 +58,23 @@ describe("sign in", () => {
 test("signing up through the API is refused", async () => {
   const before = await count('"user"');
 
-  const response = await post("/sign-up/email", {
+  const body = {
     name: "Intruder",
     email: "intruder@example.test",
     password: "a-long-test-password",
     role: "admin",
-  });
+  };
 
-  expect(response.status).toBe(400);
+  // Closed twice: the route is not exposed, and the library has sign-up disabled
+  expect((await post("/sign-up/email", body)).status).toBe(404);
+  const library = await getAuth().handler(
+    new Request("http://localhost:3000/api/auth/sign-up/email", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: "http://localhost:3000" },
+      body: JSON.stringify(body),
+    }),
+  );
+  expect(library.status).toBe(400);
   expect(await count('"user"')).toBe(before);
 });
 

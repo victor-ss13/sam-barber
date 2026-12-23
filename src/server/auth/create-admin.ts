@@ -1,9 +1,10 @@
 import { z } from "zod";
 import type { Auth } from "./create-auth";
+import { minPasswordLength } from "./password-rules";
 
 const input = z.object({
   ADMIN_EMAIL: z.email(),
-  ADMIN_PASSWORD: z.string().min(8).max(128),
+  ADMIN_PASSWORD: z.string().min(minPasswordLength).max(128),
 });
 
 export async function createAdmin(auth: Auth, source: Record<string, string | undefined>) {

@@ -97,6 +97,9 @@ export const pt = {
   },
   errors: {
     invalid_input: "Confira os dados informados e tente de novo.",
+    wrong_password: "A senha atual está incorreta. Confira e tente de novo.",
+    password_too_short: "A senha nova precisa ter pelo menos 12 caracteres.",
+    password_unchanged: "A senha nova precisa ser diferente da atual.",
     unauthorized: "Acesso não autorizado.",
     not_found: "Não encontramos o que você pediu.",
     too_many_requests: "Muitas tentativas. Espere alguns segundos e tente de novo.",

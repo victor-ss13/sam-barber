@@ -2,6 +2,8 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { describeError, log } from "../log";
+import { isBlockedBarber } from "./barber-gate";
+import { minPasswordLength, passwordHooks } from "./password-rules";
 
 type AuthConfig<TSchema extends Record<string, unknown>> = {
   db: NodePgDatabase<TSchema>;
@@ -17,7 +19,18 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
     database: drizzleAdapter(config.db, { provider: "pg" }),
     advanced: { database: { generateId: "uuid" } },
     // Nobody signs up as staff: accounts are created by db:create-admin
-    emailAndPassword: { enabled: true, disableSignUp: true },
+    // The minimum applies to new passwords. Sign-in does not check it: older ones still work
+    emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength },
+    hooks: passwordHooks(config.db),
+    databaseHooks: {
+      session: {
+        create: {
+          // R55: a deactivated barber does not get in. The answer is the same 401 of a
+          // wrong password
+          before: async (session) => !(await isBlockedBarber(config.db, session.userId)),
+        },
+      },
+    },
     user: {
       additionalFields: {
         // input: false = never accepted from a request. The default is the least access

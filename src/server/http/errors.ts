@@ -2,6 +2,9 @@ import { locales, rootLocale } from "@/i18n/locales";
 
 const statuses = {
   invalid_input: 400,
+  wrong_password: 400,
+  password_too_short: 400,
+  password_unchanged: 400,
   unauthorized: 401,
   not_found: 404,
   too_many_requests: 429,

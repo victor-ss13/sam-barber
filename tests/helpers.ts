@@ -1,11 +1,13 @@
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { getAuth } from "@/server/auth";
 import { handleAuthRequest } from "@/server/http/auth-handler";
 import type { Role } from "@/server/auth/roles";
+import { getPool } from "@/server/db/client";
 
 export const password = "a-long-test-password";
 
-export async function createUser(role: Role) {
+// A barber only gets in with an active barber record, so one is created with the user
+export async function createUser(role: Role, { password: secret = password } = {}) {
   const context = await getAuth().$context;
   const email = `${role}-${randomUUID()}@example.test`;
   const user = await context.internalAdapter.createUser(
@@ -16,16 +18,24 @@ export async function createUser(role: Role) {
     userId: user.id,
     providerId: "credential",
     accountId: user.id,
-    password: await context.password.hash(password),
+    password: await context.password.hash(secret),
   });
-  return { id: user.id, email };
+  let barberId = "";
+  if (role === "barber") {
+    const { rows } = await getPool().query(
+      "insert into barber (name, user_id) values ($1::text, $2::uuid) returning id",
+      [`Barbeiro de teste ${randomUUID()}`, user.id],
+    );
+    barberId = rows[0].id;
+  }
+  return { id: user.id, email, barberId };
 }
 
-let caller = 0;
+// Each request comes from another IP, so the attempt limit does not mix the tests. Random,
+// because the counters stay in the database from one test file to the next
+const anyIp = () => `198.18.${randomInt(256)}.${randomInt(1, 255)}`;
 
-// Each request comes from another IP, so the attempt limit does not mix the tests
 export function post(path: string, body: unknown, { cookie = "", ip = "" } = {}) {
-  caller += 1;
   return handleAuthRequest(
     getAuth,
     new Request(`http://localhost:3000/api/auth${path}`, {
@@ -33,7 +43,7 @@ export function post(path: string, body: unknown, { cookie = "", ip = "" } = {})
       headers: {
         "content-type": "application/json",
         origin: "http://localhost:3000",
-        "x-forwarded-for": ip || `203.0.113.${caller}`,
+        "x-forwarded-for": ip || anyIp(),
         ...(cookie ? { cookie } : {}),
       },
       body: JSON.stringify(body),
@@ -41,8 +51,8 @@ export function post(path: string, body: unknown, { cookie = "", ip = "" } = {})
   );
 }
 
-export async function signIn(email: string) {
-  const response = await post("/sign-in/email", { email, password });
+export async function signIn(email: string, secret = password) {
+  const response = await post("/sign-in/email", { email, password: secret });
   const cookie = response.headers
     .getSetCookie()
     .map((value) => value.split(";")[0])
