@@ -22,6 +22,8 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
       additionalFields: {
         // input: false = never accepted from a request. The default is the least access
         role: { type: "string", required: true, input: false, defaultValue: "customer" },
+        // R54: set for a provisional password. Only the server turns it on and off
+        mustChangePassword: { type: "boolean", required: true, input: false, defaultValue: false },
       },
     },
     // In the database because instances do not share memory. On in development too

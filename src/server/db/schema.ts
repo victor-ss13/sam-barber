@@ -31,6 +31,7 @@ export const user = pgTable(
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     role: text("role").default("customer").notNull(),
+    mustChangePassword: boolean("must_change_password").default(false).notNull(),
   },
   () => [check("user_role_check", sql`role in ('admin', 'barber', 'customer')`)],
 );

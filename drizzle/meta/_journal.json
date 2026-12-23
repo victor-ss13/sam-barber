@@ -15,6 +15,13 @@
       "when": 1797718251404,
       "tag": "0001_services",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798040863653,
+      "tag": "0002_barbers",
+      "breakpoints": true
     }
   ]
 }
