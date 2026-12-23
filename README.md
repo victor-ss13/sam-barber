@@ -109,10 +109,11 @@ To change the database:
 
    ```powershell
    $env:DATABASE_URL = Read-Host "Direct address"
+   if (-not $env:DATABASE_URL) { Write-Warning "Empty address: stop here, do not run the next line" }
    npm run db:migrate
    ```
 
-   `Read-Host` keeps the password out of the command history. Close the terminal when you finish, so that the variable does not stay set.
+   If the warning appears, stop: with an empty variable, `db:migrate` would use the address in `.env`. `Read-Host` keeps the password out of the command history. Close the terminal when you finish, so that the variable does not stay set.
 
 2. Only then push the code.
 
