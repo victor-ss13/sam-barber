@@ -2,6 +2,12 @@
   margin-top: var(--space-48);
   padding-top: var(--space-24);
   border-top: var(--hairline) solid var(--color-line-strong);
+
+  // Same size of the other section title of this page, "Expediente"
+  h2 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
 }
 
 .note {
