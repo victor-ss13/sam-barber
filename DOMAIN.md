@@ -234,3 +234,4 @@ As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do
 | Número que muda de dono: quem recebe o número antigo de alguém conseguiria entrar na conta dessa pessoa | Antes de qualquer uso real. Não afeta a demo |
 | Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
 | No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
+| Se o admin gera outra senha provisória no instante em que o barbeiro troca a dele, pode acabar valendo a senha escolhida pelo barbeiro, ou a provisória sem a troca obrigatória (`mustChangePassword = false`). Caminho seguro: desativar o barbeiro, gerar a senha e reativar | Antes de qualquer uso real |
