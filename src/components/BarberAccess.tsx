@@ -41,6 +41,11 @@ export function BarberAccess(props: BarberAccessProps) {
       <p>{labels[access]}</p>
       {active ? null : <p className={styles.note}>{labels.inactive}</p>}
 
+      {/* Always here, so that the change of its text is announced. Emptied while waiting, so
+          that a second password is announced too. Never the password itself */}
+      <p role="status" className="sr-only">
+        {state.password && !pending ? labels.passwordReady : ""}
+      </p>
       {state.password ? (
         // A new password is a new component: "copied" does not stay from the one before
         <Password key={state.password} password={state.password} labels={labels} />

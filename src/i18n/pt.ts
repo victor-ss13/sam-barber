@@ -177,6 +177,7 @@ export const pt = {
       endsSessions: "Corrigir o e-mail ou gerar outra senha encerra as sessões do barbeiro.",
       emailSaved: "E-mail corrigido. As sessões do barbeiro foram encerradas.",
       passwordTitle: "Senha provisória",
+      passwordReady: "Senha provisória criada. Copie agora.",
       passwordWarning: "Anote ou copie agora. Ela não aparece de novo.",
       copy: "Copiar senha",
       copied: "Senha copiada.",
