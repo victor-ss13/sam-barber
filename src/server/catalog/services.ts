@@ -5,7 +5,11 @@ import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 import type { getDb } from "../db/client";
 import { service } from "../db/business-schema";
+import { databaseRefusal } from "../db/errors";
+import { isId, maxNameLength, nameSchema } from "../input";
 import { parsePrice } from "./money";
+
+export { maxNameLength };
 
 export type Database = ReturnType<typeof getDb>;
 export type Service = typeof service.$inferSelect;
@@ -34,25 +38,8 @@ export type UpdateResult =
   | { status: "not_found" };
 export type SetActiveResult = { status: "updated"; service: Service } | { status: "not_found" };
 
-// Technical limit (a very long text would break the index), not a business rule: see DOMAIN.md
-export const maxNameLength = 200;
 const slotMinutes = 15; // R24
 export const maxDurationMinutes = 480; // R56
-
-const countCharacters = (text: string) => [...text].length;
-
-const nameSchema = z
-  .string({ error: "required" })
-  // NFC so that "Ação" typed with a combining accent equals the precomposed one
-  .transform((value) => value.trim().normalize("NFC"))
-  .pipe(
-    z
-      .string()
-      .min(1, "required")
-      .refine((value) => countCharacters(value) <= maxNameLength, "too_long")
-      // Tabs and line breaks inside the name would also break the database check
-      .refine((value) => !/\p{Cc}/u.test(value), "control_chars"),
-  );
 
 // R50: the text must be only digits; negative, decimal or "45min" are not numbers here
 const durationSchema = z
@@ -99,19 +86,7 @@ function parseInput(input: ServiceInput) {
   return { ok: false, errors: errors as FieldErrors } as const;
 }
 
-// A malformed id is "not found", not a server error: the id comes from the address bar.
-// z.guid() has the format that Postgres accepts for uuid, so the query never fails on it.
-const isId = (id: string) => z.guid().safeParse(id).success;
-
 // R49 and the CHECKs are enforced by the database. Here its refusal becomes a result.
-// Drizzle wraps the error of pg: the code and the constraint are in .cause.
-function databaseRefusal(error: unknown) {
-  const cause = (error instanceof Error ? (error.cause ?? error) : null) as {
-    code?: string;
-    constraint?: string;
-  } | null;
-  return cause ?? {};
-}
 
 const checkField: Record<string, keyof FieldErrors> = {
   service_name_trimmed_check: "name",
