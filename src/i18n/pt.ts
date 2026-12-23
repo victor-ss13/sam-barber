@@ -79,7 +79,7 @@ export const pt = {
           not_number: "Use só números inteiros, como 30 ou 45.",
           not_positive: "A duração precisa ser maior que zero.",
           not_multiple_of_15: "A duração precisa ser múltiplo de 15, como 15, 30 ou 45.",
-          too_large: "Este valor é grande demais. Use uma duração menor.",
+          too_large: "A duração pode ser de no máximo 8 horas (480 minutos).",
           rejected: "Esta duração não foi aceita. Confira e tente de novo.",
         },
         price: {

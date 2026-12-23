@@ -119,6 +119,21 @@ test("R50: the duration must be a positive multiple of 15", async () => {
   ).toBe("created");
 });
 
+test("R56: a service lasts at most 8 hours, in the server and in the database", async () => {
+  expect((await createService(db, input({ name: "Limite", duration: "480" }))).status).toBe(
+    "created",
+  );
+  expect(await createService(db, input({ name: "Passou", duration: "495" }))).toEqual({
+    status: "invalid",
+    errors: { duration: "too_large" },
+  });
+  await expect(
+    getPool().query(
+      "insert into service (name, duration_minutes, price_cents) values ('Direto', 495, 0)",
+    ),
+  ).rejects.toMatchObject({ code: "23514", constraint: "service_duration_check" });
+});
+
 test("R1: invalid fields come back together, with the code of each", async () => {
   const result = await createService(db, { name: "   ", duration: "x", price: "-1" });
   expect(result).toEqual({

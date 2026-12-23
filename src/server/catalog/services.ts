@@ -5,7 +5,7 @@ import { asc, eq } from "drizzle-orm";
 import { z } from "zod";
 import type { getDb } from "../db/client";
 import { service } from "../db/business-schema";
-import { maxCents, parsePrice } from "./money";
+import { parsePrice } from "./money";
 
 export type Database = ReturnType<typeof getDb>;
 export type Service = typeof service.$inferSelect;
@@ -37,7 +37,7 @@ export type SetActiveResult = { status: "updated"; service: Service } | { status
 // Technical limit (a very long text would break the index), not a business rule: see DOMAIN.md
 export const maxNameLength = 200;
 const slotMinutes = 15; // R24
-const maxInteger = maxCents; // the same Postgres integer limit
+export const maxDurationMinutes = 480; // R56
 
 const countCharacters = (text: string) => [...text].length;
 
@@ -63,7 +63,7 @@ const durationSchema = z
       .string()
       .min(1, "required")
       .regex(/^\d+$/, "not_number")
-      .refine((value) => value.length <= 10 && Number(value) <= maxInteger, "too_large")
+      .refine((value) => Number(value) <= maxDurationMinutes, "too_large")
       .refine((value) => Number(value) > 0, "not_positive")
       .refine((value) => Number(value) % slotMinutes === 0, "not_multiple_of_15")
       .transform(Number),
