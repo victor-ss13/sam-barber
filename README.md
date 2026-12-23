@@ -105,7 +105,15 @@ Variables required in Production: `DATABASE_URL` (the address with the pooler), 
 
 To change the database:
 
-1. Apply the migration with the direct address, without the pooler: `DATABASE_URL=<direct address> npm run db:migrate`.
+1. Apply the migration with the direct address, without the pooler. In PowerShell, run one line at a time:
+
+   ```powershell
+   $env:DATABASE_URL = Read-Host "Direct address"
+   npm run db:migrate
+   ```
+
+   `Read-Host` keeps the password out of the command history. Close the terminal when you finish, so that the variable does not stay set.
+
 2. Only then push the code.
 
 A column that is dropped or renamed takes two publications: first the code that no longer uses it, then the migration.
