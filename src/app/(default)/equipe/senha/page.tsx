@@ -29,13 +29,14 @@ export default async function PasswordPage() {
       {provisional ? <p>{text.provisional}</p> : null}
       <PasswordForm labels={text.form} errors={dict.errors} />
       {/* The way out. One filled button per screen, so this one is outlined */}
-      <p>
+      {/* A div: the button brings its own error region, which a <p> cannot contain */}
+      <div>
         <SignOutButton
           label={dict.staff.signOut}
           failed={dict.staff.signOutFailed}
           className="button button-outline"
         />
-      </p>
+      </div>
     </main>
   );
 }
