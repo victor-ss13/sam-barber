@@ -72,6 +72,11 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R49.** O nome do serviço é único, sem diferenciar maiúsculas de minúsculas, inclusive entre os desativados.
 - **R50.** A duração do serviço é um múltiplo de 15 minutos.
 - **R51.** Serviço nunca é excluído, com ou sem histórico: só desativado e reativado.
+- **R52.** O expediente é semanal. Cada dia tem até 2 períodos, para permitir um intervalo. Os horários são múltiplos de 15 minutos, o fim é depois do início, os períodos do mesmo dia não se sobrepõem e nenhum passa da meia-noite. Dia sem período é dia sem atendimento.
+- **R53.** O nome do barbeiro é único, sem diferenciar maiúsculas de minúsculas, inclusive entre os desativados.
+- **R54.** O acesso do barbeiro é opcional e criado pelo admin, com o e-mail do barbeiro. O sistema gera uma senha provisória, mostrada uma única vez, e o barbeiro só usa a área interna depois de trocá-la. O admin pode corrigir o e-mail e gerar outra senha provisória, e as duas ações encerram as sessões do barbeiro. Senha nova tem pelo menos 12 caracteres.
+- **R55.** Barbeiro nunca é excluído, só desativado e reativado. Desativado, ele perde o acesso na hora. Reativado, volta a entrar com a mesma senha.
+- **R56.** A duração de um serviço é de no máximo 8 horas.
 
 ### Acesso do cliente
 
@@ -132,6 +137,7 @@ erDiagram
     timestamptz email_verified_at "opcional"
     text phone UK "🔒 só cliente"
     enum role "admin, barber ou customer"
+    boolean must_change_password "senha provisória"
   }
   CUSTOMER_ACCOUNT {
     uuid id PK
@@ -157,16 +163,17 @@ erDiagram
   SERVICE {
     uuid id PK
     text name
-    int duration_minutes "maior que zero"
+    int duration_minutes "múltiplo de 15, de 15 a 480"
     int price_cents "zero ou mais"
     boolean active
   }
   WORKING_HOURS {
     uuid id PK
     uuid barber_id FK
-    int weekday
-    time starts_at
-    time ends_at "depois do início"
+    int weekday "0 domingo a 6 sábado"
+    int position "1 ou 2"
+    time starts_at "múltiplo de 15"
+    time ends_at "depois do início, múltiplo de 15"
   }
   TIME_OFF {
     uuid id PK
@@ -226,3 +233,4 @@ As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do
 | Faixa de celulares de exemplo que não pertença a ninguém | Antes da fatia 4 |
 | Número que muda de dono: quem recebe o número antigo de alguém conseguiria entrar na conta dessa pessoa | Antes de qualquer uso real. Não afeta a demo |
 | Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
+| No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
