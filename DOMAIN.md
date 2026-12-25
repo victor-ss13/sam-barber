@@ -93,6 +93,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R73.** "Aguardando resultado" não é um estado: é um lembrete para o agendamento que ainda está "Agendado" e cujo horário já terminou.
 - **R74.** Os agendamentos cancelados não ocupam lugar na agenda. Eles aparecem numa lista à parte, "Cancelados neste dia".
 - **R75.** Para o barbeiro, o agendamento de outro barbeiro e o que não existe têm a mesma resposta.
+- **R77.** A equipe cancela enquanto o agendamento estiver "Agendado", sem prazo mínimo e também depois do horário. O prazo de 2 horas vale só para o cliente.
+- **R78.** O motivo do cancelamento tem de 1 a 500 caracteres. Ele aparece no detalhe do agendamento, só para o admin e para o barbeiro daquela agenda.
+- **R79.** Conclusão e falta podem ser marcadas a partir do instante de início, conferido pelo relógio do sistema quando o pedido chega.
+- **R80.** Repetir a mesma ação não muda nada nem gera outro aviso, e vale o primeiro motivo. Se o estado mudou em outra tela, o sistema não aplica a ação: mostra o estado atual.
 
 ### Acesso do cliente
 
@@ -218,7 +222,6 @@ erDiagram
     text customer_email "🔒 opcional"
     text cancel_token_hash UK
     text cancel_reason "opcional; pode ter dado pessoal"
-    uuid canceled_by FK "opcional"
     timestamptz created_at
   }
   APPOINTMENT_EVENT {
