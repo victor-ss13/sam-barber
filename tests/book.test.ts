@@ -423,6 +423,21 @@ describe("R64: the same submission twice", () => {
     }
   });
 
+  test("R64: repeating the submission of a canceled one neither confirms nor books", async () => {
+    const { input } = await booked();
+    for (const status of ["canceled_by_customer", "canceled_by_shop", "completed", "no_show"]) {
+      await sql("update appointment set status = $1", [status]);
+      const again = await book(db, input, now);
+      expect(again.status, status).toBe("new_code");
+      expect((await counts()).appointments).toBe(1);
+    }
+    await sql("update appointment set status = 'canceled_by_customer'");
+    const again = await book(db, input, now);
+    // with the new code, the person may book the same time
+    if (again.status !== "new_code") throw new Error(again.status);
+    expect((await book(db, { ...input, code: again.code }, now)).status).toBe("booked");
+  });
+
   test("R64: a malformed code is refused", async () => {
     for (const code of ["", "abc", "a".repeat(44)]) {
       expect(await statusOf(ask({ code }))).toBe("new_code");

@@ -45,7 +45,7 @@ export type BookingResult =
   | { status: "service_changed"; service: OfferedService }
   | { status: "short_notice" }
   | { status: "too_many" }
-  // The code is malformed, or it belongs to another appointment. The new one is for the next try
+  // The code is malformed, or it belongs to another appointment or to one already canceled. The new one is for the next try
   | { status: "new_code"; code: string };
 
 export async function book(db: Database, input: BookingInput, now: Date): Promise<BookingResult> {
@@ -83,7 +83,8 @@ export async function book(db: Database, input: BookingInput, now: Date): Promis
           identity.barberId === locked.id &&
           identity.serviceId === serviceId.toLowerCase() &&
           identity.startsAt.getTime() === startsAt.getTime() &&
-          identity.phone === customer.phone;
+          identity.phone === customer.phone &&
+          view.status === "scheduled"; // a canceled one must not be confirmed again
         return same
           ? { status: "booked", appointment: view }
           : { status: "new_code", code: newLinkCode() };
