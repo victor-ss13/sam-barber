@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { AppointmentStatus } from "@/components/AppointmentStatus";
 import styles from "@/components/Booking.module.scss";
 import { BookingHeader } from "@/components/BookingHeader";
@@ -12,11 +13,20 @@ import { getDb } from "@/server/db/client";
 const { dict } = locales[rootLocale];
 const text = dict.appointment;
 
-// Never the code: a title goes to the history and to the tabs
-export const metadata: Metadata = { title: text.metaTitle };
+// One reading per request, shared by the title and the page
+const load = cache((code: string) => findAppointment(getDb(), code));
+
+// Never the code: a title goes to the history and to the tabs.
+// The title of this page replaces the one of not-found.tsx, so it has to know both
+export async function generateMetadata({
+  params,
+}: PageProps<"/agendamento/[codigo]">): Promise<Metadata> {
+  const item = await load((await params).codigo);
+  return { title: item ? text.metaTitle : text.notFoundMetaTitle };
+}
 
 export default async function AppointmentPage({ params }: PageProps<"/agendamento/[codigo]">) {
-  const item = await findAppointment(getDb(), (await params).codigo);
+  const item = await load((await params).codigo);
   if (!item) notFound();
 
   const facts = [
