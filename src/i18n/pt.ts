@@ -83,7 +83,7 @@ export const pt = {
     dayProblems: {
       invalid_day:
         "O dia escolhido não está disponível para agendar. Mostramos o primeiro dia com horário livre.",
-      no_times: "O dia escolhido não tem horário livre. Escolha outro dia.",
+      no_times: "Não há horário livre neste dia. Escolha outro dia ou outra semana.",
     },
     weeksLabel: "Semanas",
     previousWeek: "Semana anterior",
