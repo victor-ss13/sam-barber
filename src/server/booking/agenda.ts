@@ -28,7 +28,11 @@ export type AgendaBarber = {
   appointments: AgendaItem[]; // in the order of the clock
   canceled: AgendaItem[]; // R74
 };
-export type AgendaDetails = AgendaItem & { barberName: string; customerPhone: MaskedPhone };
+export type AgendaDetails = AgendaItem & {
+  barberId: string;
+  barberName: string;
+  customerPhone: MaskedPhone;
+};
 
 // R12. Only the exact role "admin" goes without a filter. The barber also has to be active still
 const visibleTo = (viewer: Viewer) =>
@@ -140,13 +144,19 @@ export async function findAgendaItem(
   if (!isId(id)) return null;
   try {
     const [found] = await db
-      .select({ item: itemColumns, phone: appointment.customerPhone, barberName: barber.name })
+      .select({
+        item: itemColumns,
+        barberId: barber.id,
+        phone: appointment.customerPhone,
+        barberName: barber.name,
+      })
       .from(appointment)
       .innerJoin(barber, eq(barber.id, appointment.barberId))
       .where(and(eq(appointment.id, id), visibleTo(viewer)));
     if (!found) return null;
     return {
       ...toItem(found.item, now),
+      barberId: found.barberId,
       barberName: found.barberName,
       customerPhone: maskPhone(found.phone),
     };
