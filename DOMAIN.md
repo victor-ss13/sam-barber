@@ -85,6 +85,9 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R63.** Se o preço ou a duração do serviço mudou depois que o cliente viu o resumo, o sistema não agenda: mostra os valores novos e pede outra confirmação.
 - **R64.** Repetir o mesmo envio, por clique duplo ou queda de conexão, não cria outro agendamento: o cliente recebe a mesma confirmação.
 - **R65.** O limite de R28 conta só agendamentos com estado "Agendado" que ainda não começaram. Cancelado não conta.
+- **R68.** Abrir o link nunca cancela. O cancelamento pede uma confirmação e não pode ser desfeito: para voltar atrás, o cliente agenda de novo.
+- **R69.** O prazo de R6 é conferido pelo relógio do sistema quando o pedido de cancelamento chega, e não quando a página foi aberta.
+- **R70.** Quando o próprio cliente cancela, nenhum aviso é enviado: o resultado aparece na tela.
 
 ### Acesso do cliente
 
@@ -110,6 +113,7 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R45.** O código aparece na tela, marcado como simulado. Por isso, agendamento, busca e conta só aceitam celulares de uma faixa de exemplo, e nenhum número real é guardado.
 - **R66.** O celular do formulário só é aceito de (11) 90000-0000 a (11) 90000-9999, e cada visita recebe um número sorteado nessa faixa.
 - **R67.** O e-mail, se preenchido, só é aceito com final `@example.com`, domínio reservado para exemplos.
+- **R71.** O telefone da barbearia é de exemplo, (11) 90000-0001. Ele aparece só como texto, sem link para ligar, porque a faixa ainda não foi confirmada na Anatel.
 
 ## 4. Estados do agendamento
 
