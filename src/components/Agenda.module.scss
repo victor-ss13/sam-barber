@@ -136,6 +136,11 @@
   white-space: nowrap;
 }
 
+// The icon keeps its size when the word does not fit
+.status svg {
+  flex: none;
+}
+
 // R73, in the look of DESIGN.md: a reminder, stronger than a status
 .awaiting {
   border-left: var(--rule-accent) solid var(--color-text);
@@ -251,16 +256,37 @@
       }
     }
 
+    // The word of the status is cut first, then the other texts. The time and the icon never are
     .oneLine {
-      padding-block: var(--space-12);
+      display: flex;
+      align-items: center;
+      gap: var(--space-8);
+      padding-block: 0;
 
-      .customer,
-      .status {
-        display: inline;
+      > * {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      .status > * {
-        vertical-align: top;
+      .time {
+        flex: none;
+      }
+
+      .status {
+        flex-shrink: 1000;
+        min-width: 20px; // the icon
+
+        > * {
+          display: flex;
+        }
+
+        span span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
     }
 
@@ -268,9 +294,7 @@
       font-size: inherit;
     }
 
-    .time::after,
-    .oneLine .service::after,
-    .oneLine .customer::after {
+    .time::after {
       content: " ";
       white-space: pre;
     }

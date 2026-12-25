@@ -28,7 +28,7 @@ export function AppointmentStatus({
         <circle cx="10" cy="10" r="8.5" stroke="currentColor" strokeWidth="2" />
         <path d={drawings[status]} stroke="currentColor" strokeWidth="2" />
       </svg>
-      {label}
+      <span>{label}</span>
     </span>
   );
 }
