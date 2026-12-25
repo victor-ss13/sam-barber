@@ -24,8 +24,10 @@ afterAll(() => getPool().end());
 const enter = () => requireRole(staffRoles, "/equipe");
 
 async function signInAs(role: "admin" | "barber" | "customer") {
-  const { cookie } = await signIn((await createUser(role)).email);
+  const { id, email } = await createUser(role);
+  const { cookie } = await signIn(email);
   request.headers = new Headers({ cookie });
+  return id;
 }
 
 test("without a session the staff area sends to the login", async () => {
@@ -39,7 +41,7 @@ test("a customer is denied", async () => {
 });
 
 test.each(["admin", "barber"] as const)("%s gets in", async (role) => {
-  await signInAs(role);
+  const userId = await signInAs(role);
 
-  await expect(enter()).resolves.toEqual({ status: "granted", role });
+  await expect(enter()).resolves.toEqual({ status: "granted", role, userId });
 });

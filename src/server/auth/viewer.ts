@@ -1,0 +1,21 @@
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { userState } from "./barber-gate";
+
+// Who is looking at the agenda. Reads of appointments ask for this and filter by it (R12)
+export type Viewer = { role: "admin" } | { role: "barber"; barberId: string };
+
+// The only way to make a Viewer: from the id of the signed-in user, never from the request. The
+// role and the barber come from the database, so nothing typed in the address can change them.
+// It repeats the conditions of checkAccess on purpose: null means "sees nothing"
+export async function findViewer<T extends Record<string, unknown>>(
+  db: NodePgDatabase<T>,
+  userId: string,
+): Promise<Viewer | null> {
+  const state = await userState(db, userId);
+  if (!state || state.mustChangePassword !== false) return null; // R54
+  if (state.role === "admin") return { role: "admin" };
+  if (state.role === "barber" && state.barberId && state.barberActive === true) {
+    return { role: "barber", barberId: state.barberId };
+  }
+  return null;
+}

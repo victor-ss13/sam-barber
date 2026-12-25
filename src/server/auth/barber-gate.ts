@@ -9,7 +9,12 @@ export async function userState<T extends Record<string, unknown>>(
   userId: string,
 ) {
   const [row] = await db
-    .select({ role: user.role, barberActive: barber.active })
+    .select({
+      role: user.role,
+      mustChangePassword: user.mustChangePassword,
+      barberId: barber.id,
+      barberActive: barber.active,
+    })
     .from(user)
     .leftJoin(barber, eq(barber.userId, user.id))
     .where(eq(user.id, userId));

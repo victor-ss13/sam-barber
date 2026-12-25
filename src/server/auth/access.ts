@@ -6,8 +6,8 @@ import { roles, staffRoles, type Role } from "./roles";
 export type Access =
   | { status: "anonymous" }
   | { status: "forbidden" }
-  | { status: "password_change_required"; role: Role }
-  | { status: "granted"; role: Role };
+  | { status: "password_change_required"; role: Role; userId: string }
+  | { status: "granted"; role: Role; userId: string };
 
 // The internal area only (admin and barber). The order of the checks matters
 export async function checkAccess<T extends Record<string, unknown>>(
@@ -30,9 +30,9 @@ export async function checkAccess<T extends Record<string, unknown>>(
   // R54, before the role of the page: a provisional password leads to the change from
   // everywhere. Anything but a clear "false" counts as provisional
   if (session.user.mustChangePassword !== false) {
-    return { status: "password_change_required", role };
+    return { status: "password_change_required", role, userId: session.user.id };
   }
 
   if (!allowed.includes(role)) return { status: "forbidden" };
-  return { status: "granted", role };
+  return { status: "granted", role, userId: session.user.id };
 }
