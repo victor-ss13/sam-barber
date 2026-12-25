@@ -6,6 +6,7 @@ export type BookingAnswer =
   | {
       status: "booked";
       summary: string;
+      cancelText: string | null; // null with less than 2 hours (R20)
       messages: { title: string; text: string }[]; // simulated (R32)
       nextCode: string; // for another booking from the same page
     }

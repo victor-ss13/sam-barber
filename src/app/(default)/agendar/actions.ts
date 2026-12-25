@@ -9,6 +9,7 @@ import { formatPhone, randomExamplePhone } from "@/server/booking/customer";
 import { newLinkCode } from "@/server/booking/link-code";
 import { formatShortPrice } from "@/server/catalog/money";
 import { getDb } from "@/server/db/client";
+import { cancelDeadlineText } from "../agendamento/view";
 import type { BookingAnswer, CustomerField } from "./form-state";
 
 const text = locales[rootLocale].dict.booking;
@@ -23,6 +24,7 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
 
   const date = read("dia");
   const time = read("hora");
+  const now = new Date();
   const result = await book(
     getDb(),
     {
@@ -43,16 +45,18 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
         shortNotice: read("aviso") === "1",
       },
     },
-    new Date(),
+    now,
   );
 
   switch (result.status) {
     case "booked": {
       const { serviceName, barberName, priceCents, channels, ...when } = result.appointment;
+      const cancelText = cancelDeadlineText(result.appointment, now);
       const day = text.longDate(weekdayOf(when.date), when.date);
       return {
         status: "booked",
         summary: `${text.fullSummary(serviceName, barberName, day, when.time)} ${formatShortPrice(priceCents)}`,
+        cancelText,
         messages: channels.map((channel) => ({
           title: text.simulated[channel],
           text: text.bookedMessage(
@@ -61,6 +65,7 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
             barberName,
             day,
             when.time,
+            cancelText !== null,
           ),
         })),
         nextCode: newLinkCode(),

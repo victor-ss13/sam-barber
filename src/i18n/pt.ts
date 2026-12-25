@@ -31,6 +31,9 @@ function workingDays(days: number[]) {
 // Dates arrive as "YYYY-MM-DD"
 const monthOf = (date: string) => months[Number(date.slice(5, 7)) - 1];
 
+// Dates start sentences with a capital letter, and lose it in the middle of one
+const lowerFirst = (text: string) => `${text[0].toLowerCase()}${text.slice(1)}`;
+
 // "Terça, 5 de janeiro"
 const longDate = (weekday: number, date: string) =>
   `${capitalize(weekdays[weekday])}, ${Number(date.slice(8))} de ${monthOf(date)}`;
@@ -57,6 +60,7 @@ export const pt = {
   },
   home: {
     title: "SAM Barber",
+    book: "Agendar horário",
   },
   booking: {
     metaTitle: (title: string) => `${title} Agendar: SAM Barber`,
@@ -157,13 +161,20 @@ export const pt = {
     shortNoticeNow:
       "Agora faltam menos de 2 horas para este horário. Nada foi marcado. Leia o aviso antes do botão e, se estiver de acordo, confirme de novo.",
     newCode:
-      "Este horário não foi marcado. Você pode já ter um agendamento feito por esta página, com outros dados. Se quiser marcar este também, confirme de novo.",
+      "Este horário não foi marcado. Esta página já foi usada em outro agendamento, que pode estar marcado ou cancelado. Se quiser marcar este, confirme de novo.",
     simulated: {
       whatsapp: "Mensagem simulada de WhatsApp",
       email: "Mensagem simulada de e-mail",
     },
-    bookedMessage: (name: string, service: string, barber: string, day: string, time: string) =>
-      `${name}, seu horário está marcado: ${service} com ${barber}, ${day[0].toLowerCase()}${day.slice(1)}, às ${time}. Para ver o agendamento, use o link.`,
+    bookedMessage: (
+      name: string,
+      service: string,
+      barber: string,
+      day: string,
+      time: string,
+      cancelable: boolean,
+    ) =>
+      `${name}, seu horário está marcado: ${service} com ${barber}, ${lowerFirst(day)}, às ${time}. ${cancelable ? "Para ver ou cancelar, use o link." : "Para ver o agendamento, use o link."}`,
     confirmation: {
       metaTitle: "Horário marcado: SAM Barber",
       title: "Horário marcado",
@@ -182,7 +193,27 @@ export const pt = {
     date: "Data",
     time: "Hora",
     price: "Preço",
-    status: "Estado",
+    // The day only when it is not the one of the appointment, or not today
+    cancelUntil: (time: string, day: string | null) =>
+      `Você pode cancelar até ${time} ${day ? `de ${lowerFirst(day)}` : "do mesmo dia"}.`,
+    cancelEnded: (time: string, day: string | null) =>
+      `O prazo para cancelar pelo site terminou às ${time}${day ? ` de ${lowerFirst(day)}` : ""}. Fale com a barbearia.`,
+    question: (service: string, barber: string, day: string, time: string) =>
+      `${service} com ${barber}, ${lowerFirst(day)}, às ${time}. O horário volta a ficar livre para outras pessoas.`,
+    canceled: "Horário cancelado.",
+    details: {
+      status: "Estado",
+      cancel: "Cancelar agendamento",
+      title: "Cancelar este horário?",
+      keep: "Manter horário",
+      pending: "Cancelando horário",
+      unknown:
+        "A resposta não chegou, e não sabemos se o horário foi cancelado. Confira a internet e tente de novo: repetir o pedido não causa problema.",
+      noScript: "Para cancelar, ative o JavaScript no navegador.",
+      bookAgain: "Agendar outro horário",
+      phone: "(11) 90000-0001", // R71: only text
+      phoneNote: "Número de exemplo.",
+    },
     statuses: {
       scheduled: "Agendado",
       completed: "Concluído",

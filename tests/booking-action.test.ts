@@ -134,7 +134,7 @@ test("R63 and R64: new values, or a new code, ask for another confirmation", asy
   const answer = await bookAction(used);
   expect(answer).toMatchObject({
     status: "confirm_again",
-    message: expect.stringContaining("pode já ter um agendamento"),
+    message: expect.stringContaining("já foi usada em outro agendamento"),
   });
   expect("code" in answer && isLinkCode(answer.code)).toBe(true);
   expect((await counts()).appointments).toBe(1);

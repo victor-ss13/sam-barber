@@ -7,11 +7,18 @@ import styles from "./Booking.module.scss";
 type BookingConfirmationProps = {
   code: string;
   summary: string;
+  cancelText: string | null;
   messages: { title: string; text: string }[];
   labels: Dictionary["booking"]["confirmation"];
 };
 
-export function BookingConfirmation({ code, summary, messages, labels }: BookingConfirmationProps) {
+export function BookingConfirmation({
+  code,
+  summary,
+  cancelText,
+  messages,
+  labels,
+}: BookingConfirmationProps) {
   const title = useRef<HTMLHeadingElement>(null);
   const [copy, setCopy] = useState<"" | "copied" | "failed">("");
   const path = `/agendamento/${code}`;
@@ -40,6 +47,7 @@ export function BookingConfirmation({ code, summary, messages, labels }: Booking
         {labels.title}
       </h1>
       <p className={styles.summary}>{summary}</p>
+      {cancelText ? <p>{cancelText}</p> : null}
       {messages.map((message) => (
         <section key={message.title} className={styles.message}>
           <h2>{message.title}</h2>
