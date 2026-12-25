@@ -1,4 +1,4 @@
-// The start times offered on one day (R24, R58, R59, R60). Pure function, no database.
+// The start times offered on one day (R5, R24, R58, R59, R60). Pure function, no database.
 import type { Period } from "../staff/schedule";
 import { isBookableDate, wallClock } from "./calendar";
 
@@ -21,21 +21,25 @@ function joinTouching(periods: Period[]): Period[] {
 
 export type DayRequest = {
   periods: Period[]; // the working hours of that weekday
+  busy: Period[]; // what the appointments of that day already take
   durationMinutes: number;
   date: string;
   now: Date;
 };
 
-export function freeTimes({ periods, durationMinutes, date, now }: DayRequest): string[] {
+export function freeTimes({ periods, busy, durationMinutes, date, now }: DayRequest): string[] {
   if (!isBookableDate(date, now)) return [];
 
+  const taken = busy.map(({ start, end }) => [toMinutes(start), toMinutes(end)]);
   const starts: string[] = [];
   for (const { start, end } of joinTouching(periods)) {
     const lastStart = toMinutes(end) - durationMinutes;
-    for (let at = toMinutes(start); at <= lastStart; at += slotMinutes) starts.push(toTime(at));
+    for (let at = toMinutes(start); at <= lastStart; at += slotMinutes) {
+      // R5: the whole service must fit, not only its start. Touching an appointment is fine
+      const free = taken.every(([from, to]) => at + durationMinutes <= from || at >= to);
+      if (free) starts.push(toTime(at));
+    }
   }
-
-  // Slice 4: the times taken by appointments (R5) are removed here.
 
   // R58: the current minute has already started, so it is out too
   const clock = wallClock(now);

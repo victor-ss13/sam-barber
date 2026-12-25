@@ -12,7 +12,10 @@ test("the migrations create the database from nothing", async () => {
   );
   expect(rows.map((row) => row.table_name)).toEqual([
     "account",
+    "appointment",
+    "appointment_event",
     "barber",
+    "notification",
     "rate_limit",
     "service",
     "session",

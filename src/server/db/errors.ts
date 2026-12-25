@@ -13,5 +13,8 @@ export function databaseRefusal(error: unknown): { code?: string; constraint?: s
 // Next prints uncaught errors. Operations on personal data rethrow this instead.
 export function withoutDetails(error: unknown): Error {
   const { errorName, errorCode } = describeError(error);
-  return new Error(`Database failure: ${errorName} ${errorCode ?? ""}`.trim());
+  // The code (23514, 40P01) has no personal data, and the log needs it
+  return Object.assign(new Error(`Database failure: ${errorName} ${errorCode ?? ""}`.trim()), {
+    code: errorCode,
+  });
 }

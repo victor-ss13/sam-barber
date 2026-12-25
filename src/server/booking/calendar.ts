@@ -4,11 +4,13 @@
 import type { Weekday } from "../staff/schedule";
 
 const bookingDays = 30; // R19
+export const timeZone = "America/Sao_Paulo"; // R29
+const cancelNoticeMs = 2 * 60 * 60 * 1000; // R6
 
 // The published server runs in UTC. The zone is always explicit here, and its rules come from the
 // database of the runtime: the offset is never written by hand.
 const saoPaulo = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Sao_Paulo",
+  timeZone,
   year: "numeric",
   month: "2-digit",
   day: "2-digit",
@@ -33,6 +35,20 @@ export function addDays(date: string, days: number): string {
 }
 
 export const weekdayOf = (date: string) => calendarDay(date).getUTCDay() as Weekday;
+
+// A real date of this millennium. Postgres would answer 2027-02-30 or the year 0000 with an error
+export function isDate(text: string): boolean {
+  if (!/^2\d{3}-\d{2}-\d{2}$/.test(text)) return false;
+  const day = calendarDay(text);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text);
+}
+
+// Quarter hours from 00:00 to 23:45 (R24)
+export const isSlotTime = (text: string) => /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/.test(text);
+
+// R20: too late to cancel by the link. With exactly 2 hours left, it is still possible (R6)
+export const isShortNotice = (startsAt: Date, now: Date) =>
+  startsAt.getTime() - now.getTime() < cancelNoticeMs;
 
 // R59: from today to today plus 30, both included
 export function bookableDates(now: Date): string[] {

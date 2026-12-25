@@ -1,15 +1,17 @@
-// What the public site offers (R23, R58 to R61). Read only.
+// What the public site offers (R5, R20, R23, R58 to R61). Read only.
 // Anyone can call these: every query names its columns, so that e-mail, user_id and access state
 // never leave the database. That is why listBarbers, of the internal area, is not reused.
-import { and, asc, eq } from "drizzle-orm";
-import { barber, service, workingHours } from "../db/business-schema";
+import { and, asc, eq, gt, notInArray, sql } from "drizzle-orm";
+import { appointment, barber, service, workingHours } from "../db/business-schema";
 import type { getDb } from "../db/client";
 import { isId } from "../input";
-import type { Weekday } from "../staff/schedule";
-import { bookableDates, weekdayOf } from "./calendar";
+import type { Period, Weekday } from "../staff/schedule";
+import { bookableDates, isShortNotice, timeZone, wallClock, weekdayOf } from "./calendar";
 import { freeTimes } from "./free-times";
 
 export type Database = ReturnType<typeof getDb>;
+// What a query needs, so that it runs both on its own and inside a transaction
+export type Reader = Pick<Database, "select" | "execute">;
 
 export type OfferedService = {
   id: string;
@@ -75,7 +77,7 @@ export async function listOfferedBarbers(db: Database): Promise<OfferedBarber[]>
 }
 
 // The barber and the weekly hours in one query, whatever the number of days calculated from them
-async function findBarberHours(db: Database, id: string) {
+export async function findBarberHours(db: Reader, id: string) {
   if (!isId(id)) return null;
   const rows = await db
     .select({
@@ -103,13 +105,45 @@ async function findBarberHours(db: Database, id: string) {
   };
 }
 
+// R5: what is already taken from now on, in one query for all the days. Only the canceled ones
+// free the time, as in the constraint of the database.
+export async function findBusyTimes(db: Reader, barberId: string, now: Date) {
+  const rows = await db
+    .select({ startsAt: appointment.startsAt, endsAt: appointment.endsAt })
+    .from(appointment)
+    .where(
+      and(
+        eq(appointment.barberId, barberId),
+        gt(appointment.endsAt, now),
+        notInArray(appointment.status, ["canceled_by_customer", "canceled_by_shop"]),
+      ),
+    );
+  // Start and end are on the same date: no working hours pass midnight (R52)
+  const taken = rows.map(({ startsAt, endsAt }) => ({
+    date: wallClock(startsAt).date,
+    period: { start: wallClock(startsAt).time, end: wallClock(endsAt).time },
+  }));
+  return (date: string): Period[] =>
+    taken.filter((item) => item.date === date).map((item) => item.period);
+}
+
+// R29: Postgres turns the date and the time on the wall into an instant, with the rules of the
+// zone. Only for texts already checked by isDate and isSlotTime.
+export async function instantOf(db: Reader, date: string, time: string): Promise<Date> {
+  const { rows } = await db.execute<{ seconds: number }>(
+    sql`select extract(epoch from (${date}::date + ${time}::time) at time zone ${timeZone})::float8 as seconds`,
+  );
+  return new Date(rows[0].seconds * 1000);
+}
+
 export async function findFreeTimes(
   db: Database,
   { serviceId, barberId, now }: { serviceId: string; barberId: string; now: Date },
 ): Promise<FreeTimesResult> {
-  const [offeredService, hours] = await Promise.all([
+  const [offeredService, hours, busyOn] = await Promise.all([
     findOfferedService(db, serviceId),
     findBarberHours(db, barberId),
+    isId(barberId) ? findBusyTimes(db, barberId, now) : () => [],
   ]);
   if (!offeredService) return { status: "service_unavailable" };
   if (!hours) return { status: "barber_unavailable" };
@@ -122,10 +156,41 @@ export async function findFreeTimes(
       date,
       times: freeTimes({
         periods: hours.periodsOf(weekdayOf(date)),
+        busy: busyOn(date),
         durationMinutes: offeredService.durationMinutes,
         date,
         now,
       }),
     })),
+  };
+}
+
+export type ChosenTimeResult =
+  | Exclude<FreeTimesResult, { status: "found" }>
+  | { status: "time_unavailable" }
+  | {
+      status: "found";
+      service: OfferedService;
+      barber: OfferedBarber;
+      shortNotice: boolean; // R20
+    };
+
+// What the last step shows before the confirmation. It proves nothing: book() checks it all again
+export async function findChosenTime(
+  db: Database,
+  choice: { serviceId: string; barberId: string; date: string; time: string; now: Date },
+): Promise<ChosenTimeResult> {
+  const { date, time, now } = choice;
+  const result = await findFreeTimes(db, choice);
+  if (result.status !== "found") return result;
+  // A malformed date or time is not in the list either
+  if (!result.days.find((day) => day.date === date)?.times.includes(time)) {
+    return { status: "time_unavailable" };
+  }
+  return {
+    status: "found",
+    service: result.service,
+    barber: result.barber,
+    shortNotice: isShortNotice(await instantOf(db, date, time), now),
   };
 }

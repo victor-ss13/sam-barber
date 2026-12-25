@@ -20,6 +20,7 @@ const morning = [{ start: "09:00", end: "12:00" }];
 const day = (overrides: Partial<DayRequest> = {}) =>
   freeTimes({
     periods: morning,
+    busy: [],
     durationMinutes: 60,
     date: "2027-01-05",
     now: dayBefore,
