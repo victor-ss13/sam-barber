@@ -1,7 +1,7 @@
 // Register of barbers and their weekly hours (R2, R27, R52, R53, R55).
 // There is no delete function on purpose.
-import { asc, eq } from "drizzle-orm";
-import { barber, workingHours } from "../db/business-schema";
+import { and, asc, eq, gt } from "drizzle-orm";
+import { appointment, barber, workingHours } from "../db/business-schema";
 import type { getDb } from "../db/client";
 import { databaseRefusal, withoutDetails } from "../db/errors";
 import { session, user } from "../db/schema";
@@ -45,7 +45,8 @@ export type UpdateResult =
   | { status: "invalid"; errors: BarberErrors }
   | { status: "duplicate_name" }
   | { status: "not_found" };
-export type SetActiveResult = { status: "updated"; id: string } | { status: "not_found" };
+export type SetActiveResult =
+  { status: "updated"; id: string } | { status: "not_found" } | { status: "has_appointments" };
 
 const accessState = (userId: string | null, mustChange: boolean | null): AccessState =>
   !userId ? "none" : mustChange === false ? "active" : "provisional";
@@ -186,6 +187,7 @@ export async function setBarberActive(
   db: Database,
   id: string,
   active: boolean,
+  now = new Date(),
 ): Promise<SetActiveResult> {
   if (!isId(id)) return { status: "not_found" };
   try {
@@ -193,8 +195,22 @@ export async function setBarberActive(
       const [row] = await tx.select().from(barber).where(eq(barber.id, id)).for("update");
       if (!row) return { status: "not_found" } as const;
 
-      // R27, when appointments exist (slice 4 onwards): refuse here, inside the lock, to
-      // deactivate a barber who has future appointments.
+      // R27. book() locks this same row first, so a booking is either already visible here or
+      // will find the barber deactivated
+      if (!active) {
+        const [future] = await tx
+          .select({ id: appointment.id })
+          .from(appointment)
+          .where(
+            and(
+              eq(appointment.barberId, id),
+              eq(appointment.status, "scheduled"),
+              gt(appointment.startsAt, now),
+            ),
+          )
+          .limit(1);
+        if (future) return { status: "has_appointments" } as const;
+      }
       await tx.update(barber).set({ active }).where(eq(barber.id, id));
       // R55: access is lost at once. The password stays for a reactivation
       if (!active && row.userId) await tx.delete(session).where(eq(session.userId, row.userId));

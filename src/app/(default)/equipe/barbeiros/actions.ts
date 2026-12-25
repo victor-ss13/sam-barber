@@ -13,7 +13,13 @@ import {
   newProvisionalPassword,
 } from "@/server/staff/barber-access";
 import { createBarber, setBarberActive, updateBarber } from "@/server/staff/barbers";
-import { fieldName, weekdays, type AccessState, type BarberFormState } from "./form-state";
+import {
+  fieldName,
+  weekdays,
+  type AccessState,
+  type ActiveState,
+  type BarberFormState,
+} from "./form-state";
 
 const route = "/equipe/barbeiros";
 
@@ -78,10 +84,11 @@ export async function updateBarberAction(
   redirect(route);
 }
 
-export async function setBarberActiveAction(id: string, active: boolean) {
+export async function setBarberActiveAction(id: string, active: boolean): Promise<ActiveState> {
   await requireRole(["admin"], route);
   const result = await setBarberActive(getDb(), id, active === true);
   if (result.status === "not_found") notFound();
+  if (result.status === "has_appointments") return { error: "has_appointments" };
 
   revalidatePath(route, "layout");
   redirect(route);

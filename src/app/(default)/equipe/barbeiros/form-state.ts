@@ -18,6 +18,9 @@ export type AccessState = {
   password?: string;
 };
 
+// Why the barber was not deactivated (R27)
+export type ActiveState = { error?: "has_appointments" };
+
 export const weekdays = [0, 1, 2, 3, 4, 5, 6] as const;
 export const fieldName = (weekday: number, period: number, end: "start" | "end") =>
   `d${weekday}p${period}${end}`;

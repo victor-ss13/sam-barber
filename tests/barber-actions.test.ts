@@ -211,6 +211,27 @@ describe("the admin", () => {
     expect(await editPage(plain)).toContain("só consegue entrar depois de reativado");
   });
 
+  test("R27: a refused deactivation answers with the reason, and changes nothing", async () => {
+    const service = await sql(
+      "insert into service (name, duration_minutes, price_cents) values ('R27', 30, 0) returning id",
+    );
+    await sql(
+      `insert into appointment (barber_id, service_id, service_name, price_cents, starts_at,
+         ends_at, customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
+       select $1, $2, 'R27', 0, day, day + interval '30 minutes', 'Pessoa', 'Exemplo',
+         '11900000000', repeat('a', 64)
+       from (select date_trunc('day', now()) + interval '2 days' as day) d`,
+      [plain, service.rows[0].id],
+    );
+    try {
+      expect(await setBarberActiveAction(plain, false)).toEqual({ error: "has_appointments" });
+      expect((await findBarber(getDb(), plain))?.active).toBe(true);
+    } finally {
+      await sql("delete from appointment");
+      await sql("delete from service where name = 'R27'");
+    }
+  });
+
   test("the list does not show the e-mail", async () => {
     const email = (await findBarber(getDb(), linked))!.email!;
     const html = renderToStaticMarkup(await BarbersPage());

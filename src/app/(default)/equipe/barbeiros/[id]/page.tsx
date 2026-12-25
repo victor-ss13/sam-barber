@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireRole } from "@/app/_auth/require-role";
+import { ActiveToggle } from "@/components/ActiveToggle";
 import { BarberAccess } from "@/components/BarberAccess";
 import { BarberForm } from "@/components/BarberForm";
 import { locales, rootLocale } from "@/i18n/locales";
 import { getDb } from "@/server/db/client";
 import { findBarber } from "@/server/staff/barbers";
-import styles from "@/styles/register.module.scss";
 import {
   changeEmailAction,
   createAccessAction,
@@ -60,15 +60,12 @@ export default async function EditBarberPage({ params }: { params: Promise<{ id:
         newPassword={newPasswordAction.bind(null, item.id)}
         labels={text.accessSection}
       />
-      <form
-        className={styles.toggle}
+      <ActiveToggle
         action={setBarberActiveAction.bind(null, item.id, !item.active)}
-      >
-        <p>{item.active ? text.deactivateNote : text.inactiveNote}</p>
-        <button type="submit" className="button button-outline">
-          {item.active ? text.deactivate : text.reactivate}
-        </button>
-      </form>
+        note={item.active ? text.deactivateNote : text.inactiveNote}
+        submit={item.active ? text.deactivate : text.reactivate}
+        errors={text.activeErrors}
+      />
     </main>
   );
 }

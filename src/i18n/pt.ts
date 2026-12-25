@@ -215,6 +215,10 @@ export const pt = {
     deactivate: "Desativar",
     reactivate: "Reativar",
     deactivateNote: "Ao desativar, o barbeiro perde o acesso na hora.",
+    activeErrors: {
+      has_appointments:
+        "Este barbeiro tem agendamentos futuros e não pode ser desativado. Isso só é possível depois que eles acontecerem ou forem cancelados.",
+    },
     inactiveNote:
       "Este barbeiro está desativado e sem acesso. Ele continua cadastrado, e o nome dele não pode ser usado por outro.",
     notFoundTitle: "Barbeiro não encontrado",
