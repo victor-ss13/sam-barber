@@ -23,7 +23,11 @@ type RootDocumentProps = {
 
 export function RootDocument({ lang, labels, children }: RootDocumentProps) {
   return (
-    <html lang={lang} className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html
+      lang={lang}
+      data-scroll-behavior="smooth"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+    >
       <body>
         {/* First element of every page */}
         <div className="demo-band" role="region" aria-label={labels.demoRegion}>

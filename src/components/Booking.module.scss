@@ -1,6 +1,6 @@
 @use "../styles/mixins" as *;
 
-// Booking page: header, progress and the options of the three steps
+// Booking pages: header, the four steps, the confirmation and the appointment of the link
 
 .header {
   display: flex;
@@ -336,6 +336,100 @@
       display: block;
     }
   }
+}
+
+// On phones the button stays at the bottom while the times scroll
+.fixedSubmit {
+  position: sticky;
+  bottom: 0;
+  z-index: 2; // above the outline of a focused time
+  margin-top: var(--space-24);
+  padding-block: var(--space-12);
+  background: var(--color-bg);
+
+  @include from(md) {
+    position: static;
+  }
+}
+
+// The keyboard never leaves a time behind that button
+.time input {
+  scroll-margin-block: var(--space-96);
+}
+
+.example {
+  margin-block: 0 var(--space-24);
+}
+
+.confirm {
+  margin-top: var(--space-32);
+
+  &[aria-disabled="true"] {
+    cursor: progress;
+  }
+}
+
+.message {
+  margin-block: var(--space-24);
+  padding: var(--space-16);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+
+  h2 {
+    margin: 0 0 var(--space-12);
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.message .link {
+  margin-top: var(--space-12);
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.facts {
+  margin: 0;
+
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-16);
+    padding-block: var(--space-12);
+    border-bottom: var(--hairline) solid var(--color-line);
+  }
+
+  dt {
+    color: var(--color-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}
+
+.status,
+.statusDone {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-muted);
+}
+
+.statusDone {
+  color: var(--color-success);
 }
 
 @include motion-ok {

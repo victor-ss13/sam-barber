@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import styles from "@/components/Booking.module.scss";
+import { BookingForm } from "@/components/BookingForm";
+import { BookingNotice } from "@/components/BookingMemory";
 import { BookingProgress } from "@/components/BookingProgress";
 import { DayPicker } from "@/components/DayPicker";
 import { ErrorMessage } from "@/components/ErrorMessage";
@@ -8,16 +10,26 @@ import { OptionForm } from "@/components/OptionForm";
 import { TimePicker } from "@/components/TimePicker";
 import { locales, rootLocale } from "@/i18n/locales";
 import { weekdayOf } from "@/server/booking/calendar";
+import { formatPhone, randomExamplePhone } from "@/server/booking/customer";
+import { newLinkCode } from "@/server/booking/link-code";
 import { formatShortPrice } from "@/server/catalog/money";
-import { loadStep, readChoice, type Step } from "./load-step";
+import { bookAction } from "./actions";
+import { loadStep, readChoice, type Choices, type Step } from "./load-step";
 import { groupTimes, openWeek } from "./week";
 
 const { dict } = locales[rootLocale];
 const text = dict.booking;
 
 async function readUrl(searchParams: PageProps<"/agendar">["searchParams"]) {
-  const { servico, barbeiro, dia } = await searchParams;
-  return { step: await loadStep(readChoice(servico), readChoice(barbeiro)), day: readChoice(dia) };
+  const { servico, barbeiro, dia, hora, passo } = await searchParams;
+  const choices: Choices = {
+    serviceId: readChoice(servico),
+    barberId: readChoice(barbeiro),
+    date: readChoice(dia),
+    time: readChoice(hora),
+    back: readChoice(passo),
+  };
+  return { step: await loadStep(choices), choices };
 }
 
 const url = (choices: Record<string, string>) => `/agendar?${new URLSearchParams(choices)}`;
@@ -28,28 +40,43 @@ export async function generateMetadata({ searchParams }: PageProps<"/agendar">):
 }
 
 export default async function BookingPage({ searchParams }: PageProps<"/agendar">) {
-  const { step, day } = await readUrl(searchParams);
+  const { step, choices } = await readUrl(searchParams);
+  const main = { id: "main", className: `container page ${styles.booking}` };
+  if (step.step === 4) {
+    return (
+      <main {...main}>
+        <CustomerStep {...step} />
+      </main>
+    );
+  }
 
   return (
-    <main id="main" className={`container page ${styles.booking}`}>
+    <main {...main}>
       <BookingProgress current={step.step} total={4} label={text.progress(step.step, 4)} />
       {step.step === 1 ? null : (
         <Link
-          href={step.step === 2 ? "/agendar" : url({ servico: step.service.id })}
+          href={
+            step.step === 2
+              ? url({ servico: step.service.id, passo: "1" })
+              : url({ servico: step.service.id, barbeiro: step.barber.id, passo: "2" })
+          }
           className="link-tap"
         >
           {text.back}
         </Link>
       )}
       <h1>{text.titles[step.step]}</h1>
-      {step.step === 1 ? <ServiceStep {...step} /> : null}
-      {step.step === 2 ? <BarberStep {...step} /> : null}
-      {step.step === 3 ? <TimeStep {...step} asked={day} /> : null}
+      {step.step === 3 ? null : <BookingNotice step={step.step} />}
+      {step.step === 1 ? <ServiceStep {...step} chosen={choices.serviceId} /> : null}
+      {step.step === 2 ? <BarberStep {...step} chosen={choices.barberId} /> : null}
+      {step.step === 3 ? <TimeStep {...step} asked={choices.date} chosen={choices.time} /> : null}
     </main>
   );
 }
 
-function ServiceStep({ services, unavailable }: Extract<Step, { step: 1 }>) {
+type Chosen = { chosen: string | undefined }; // marked again after "Voltar"
+
+function ServiceStep({ services, unavailable, chosen }: Extract<Step, { step: 1 }> & Chosen) {
   const problem = unavailable ? text.serviceUnavailable : undefined;
   if (!services.length) return <EmptyList problem={problem} message={text.noServices} />;
   return (
@@ -57,6 +84,7 @@ function ServiceStep({ services, unavailable }: Extract<Step, { step: 1 }>) {
       // Steps 1 and 2 use the same component in the same place: the key keeps their state apart
       key="servico"
       name="servico"
+      chosen={chosen}
       problem={problem}
       labels={{ legend: text.serviceLegend, missing: text.chooseService, submit: text.next }}
       options={services.map((item) => ({
@@ -75,13 +103,19 @@ function ServiceStep({ services, unavailable }: Extract<Step, { step: 1 }>) {
   );
 }
 
-function BarberStep({ service, barbers, unavailable }: Extract<Step, { step: 2 }>) {
+function BarberStep({
+  service,
+  barbers,
+  unavailable,
+  chosen,
+}: Extract<Step, { step: 2 }> & Chosen) {
   const problem = unavailable ? text.barberUnavailable : undefined;
   if (!barbers.length) return <EmptyList problem={problem} message={text.noBarbers} />;
   return (
     <OptionForm
       key="barbeiro"
       name="barbeiro"
+      chosen={chosen}
       previous={{ servico: service.id }}
       problem={problem}
       labels={{ legend: text.barberLegend, missing: text.chooseBarber, submit: text.next }}
@@ -116,19 +150,24 @@ function TimeStep({
   service,
   barber,
   days,
+  lostTime,
   asked,
-}: Extract<Step, { step: 3 }> & { asked: string | undefined }) {
+  chosen,
+}: Extract<Step, { step: 3 }> & Chosen & { asked: string | undefined }) {
   const choices = { servico: service.id, barbeiro: barber.id };
   const week = openWeek(days, asked);
   const summary = (
-    <p className={styles.summary}>
-      {text.summary(
-        service.name,
-        barber.name,
-        text.minutes(service.durationMinutes),
-        formatShortPrice(service.priceCents),
-      )}
-    </p>
+    <>
+      <p className={styles.summary}>
+        {text.summary(
+          service.name,
+          barber.name,
+          text.minutes(service.durationMinutes),
+          formatShortPrice(service.priceCents),
+        )}
+      </p>
+      <BookingNotice step={3} />
+    </>
   );
 
   if (!week) {
@@ -199,16 +238,57 @@ function TimeStep({
       {selected ? (
         <TimePicker
           key={selected.date} // another day starts with no time chosen
-          legend={text.timeLegend(longDate(selected.date))}
+          chosen={chosen}
+          previous={{ ...choices, dia: selected.date }}
+          problem={lostTime && !week.problem ? text.timeUnavailable : undefined}
+          labels={{
+            legend: text.timeLegend(longDate(selected.date)),
+            missing: text.chooseTime,
+            submit: text.next,
+          }}
           groups={groupTimes(selected.times).map(({ part, times }) => ({
             title: text.dayParts[part],
             times,
           }))}
         />
       ) : null}
-
-      {/* Slice 4: "Continuar" takes the place of this notice */}
-      <p className={styles.notice}>{text.notYet}</p>
     </>
+  );
+}
+
+function CustomerStep({ service, barber, date, time, shortNotice }: Extract<Step, { step: 4 }>) {
+  const choices = { servico: service.id, barbeiro: barber.id, dia: date, hora: time };
+  return (
+    <BookingForm
+      key={Object.values(choices).join()} // another choice starts with its own price and notice
+      action={bookAction}
+      choices={choices}
+      initial={{
+        code: newLinkCode(),
+        ...text.example, // R33
+        phone: formatPhone(randomExamplePhone()), // R66
+        email: "",
+      }}
+      summary={text.fullSummary(
+        service.name,
+        barber.name,
+        text.longDate(weekdayOf(date), date),
+        time,
+      )}
+      seen={{
+        priceCents: service.priceCents,
+        durationMinutes: service.durationMinutes,
+        price: formatShortPrice(service.priceCents),
+      }}
+      shortNotice={shortNotice}
+      backHref={url({ ...choices, passo: "3" })}
+      labels={{
+        ...text.customer,
+        title: text.titles[4],
+        progress: text.progress(4, 4),
+        back: text.back,
+        confirmation: text.confirmation,
+      }}
+    />
   );
 }

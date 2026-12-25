@@ -37,10 +37,13 @@ describe("the step comes from the choices in the URL", () => {
   test("no choice, a service, a service and a barber", async () => {
     const { serviceId, barberId } = await offer();
     expect(await loadStep()).toMatchObject({ step: 1, unavailable: false });
-    expect(await loadStep(serviceId)).toMatchObject({ step: 2, unavailable: false });
-    expect(await loadStep(serviceId, barberId)).toMatchObject({ step: 3 });
+    expect(await loadStep({ serviceId })).toMatchObject({ step: 2, unavailable: false });
+    expect(await loadStep({ serviceId, barberId })).toMatchObject({ step: 3 });
     // a barber alone does not skip the service
-    expect(await loadStep(undefined, barberId)).toMatchObject({ step: 1, unavailable: false });
+    expect(await loadStep({ serviceId: undefined, barberId })).toMatchObject({
+      step: 1,
+      unavailable: false,
+    });
   });
 
   test("R61: a choice that is not valid goes back to its step, and says so", async () => {
@@ -48,15 +51,21 @@ describe("the step comes from the choices in the URL", () => {
     const repeated = readChoice([serviceId, serviceId]);
     expect(repeated).toBe("");
     for (const bad of ["", "abc", "6f9619ff-8b86-d011-b42d-00c04fc964ff"]) {
-      expect(await loadStep(bad), bad).toMatchObject({ step: 1, unavailable: true });
-      expect(await loadStep(bad, barberId), bad).toMatchObject({ step: 1, unavailable: true });
-      expect(await loadStep(serviceId, bad), bad).toMatchObject({ step: 2, unavailable: true });
+      expect(await loadStep({ serviceId: bad }), bad).toMatchObject({ step: 1, unavailable: true });
+      expect(await loadStep({ serviceId: bad, barberId }), bad).toMatchObject({
+        step: 1,
+        unavailable: true,
+      });
+      expect(await loadStep({ serviceId, barberId: bad }), bad).toMatchObject({
+        step: 2,
+        unavailable: true,
+      });
     }
 
     await setBarberActive(db, barberId, false);
-    expect(await loadStep(serviceId, barberId)).toMatchObject({ step: 2, unavailable: true });
+    expect(await loadStep({ serviceId, barberId })).toMatchObject({ step: 2, unavailable: true });
     await setServiceActive(db, serviceId, false);
-    expect(await loadStep(serviceId, barberId)).toMatchObject({ step: 1, unavailable: true });
+    expect(await loadStep({ serviceId, barberId })).toMatchObject({ step: 1, unavailable: true });
   });
 });
 

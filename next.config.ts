@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   // Self-contained server for the Docker image
   output: "standalone",
   // In development Next prints the arguments of every Server Action: names and e-mails
-  logging: { serverFunctions: false },
+  // and the address of every request, which in /agendamento has the code of the link
+  logging: { serverFunctions: false, incomingRequests: { ignore: [/\/agendamento\//] } },
   experimental: {
     // One root layout per language, so the 404 needs global-not-found
     globalNotFound: true,
@@ -23,6 +24,14 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
           // Demo site: also keeps API responses out of search engines
           { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        // After the general rule, because the last one wins. The address is a secret
+        source: "/agendamento/:path*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "private, no-store" },
         ],
       },
     ];

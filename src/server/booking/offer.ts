@@ -165,9 +165,10 @@ export async function findFreeTimes(
   };
 }
 
+type Found = Extract<FreeTimesResult, { status: "found" }>;
 export type ChosenTimeResult =
   | Exclude<FreeTimesResult, { status: "found" }>
-  | { status: "time_unavailable" }
+  | (Omit<Found, "status"> & { status: "time_unavailable" }) // with the times to choose from
   | {
       status: "found";
       service: OfferedService;
@@ -185,7 +186,7 @@ export async function findChosenTime(
   if (result.status !== "found") return result;
   // A malformed date or time is not in the list either
   if (!result.days.find((day) => day.date === date)?.times.includes(time)) {
-    return { status: "time_unavailable" };
+    return { ...result, status: "time_unavailable" };
   }
   return {
     status: "found",

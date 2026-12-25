@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import styles from "@/components/Booking.module.scss";
-import { site } from "@/config/site";
+import { BookingHeader } from "@/components/BookingHeader";
+import { BookingMemory } from "@/components/BookingMemory";
 import { locales, rootLocale } from "@/i18n/locales";
 
 const { dict } = locales[rootLocale];
@@ -9,13 +8,8 @@ const { dict } = locales[rootLocale];
 export default function BookingLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <header className={`container ${styles.header}`}>
-        <span className={styles.brand}>{site.name}</span>
-        <Link href="/" className="link-tap">
-          {dict.booking.backToSite}
-        </Link>
-      </header>
-      {children}
+      <BookingHeader backToSite={dict.booking.backToSite} />
+      <BookingMemory>{children}</BookingMemory>
     </>
   );
 }

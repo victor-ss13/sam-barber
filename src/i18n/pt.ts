@@ -64,7 +64,7 @@ export const pt = {
     back: "Voltar",
     next: "Continuar",
     progress: (current: number, total: number) => `Passo ${current} de ${total}`,
-    titles: { 1: "Qual serviço?", 2: "Com quem?", 3: "Qual horário?" },
+    titles: { 1: "Qual serviço?", 2: "Com quem?", 3: "Qual horário?", 4: "Seus dados" },
     minutes: (minutes: number) => `${minutes} min`,
     serviceLegend: "Serviços",
     chooseService: "Escolha um serviço para continuar.",
@@ -98,7 +98,101 @@ export const pt = {
     timesFound: (date: string, count: number) =>
       `${date}: ${count} ${count === 1 ? "horário livre" : "horários livres"}.`,
     dayParts: { morning: "Manhã", afternoon: "Tarde", evening: "Noite" },
-    notYet: "A reserva pelo site ainda não está disponível. Por enquanto, dá para ver os horários.",
+    chooseTime: "Escolha um horário para continuar.",
+    timeUnavailable: "O horário escolhido não está disponível. Escolha outro.",
+    // "Corte com Caio. Terça, 5 de janeiro, às 10:15."
+    fullSummary: (service: string, barber: string, day: string, time: string) =>
+      `${service} com ${barber}. ${day}, às ${time}.`,
+    example: { firstName: "Pessoa", lastName: "Exemplo" },
+    customer: {
+      exampleNotice: "Os campos já vêm com dados de exemplo. Não use dados reais.",
+      fields: {
+        firstName: "Nome",
+        lastName: "Sobrenome",
+        phone: "Celular",
+        email: "E-mail (opcional)",
+      },
+      shortNotice:
+        "Este horário começa em menos de 2 horas. Depois de confirmar, você não poderá cancelar pelo link.",
+      submit: "Confirmar agendamento",
+      pending: "Confirmando horário",
+      unknown:
+        "A resposta não chegou, e não sabemos se o horário foi marcado. Confira a internet e confirme de novo, sem mudar os dados: o mesmo pedido não marca duas vezes. Se o erro continuar, recarregue a página.",
+      noScript: "Para confirmar, ative o JavaScript no navegador.",
+    },
+    fieldErrors: {
+      firstName: {
+        required: "Informe o nome.",
+        too_long: "Use um nome com até 200 caracteres.",
+        control_chars: "O nome tem um caractere que não é aceito. Digite de novo.",
+      },
+      lastName: {
+        required: "Informe o sobrenome.",
+        too_long: "Use um sobrenome com até 200 caracteres.",
+        control_chars: "O sobrenome tem um caractere que não é aceito. Digite de novo.",
+      },
+      phone: {
+        required: "Informe o celular.",
+        invalid: "O celular precisa ter 11 números, como (11) 90000-0000.",
+        not_example: "Use um celular de exemplo, de (11) 90000-0000 a (11) 90000-9999.",
+      },
+      email: {
+        invalid: "Confira o e-mail. Ele deve ser como pessoa@example.com.",
+        not_example: "Use um e-mail de exemplo, terminado em @example.com, ou deixe em branco.",
+      },
+    },
+    tooMany: (phone: string) =>
+      `Este celular já tem 2 agendamentos futuros, o limite para cada número. Nesta demonstração, você pode usar outro celular de exemplo, como ${phone}.`,
+    lost: {
+      service:
+        "O serviço escolhido não está mais disponível. Escolha outro. Seus dados continuam salvos.",
+      barber:
+        "O barbeiro escolhido não está mais disponível. Escolha outro. Seus dados continuam salvos.",
+      time: "Esse horário não está mais disponível. Escolha outro. Seus dados continuam salvos.",
+      timeTaken:
+        "Esse horário acabou de ser reservado. Escolha outro. Seus dados continuam salvos.",
+    },
+    serviceChanged: (price: string, duration: string) =>
+      `O serviço mudou enquanto você preenchia: agora custa ${price} e dura ${duration}. Nada foi marcado. Se estiver de acordo, confirme de novo.`,
+    shortNoticeNow:
+      "Agora faltam menos de 2 horas para este horário. Nada foi marcado. Leia o aviso antes do botão e, se estiver de acordo, confirme de novo.",
+    newCode:
+      "Este horário não foi marcado. Você pode já ter um agendamento feito por esta página, com outros dados. Se quiser marcar este também, confirme de novo.",
+    simulated: {
+      whatsapp: "Mensagem simulada de WhatsApp",
+      email: "Mensagem simulada de e-mail",
+    },
+    bookedMessage: (name: string, service: string, barber: string, day: string, time: string) =>
+      `${name}, seu horário está marcado: ${service} com ${barber}, ${day[0].toLowerCase()}${day.slice(1)}, às ${time}. Para ver o agendamento, use o link.`,
+    confirmation: {
+      metaTitle: "Horário marcado: SAM Barber",
+      title: "Horário marcado",
+      keepLink: "Guarde o link. Se você recarregar esta página, ele não aparece de novo.",
+      open: "Ver agendamento",
+      copy: "Copiar link",
+      copied: "Link copiado.",
+      failed: "Não foi possível copiar. Selecione o link na mensagem e copie.",
+    },
+  },
+  appointment: {
+    metaTitle: "Seu agendamento: SAM Barber",
+    title: "Seu agendamento",
+    service: "Serviço",
+    barber: "Barbeiro",
+    date: "Data",
+    time: "Hora",
+    price: "Preço",
+    status: "Estado",
+    statuses: {
+      scheduled: "Agendado",
+      completed: "Concluído",
+      no_show: "Falta",
+      canceled_by_customer: "Cancelado",
+      canceled_by_shop: "Cancelado",
+    },
+    notFoundMetaTitle: "Agendamento não encontrado: SAM Barber",
+    notFoundTitle: "Agendamento não encontrado",
+    notFoundText: "Confira se o link está completo e tente de novo.",
   },
   login: {
     metaTitle: "Entrar: SAM Barber",
