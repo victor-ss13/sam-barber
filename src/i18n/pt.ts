@@ -1,5 +1,48 @@
 // Every visible or spoken text lives here, never inside a component.
 
+const weekdays = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const months = [
+  "janeiro",
+  "fevereiro",
+  "março",
+  "abril",
+  "maio",
+  "junho",
+  "julho",
+  "agosto",
+  "setembro",
+  "outubro",
+  "novembro",
+  "dezembro",
+];
+const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
+const list = new Intl.ListFormat("pt-BR");
+
+// [2, 3, 4, 5, 6] -> "terça a sábado"; [1, 3] -> "segunda e quarta". 0 is Sunday, shown last
+function workingDays(days: number[]) {
+  const order = days.map((day) => (day + 6) % 7).sort((a, b) => a - b);
+  const name = (position: number) => weekdays[(position + 1) % 7];
+  const [first, last] = [order[0], order[order.length - 1]];
+  if (order.length === 7) return "Todos os dias";
+  const inARow = order.length > 2 && last - first === order.length - 1;
+  return capitalize(inARow ? `${name(first)} a ${name(last)}` : list.format(order.map(name)));
+}
+
+// Dates arrive as "YYYY-MM-DD"
+const monthOf = (date: string) => months[Number(date.slice(5, 7)) - 1];
+
+// "Terça, 5 de janeiro"
+const longDate = (weekday: number, date: string) =>
+  `${capitalize(weekdays[weekday])}, ${Number(date.slice(8))} de ${monthOf(date)}`;
+
+// "Janeiro de 2027", "Janeiro e fevereiro de 2027", "Dezembro de 2026 e janeiro de 2027"
+function monthTitle(first: string, last: string) {
+  const end = `${monthOf(last)} de ${last.slice(0, 4)}`;
+  if (first.slice(0, 7) === last.slice(0, 7)) return capitalize(end);
+  const year = first.slice(0, 4) === last.slice(0, 4) ? "" : ` de ${first.slice(0, 4)}`;
+  return capitalize(`${monthOf(first)}${year} e ${end}`);
+}
+
 export const pt = {
   meta: {
     title: "SAM Barber",
@@ -14,6 +57,48 @@ export const pt = {
   },
   home: {
     title: "SAM Barber",
+  },
+  booking: {
+    metaTitle: (title: string) => `${title} Agendar: SAM Barber`,
+    backToSite: "Voltar ao site",
+    back: "Voltar",
+    next: "Continuar",
+    progress: (current: number, total: number) => `Passo ${current} de ${total}`,
+    titles: { 1: "Qual serviço?", 2: "Com quem?", 3: "Qual horário?" },
+    minutes: (minutes: number) => `${minutes} min`,
+    serviceLegend: "Serviços",
+    chooseService: "Escolha um serviço para continuar.",
+    serviceUnavailable: "O serviço escolhido não está disponível. Escolha outro.",
+    noServices: "Nenhum serviço disponível no momento. Volte mais tarde.",
+    barberLegend: "Barbeiros",
+    chooseBarber: "Escolha um barbeiro para continuar.",
+    barberUnavailable: "O barbeiro escolhido não está disponível. Escolha outro.",
+    noBarbers: "Nenhum barbeiro disponível no momento. Volte mais tarde.",
+    workingDays,
+    summary: (service: string, barber: string, duration: string, price: string) =>
+      `${service} com ${barber}, ${duration}, ${price}`,
+    noTimes: (barber: string) =>
+      `${barber} não tem horário livre para este serviço nos próximos 30 dias.`,
+    otherBarber: "Escolher outro barbeiro",
+    dayProblems: {
+      invalid_day:
+        "O dia escolhido não está disponível para agendar. Mostramos o primeiro dia com horário livre.",
+      no_times: "O dia escolhido não tem horário livre. Escolha outro dia.",
+    },
+    weeksLabel: "Semanas",
+    previousWeek: "Semana anterior",
+    nextWeek: "Próxima semana",
+    months: monthTitle,
+    weekdaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    longDate,
+    dayLegend: "Dias",
+    dayWithoutTimes: "Sem horário",
+    showTimes: "Ver horários",
+    timeLegend: (date: string) => `Horários livres de ${date[0].toLowerCase()}${date.slice(1)}`,
+    timesFound: (date: string, count: number) =>
+      `${date}: ${count} ${count === 1 ? "horário livre" : "horários livres"}.`,
+    dayParts: { morning: "Manhã", afternoon: "Tarde", evening: "Noite" },
+    notYet: "A reserva pelo site ainda não está disponível. Por enquanto, dá para ver os horários.",
   },
   login: {
     metaTitle: "Entrar: SAM Barber",

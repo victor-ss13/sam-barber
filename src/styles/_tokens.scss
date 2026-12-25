@@ -30,6 +30,7 @@
   --text-h2: clamp(min(2.25rem, 11vw), 3.4vw, 3rem);
   --text-h3: clamp(min(1.5rem, 9vw), 2vw, 1.75rem);
   --text-price: clamp(min(1.625rem, 9vw), 2.5vw, 2.25rem);
+  --text-brand: min(1.75rem, 9vw);
   --text-body: 1.125rem;
   --text-label: 1rem;
   --measure: 65ch;
@@ -51,6 +52,7 @@
   --radius-md: 3px;
   --hairline: 1px;
   --rule-accent: 4px; // line on the left of an error
+  --rule-selected: 2px; // border of a selected option
   --button-h: 52px;
 
   // Motion

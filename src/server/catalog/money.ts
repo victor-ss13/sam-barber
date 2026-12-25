@@ -30,6 +30,11 @@ export function formatPrice(cents: number): string {
   return `R$ ${formatPriceInput(cents).replace(/\B(?=(\d{3})+(?=,))/g, ".")}`;
 }
 
+// 5000 -> "R$ 50", 5050 -> "R$ 50,50": the price list of the public site.
+// The space does not break, so "R$" never stays alone at the end of a line
+export const formatShortPrice = (cents: number) =>
+  formatPrice(cents).replace(/,00$/, "").replace(" ", "\u00a0");
+
 // 125090 -> "1250,90": what the edit form shows, and parsePrice reads back
 export function formatPriceInput(cents: number): string {
   const text = String(cents).padStart(3, "0");
