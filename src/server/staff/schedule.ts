@@ -18,6 +18,7 @@ export const maxPeriodsPerDay = 2;
 
 // Quarter hours from 00:00 to 23:45. "24:00" is refused: an <input type="time"> cannot show it
 const time = /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/;
+export const isTime = (value: string) => time.test(value);
 
 // All seven days must be sent. A missing day is invalid data, never "does not work"
 const shape = z
@@ -59,8 +60,8 @@ export function parseSchedule(
       if (start === "" && end === "") return;
       if (start === "") return at("start", "incomplete");
       if (end === "") return at("end", "incomplete");
-      if (!time.test(start)) return at("start", "invalid_time");
-      if (!time.test(end)) return at("end", "invalid_time");
+      if (!isTime(start)) return at("start", "invalid_time");
+      if (!isTime(end)) return at("end", "invalid_time");
       // "HH:MM" with two digits sorts as text in the order of the clock
       if (end <= start) return at("end", "end_not_after_start");
       filled.push({ start, end, index });

@@ -11,6 +11,7 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 | Serviço | O que a barbearia oferece, com duração e preço | `Service` |
 | Barbeiro | Quem atende | `Barber` |
 | Expediente | Dias e horas em que o barbeiro trabalha toda semana | `WorkingHours` |
+| Jornada | Dias da semana com o mesmo horário. É só um jeito de preencher o expediente, que é guardado por dia | `shift` |
 | Folga | Período em que o barbeiro não atende | `TimeOff` |
 | Agendamento | Reserva de um serviço com um barbeiro, num horário | `Appointment` |
 | Cliente | Quem agenda, com ou sem conta | `customer` |
