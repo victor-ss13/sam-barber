@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  index,
   integer,
   pgTable,
   text,
@@ -94,5 +95,134 @@ export const workingHours = pgTable(
       sql`extract(minute from starts_at)::int % 15 = 0 and extract(second from starts_at) = 0
         and extract(minute from ends_at)::int % 15 = 0 and extract(second from ends_at) = 0`,
     ),
+  ],
+);
+
+// The states of DOMAIN.md, section 4
+export const appointmentStatuses = [
+  "scheduled",
+  "canceled_by_customer",
+  "canceled_by_shop",
+  "completed",
+  "no_show",
+] as const;
+export type AppointmentStatus = (typeof appointmentStatuses)[number];
+
+// Text for a CHECK. Only for the constants of this file: the values are not escaped
+const oneOf = (column: string, values: readonly string[]) =>
+  sql.raw(`${column} in (${values.map((value) => `'${value}'`).join(", ")})`);
+
+// R5 is enforced by "appointment_barber_overlap", an exclusion constraint that Drizzle cannot
+// describe. It was written by hand in drizzle/0003_appointments.sql, and db:generate does not
+// see it: a migration that recreates this table must bring it back.
+export const appointment = pgTable(
+  "appointment",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    barberId: uuid("barber_id")
+      .notNull()
+      .references(() => barber.id, { onDelete: "restrict" }),
+    serviceId: uuid("service_id")
+      .notNull()
+      .references(() => service.id, { onDelete: "restrict" }),
+    // R25: copies from the moment of the booking. The duration is ends_at - starts_at
+    serviceName: text("service_name").notNull(),
+    priceCents: integer("price_cents").notNull(),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    status: text("status").$type<AppointmentStatus>().default("scheduled").notNull(),
+    customerFirstName: text("customer_first_name").notNull(),
+    customerLastName: text("customer_last_name").notNull(),
+    customerPhone: text("customer_phone").notNull(), // only digits, with the area code
+    customerEmail: text("customer_email"),
+    // SHA-256 in hexadecimal. The code of the link itself is never stored
+    cancelTokenHash: text("cancel_token_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    unique("appointment_cancel_token_hash_unique").on(table.cancelTokenHash),
+    index("appointment_barber_id_starts_at_idx").on(table.barberId, table.startsAt),
+    index("appointment_service_id_idx").on(table.serviceId),
+    index("appointment_customer_phone_idx").on(table.customerPhone),
+    check("appointment_status_check", oneOf("status", appointmentStatuses)),
+    check("appointment_order_check", sql`starts_at < ends_at`),
+    // R24. date_bin, because the minute given by extract() depends on the zone of the connection
+    check(
+      "appointment_quarter_hour_check",
+      sql`starts_at = date_bin('15 minutes', starts_at, timestamptz '2000-01-01 00:00:00+00')`,
+    ),
+    check("appointment_price_check", sql`price_cents >= 0`),
+    check(
+      "appointment_first_name_check",
+      sql`customer_first_name <> '' and customer_first_name !~ '^\\s|\\s$'`,
+    ),
+    check(
+      "appointment_last_name_check",
+      sql`customer_last_name <> '' and customer_last_name !~ '^\\s|\\s$'`,
+    ),
+    check("appointment_phone_check", sql`customer_phone ~ '^[0-9]{11}$'`),
+    // Without an e-mail the column is null, never an empty text
+    check("appointment_email_check", sql`customer_email <> ''`),
+    // Also refuses the code itself, if it is ever sent here by mistake
+    check("appointment_token_hash_check", sql`cancel_token_hash ~ '^[0-9a-f]{64}$'`),
+  ],
+);
+
+// Every change of state, with who caused it. Rows are only added
+export const appointmentEvent = pgTable(
+  "appointment_event",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    appointmentId: uuid("appointment_id")
+      .notNull()
+      .references(() => appointment.id, { onDelete: "restrict" }),
+    fromStatus: text("from_status").$type<AppointmentStatus>(), // empty on creation
+    toStatus: text("to_status").$type<AppointmentStatus>().notNull(),
+    actor: text("actor").$type<"customer" | "barber" | "admin" | "system">().notNull(),
+    // Empty for a customer without an account and for the system
+    userId: uuid("user_id").references(() => user.id, { onDelete: "restrict" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index("appointment_event_appointment_id_idx").on(table.appointmentId),
+    index("appointment_event_user_id_idx").on(table.userId),
+    check("appointment_event_from_status_check", oneOf("from_status", appointmentStatuses)),
+    check("appointment_event_to_status_check", oneOf("to_status", appointmentStatuses)),
+    check(
+      "appointment_event_actor_check",
+      oneOf("actor", ["customer", "barber", "admin", "system"]),
+    ),
+  ],
+);
+
+// The text of the message is not stored: it would bring the link into the database
+export const notification = pgTable(
+  "notification",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    appointmentId: uuid("appointment_id")
+      .notNull()
+      .references(() => appointment.id, { onDelete: "restrict" }),
+    channel: text("channel").$type<"whatsapp" | "email">().notNull(),
+    kind: text("kind").$type<"booked" | "canceled">().notNull(),
+    status: text("status").$type<"simulated" | "sent" | "failed">().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    // One notice of each kind per channel. It also indexes appointment_id
+    unique("notification_appointment_channel_kind_unique").on(
+      table.appointmentId,
+      table.channel,
+      table.kind,
+    ),
+    check("notification_channel_check", oneOf("channel", ["whatsapp", "email"])),
+    check("notification_kind_check", oneOf("kind", ["booked", "canceled"])),
+    check("notification_status_check", oneOf("status", ["simulated", "sent", "failed"])),
   ],
 );
