@@ -77,6 +77,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R54.** O acesso do barbeiro é opcional e criado pelo admin, com o e-mail do barbeiro. O sistema gera uma senha provisória, mostrada uma única vez, e o barbeiro só usa a área interna depois de trocá-la. O admin pode corrigir o e-mail e gerar outra senha provisória, e as duas ações encerram as sessões do barbeiro. Senha nova tem pelo menos 12 caracteres.
 - **R55.** Barbeiro nunca é excluído, só desativado e reativado. Desativado, ele perde o acesso na hora. Reativado, volta a entrar com a mesma senha.
 - **R56.** A duração de um serviço é de no máximo 8 horas.
+- **R58.** O site só oferece horários que ainda não começaram. Um horário igual ao minuto atual já não aparece.
+- **R59.** Os 30 dias de R19 contam em datas de São Paulo: de hoje até hoje mais 30, os dois incluídos.
+- **R60.** O serviço cabe inteiro dentro de um período do expediente e não atravessa o intervalo. Dois períodos encostados (um termina às 12:00 e o outro começa às 12:00) contam como um só.
+- **R61.** O cliente só vê serviços ativos e barbeiros ativos com pelo menos um período de expediente. Do barbeiro, a parte pública mostra apenas nome e dias de atendimento.
 
 ### Acesso do cliente
 
