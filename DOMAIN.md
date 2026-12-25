@@ -245,3 +245,5 @@ As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do
 | Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
 | No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
 | Se o admin gera outra senha provisória no instante em que o barbeiro troca a dele, pode acabar valendo a senha escolhida pelo barbeiro, ou a provisória sem a troca obrigatória (`mustChangePassword = false`). Caminho seguro: desativar o barbeiro, gerar a senha e reativar | Antes de qualquer uso real |
+| Um robô pode trocar de celular e ocupar a agenda, porque R28 limita só por número. Decidir se haverá limite por visitante | Antes da fatia 11 e de qualquer uso real |
+| O log do próprio Postgres pode guardar a linha recusada por um CHECK, com nome e celular. Conferir a configuração do provedor | Antes de qualquer uso real |
