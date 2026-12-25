@@ -263,9 +263,10 @@ export const pt = {
     canceledTitle: "Cancelados neste dia",
     // Said by screen readers in place of the dots of the mask
     hiddenName: (firstWord: string, initial: string) => `${firstWord} ${initial}, sobrenome oculto`,
+    hiddenLastName: "sobrenome oculto",
     hiddenPhone: (digits: string) => `Celular oculto, final ${digits.split("").join(" ")}`,
     period: (start: string, end: string) => `${start} às ${end}`,
-    itemLabel: (...parts: string[]) => parts.join(", "),
+    until: (end: string) => `às ${end}`,
     details: {
       metaTitle: "Agendamento: SAM Barber",
       back: "Voltar à agenda",

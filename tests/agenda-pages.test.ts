@@ -76,6 +76,11 @@ const props = (id: string, query: Query = {}) => ({
 });
 const details = async (id: string, query?: Query) =>
   renderToStaticMarkup(await DetailsPage(props(id, query)));
+// The text on the screen and the text of a screen reader
+const without = (html: string, mark: string) =>
+  html.replace(new RegExp(`<span ${mark}[^>]*>[^<]*</span>`, "g"), "").replace(/<[^>]*>/g, "");
+const seen = (html: string) => without(html, 'class="sr-only"');
+const spoken = (html: string) => without(html, 'aria-hidden="true"');
 const personal = /Segundonome|Zyxsobrenome|zyxcorreio|11900008642|90000-8642|[0-9a-f]{64}/;
 
 describe("R12: the page of the barber", () => {
@@ -141,8 +146,9 @@ test.each(["admin", "barber"] as const)("R76: no complete data for the %s", asyn
   as(role);
   const pages = [await agenda(), await details(id)];
   for (const html of pages) {
-    expect(html).toContain("Pessoa Z•••");
-    expect(html).toContain("Pessoa Z, sobrenome oculto");
+    expect(seen(html)).toContain("Pessoa Z•••");
+    expect(spoken(html)).toMatch(/Pessoa Z,? sobrenome oculto/);
+    expect(spoken(html)).not.toContain("•");
     expect(personal.test(html)).toBe(false);
   }
   expect(pages[0]).toContain("Cancelados neste dia");
@@ -155,6 +161,18 @@ test.each(["admin", "barber"] as const)("R76: no complete data for the %s", asyn
   expect(titles).toEqual([
     { title: `${role === "admin" ? "Agenda" : "Minha agenda"}, terça, 5 de janeiro: SAM Barber` },
     { title: "Agendamento: SAM Barber" },
+  ]);
+});
+
+test("the name of a block is its own content, in the order of the screen", async () => {
+  await insert(own);
+  await insert(own, `${day} 10:15`, "canceled_by_customer");
+  as("admin");
+  const blocks = (await agenda()).match(/<a [^>]*href="\/equipe\/agenda\/.*?<\/a>/g)!;
+  expect(blocks.join()).not.toContain("aria-label");
+  expect(blocks.map((html) => spoken(html).replace(/\s+/g, " "))).toEqual([
+    "10:15 às 10:45 Corte Pessoa Z sobrenome oculto Agendado",
+    "10:15 às 10:45 Corte Caio Pessoa Z sobrenome oculto Cancelado",
   ]);
 });
 

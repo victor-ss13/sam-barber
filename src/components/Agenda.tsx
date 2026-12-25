@@ -193,6 +193,7 @@ function Block({
   const start = wallClock(item.startsAt).time;
   const status = item.awaitingResult ? text.awaiting : appointment.statuses[item.status];
   const { firstWord, lastInitial, masked } = item.customer;
+  const name = `${firstWord} ${lastInitial}`; // the mask without its dots
   return (
     <Link
       href={detailsHref(item.id, chosen)}
@@ -202,19 +203,20 @@ function Block({
         oneLine ? styles.oneLine : "",
         item.awaitingResult ? styles.awaiting : "",
       ].join(" ")}
-      // What the block cuts with "…" is complete here, and the dots of the mask are words
-      aria-label={text.itemLabel(
-        text.period(start, wallClock(item.endsAt).time),
-        item.serviceName,
-        ...(barberName ? [barberName] : []),
-        text.hiddenName(firstWord, lastInitial),
-        status,
-      )}
     >
-      <span className={styles.time}>{start}</span>
-      <span className={styles.service}>{item.serviceName}</span>
-      {barberName ? <span className={styles.customer}>{barberName}</span> : null}
-      <span className={styles.customer}>{masked}</span>
+      {/* The accessible name is this content, in this order: what is seen, plus the hidden texts.
+          The spaces keep the words apart in it */}
+      <span className={styles.time}>
+        {start}
+        <span className="sr-only"> {text.until(wallClock(item.endsAt).time)}</span>
+      </span>{" "}
+      <span className={styles.service}>{item.serviceName}</span>{" "}
+      {barberName ? <span className={styles.customer}>{barberName}</span> : null}{" "}
+      <span className={styles.customer}>
+        {name}
+        <span aria-hidden="true">{masked.slice(name.length)}</span>
+        <span className="sr-only"> {text.hiddenLastName}</span>
+      </span>{" "}
       <span className={styles.status}>
         <AppointmentStatus status={item.awaitingResult ? "awaiting" : item.status} label={status} />
       </span>

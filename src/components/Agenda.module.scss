@@ -90,6 +90,7 @@
 
 // A row of the list on phones
 .block {
+  position: relative; // holds the hidden texts
   display: grid;
   grid-template-columns: 3.5rem minmax(0, 1fr);
   column-gap: var(--space-16);
@@ -237,7 +238,6 @@
 
     // Three lines, or one in a block of 15 minutes. What does not fit ends in "…"
     .block {
-      position: relative;
       z-index: 1; // above the line of now, which would cross the text
       display: block;
       height: 100%;
@@ -292,11 +292,6 @@
 
     .time {
       font-size: inherit;
-    }
-
-    .time::after {
-      content: " ";
-      white-space: pre;
     }
 
     .empty {
