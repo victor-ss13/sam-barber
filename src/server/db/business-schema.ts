@@ -153,6 +153,11 @@ export const appointment = pgTable(
       "appointment_quarter_hour_check",
       sql`starts_at = date_bin('15 minutes', starts_at, timestamptz '2000-01-01 00:00:00+00')`,
     ),
+    // R50 and R56. It also refuses an end at "infinity"
+    check(
+      "appointment_duration_check",
+      sql`ends_at - starts_at <= interval '8 hours' and ends_at = date_bin('15 minutes', ends_at, timestamptz '2000-01-01 00:00:00+00')`,
+    ),
     check("appointment_price_check", sql`price_cents >= 0`),
     check(
       "appointment_first_name_check",

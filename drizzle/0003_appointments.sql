@@ -17,6 +17,7 @@ CREATE TABLE "appointment" (
 	CONSTRAINT "appointment_status_check" CHECK (status in ('scheduled', 'canceled_by_customer', 'canceled_by_shop', 'completed', 'no_show')),
 	CONSTRAINT "appointment_order_check" CHECK (starts_at < ends_at),
 	CONSTRAINT "appointment_quarter_hour_check" CHECK (starts_at = date_bin('15 minutes', starts_at, timestamptz '2000-01-01 00:00:00+00')),
+	CONSTRAINT "appointment_duration_check" CHECK (ends_at - starts_at <= interval '8 hours' and ends_at = date_bin('15 minutes', ends_at, timestamptz '2000-01-01 00:00:00+00')),
 	CONSTRAINT "appointment_price_check" CHECK (price_cents >= 0),
 	CONSTRAINT "appointment_first_name_check" CHECK (customer_first_name <> '' and customer_first_name !~ '^\s|\s$'),
 	CONSTRAINT "appointment_last_name_check" CHECK (customer_last_name <> '' and customer_last_name !~ '^\s|\s$'),
@@ -60,7 +61,8 @@ CREATE INDEX "appointment_barber_id_starts_at_idx" ON "appointment" USING btree 
 CREATE INDEX "appointment_service_id_idx" ON "appointment" USING btree ("service_id");--> statement-breakpoint
 CREATE INDEX "appointment_customer_phone_idx" ON "appointment" USING btree ("customer_phone");--> statement-breakpoint
 CREATE INDEX "appointment_event_appointment_id_idx" ON "appointment_event" USING btree ("appointment_id");--> statement-breakpoint
-CREATE INDEX "appointment_event_user_id_idx" ON "appointment_event" USING btree ("user_id");--> statement-breakpoint
+CREATE INDEX "appointment_event_user_id_idx" ON "appointment_event" USING btree ("user_id");
+--> statement-breakpoint
 -- Written by hand from here on: Drizzle has no API for exclusion constraints.
 -- btree_gist lets one GiST index compare a uuid with "=" and a range with "&&".
 CREATE EXTENSION IF NOT EXISTS btree_gist;--> statement-breakpoint

@@ -1,5 +1,5 @@
 {
-  "id": "0b5a3648-cb0a-46ca-bd08-1faa45f393c1",
+  "id": "f89c281c-8eb1-408a-bd1c-0ef11eeed078",
   "prevId": "002a4563-2ebb-433a-981d-9869610f3830",
   "version": "7",
   "dialect": "postgresql",
@@ -633,6 +633,10 @@
         "appointment_quarter_hour_check": {
           "name": "appointment_quarter_hour_check",
           "value": "starts_at = date_bin('15 minutes', starts_at, timestamptz '2000-01-01 00:00:00+00')"
+        },
+        "appointment_duration_check": {
+          "name": "appointment_duration_check",
+          "value": "ends_at - starts_at <= interval '8 hours' and ends_at = date_bin('15 minutes', ends_at, timestamptz '2000-01-01 00:00:00+00')"
         },
         "appointment_price_check": {
           "name": "appointment_price_check",
