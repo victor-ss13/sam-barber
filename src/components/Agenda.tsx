@@ -1,0 +1,223 @@
+// The agenda of one day. One markup for every screen: a section per barber with an ordered list.
+// On a computer the CSS places the same items on the time scale. All of it runs on the server
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import {
+  agendaHref,
+  agendaScale,
+  detailsHref,
+  nowOn,
+  placeOf,
+} from "@/app/(default)/equipe/agenda-view";
+import { AppointmentStatus } from "@/components/AppointmentStatus";
+import { locales, rootLocale } from "@/i18n/locales";
+import type { AgendaBarber, AgendaItem } from "@/server/booking/agenda";
+import { wallClock } from "@/server/booking/calendar";
+import styles from "./Agenda.module.scss";
+import headerStyles from "./StaffHeader.module.scss";
+
+const { appointment, agenda: text } = locales[rootLocale].dict;
+
+// Beyond this the columns do not fit in the container, and the agenda gets its own scroll
+const columnsThatFit = 4;
+
+const vars = (values: Record<`--${string}`, number>) => values as CSSProperties;
+// "Agora, 16:08" would cut "16:00" in half: the hour is written right below its own line
+const coveredByNow = (hour: number, now: number) => now > hour - 5 && now < hour + 12;
+const clock = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
+
+type Props = {
+  role: "admin" | "barber";
+  barbers: AgendaBarber[];
+  chosen?: string; // only on phones: the barber whose list the admin sees
+  date: string;
+  now: Date;
+};
+
+export function Agenda({ role, barbers, chosen, date, now }: Props) {
+  if (!barbers.length) return <p>{text.noBarbers}</p>;
+
+  const isAdmin = role === "admin";
+  const scale = agendaScale(barbers);
+  const today = nowOn(date, now);
+  const onScale =
+    scale && today && today.minute >= scale.firstHour * 60 && today.minute <= scale.lastHour * 60
+      ? today
+      : null;
+  const hours = scale
+    ? Array.from({ length: scale.lastHour - scale.firstHour + 1 }, (_, n) => scale.firstHour + n)
+    : [];
+  const canceled = barbers
+    .flatMap((barber) => barber.canceled.map((item) => ({ item, barberName: barber.name })))
+    .sort((a, b) => a.item.startsAt.getTime() - b.item.startsAt.getTime());
+
+  return (
+    <>
+      {isAdmin ? (
+        <nav aria-label={text.barbersLabel} className={`${headerStyles.tabs} ${styles.choice}`}>
+          {barbers.map(({ id, name }) => (
+            <Link
+              key={id}
+              href={agendaHref(date, id)}
+              prefetch={false}
+              scroll={false}
+              aria-current={id === chosen ? "true" : undefined}
+            >
+              {name}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
+
+      <div className={barbers.length > columnsThatFit ? styles.scroller : undefined}>
+        <div
+          className={`${styles.board} ${isAdmin ? styles.named : ""}`}
+          style={vars({
+            "--columns": barbers.length,
+            "--first": (scale?.firstHour ?? 0) * 60,
+            "--hours": hours.length ? hours.length - 1 : 0,
+          })}
+        >
+          {/* Drawings of the scale. The lists below already say every time in words */}
+          {scale ? (
+            <div aria-hidden="true" className={styles.lines}>
+              {hours.map((hour) => (
+                <span key={hour} style={vars({ "--from": hour * 60 })} />
+              ))}
+              {onScale ? (
+                <span
+                  data-now
+                  className={styles.nowLine}
+                  style={vars({ "--from": onScale.minute })}
+                />
+              ) : null}
+            </div>
+          ) : null}
+          <div aria-hidden="true" className={styles.scale}>
+            {hours
+              .filter((hour) => !onScale || !coveredByNow(hour * 60, onScale.minute))
+              .map((hour) => (
+                <span key={hour} style={vars({ "--from": hour * 60 })}>
+                  {clock(hour)}
+                </span>
+              ))}
+            {onScale ? (
+              <span className={styles.nowLabel} style={vars({ "--from": onScale.minute })}>
+                {text.now(onScale.time)}
+              </span>
+            ) : null}
+          </div>
+
+          {barbers.map((barber) => (
+            <section
+              key={barber.id}
+              className={isAdmin && barber.id !== chosen ? styles.notChosen : undefined}
+              aria-labelledby={isAdmin ? `barber-${barber.id}` : undefined}
+            >
+              {isAdmin ? <h3 id={`barber-${barber.id}`}>{barber.name}</h3> : null}
+              {barber.appointments.length ? (
+                <DayList barber={barber} chosen={chosen} now={now} today={today?.time} />
+              ) : (
+                <p className={styles.empty}>
+                  {barber.periods.length ? text.empty : text.notWorking}
+                </p>
+              )}
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {canceled.length ? (
+        <section className={styles.canceled} aria-labelledby="canceled">
+          <h2 id="canceled">{text.canceledTitle}</h2>
+          <ol>
+            {canceled.map(({ item, barberName }) => (
+              <li key={item.id}>
+                <Block item={item} chosen={chosen} barberName={isAdmin ? barberName : undefined} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+    </>
+  );
+}
+
+function DayList({
+  barber,
+  chosen,
+  now,
+  today,
+}: {
+  barber: AgendaBarber;
+  chosen?: string;
+  now: Date;
+  today?: string;
+}) {
+  const { appointments } = barber;
+  // "Now" goes after the last one that already started
+  const started = appointments.filter((item) => item.startsAt.getTime() <= now.getTime()).length;
+  const nowItem = today ? (
+    <li key="now" data-now className={styles.nowItem}>
+      {text.now(today)}
+    </li>
+  ) : null;
+
+  return (
+    <ol>
+      {started === 0 ? nowItem : null}
+      {appointments.map((item, index) => {
+        const { from, size } = placeOf(item);
+        return [
+          <li key={item.id} style={vars({ "--from": from, "--size": size })}>
+            <Block item={item} chosen={chosen} oneLine={size < 30} />
+          </li>,
+          index === started - 1 ? nowItem : null,
+        ];
+      })}
+    </ol>
+  );
+}
+
+function Block({
+  item,
+  chosen,
+  oneLine = false,
+  barberName,
+}: {
+  item: AgendaItem;
+  chosen?: string;
+  oneLine?: boolean;
+  barberName?: string;
+}) {
+  const start = wallClock(item.startsAt).time;
+  const status = item.awaitingResult ? text.awaiting : appointment.statuses[item.status];
+  const { firstWord, lastInitial, masked } = item.customer;
+  return (
+    <Link
+      href={detailsHref(item.id, chosen)}
+      prefetch={false}
+      className={[
+        styles.block,
+        oneLine ? styles.oneLine : "",
+        item.awaitingResult ? styles.awaiting : "",
+      ].join(" ")}
+      // What the block cuts with "…" is complete here, and the dots of the mask are words
+      aria-label={text.itemLabel(
+        text.period(start, wallClock(item.endsAt).time),
+        item.serviceName,
+        ...(barberName ? [barberName] : []),
+        text.hiddenName(firstWord, lastInitial),
+        status,
+      )}
+    >
+      <span className={styles.time}>{start}</span>
+      <span className={styles.service}>{item.serviceName}</span>
+      {barberName ? <span className={styles.customer}>{barberName}</span> : null}
+      <span className={styles.customer}>{masked}</span>
+      <span className={styles.status}>
+        <AppointmentStatus status={item.awaitingResult ? "awaiting" : item.status} label={status} />
+      </span>
+    </Link>
+  );
+}

@@ -1,0 +1,355 @@
+@use "../styles/mixins" as *;
+
+.page {
+  padding-block: var(--space-32) var(--section-pad);
+
+  h1 {
+    margin-block: 0 var(--space-16);
+  }
+}
+
+.notice {
+  padding: var(--space-16);
+  border-left: var(--rule-accent) solid var(--color-text);
+  background: var(--color-surface);
+}
+
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+  margin-bottom: var(--space-24);
+
+  h2 {
+    margin: 0;
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+
+  nav {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  // Side by side on a phone too
+  :global(.button) {
+    flex: 1 1 8rem;
+    padding-inline: var(--space-8);
+  }
+
+  @include from(md) {
+    nav {
+      flex: none;
+      flex-wrap: nowrap;
+    }
+
+    :global(.button) {
+      flex: none;
+      padding-inline: var(--space-24);
+    }
+  }
+
+  :global(.link-tap) {
+    justify-content: center;
+  }
+}
+
+.choice.choice {
+  margin-bottom: var(--space-16);
+}
+
+.lines,
+.scale {
+  display: none;
+}
+
+.board,
+.canceled {
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.board {
+  h3 {
+    margin-block: var(--space-16);
+    overflow-wrap: anywhere;
+  }
+}
+
+.empty {
+  margin: 0;
+}
+
+// A row of the list on phones
+.block {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: var(--space-16);
+  align-items: baseline;
+  min-height: var(--space-64);
+  padding: var(--space-12);
+  border: var(--hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  text-decoration: none;
+
+  // Everything but the time sits in the second column
+  > * {
+    grid-column: 2;
+  }
+
+  &:hover {
+    background: var(--color-surface);
+  }
+}
+
+.board li:not(:first-child),
+.canceled li:not(:first-child) {
+  margin-top: var(--space-8);
+}
+
+.block .time {
+  grid-column: 1;
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.service {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+// A first name may be one word of 200 letters
+.customer {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// R73, in the look of DESIGN.md: a reminder, stronger than a status
+.awaiting {
+  border-left: var(--rule-accent) solid var(--color-text);
+  background: var(--color-surface);
+}
+
+.nowItem {
+  padding-block: var(--space-8);
+  border-top: var(--rule-selected) solid var(--color-text);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.canceled {
+  margin-top: var(--space-48);
+
+  h2 {
+    margin-block: 0 var(--space-16);
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+}
+
+.notChosen {
+  display: none;
+}
+
+@include from(lg) {
+  // Twice, to win over the display of the tabs, which come from another file
+  .choice.choice {
+    display: none;
+  }
+
+  .notChosen {
+    display: block;
+  }
+
+  // More columns than the container: the agenda scrolls by itself, both ways, so that the names
+  // and the hours stay in sight. The page never scrolls sideways
+  .scroller {
+    max-height: calc(100dvh - var(--space-32));
+    overflow: auto;
+  }
+
+  .board {
+    // In rem, so that the blocks grow with the font of the browser: 192px at the default size
+    --hour: 12rem;
+    --head: 0rem;
+    --scale: 6.5rem;
+    --column: 14rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--scale) repeat(var(--columns), minmax(var(--column), 1fr));
+    column-gap: var(--space-8);
+    min-width: calc(var(--scale) + var(--columns) * (var(--column) + var(--space-8)));
+    padding-bottom: var(--space-32); // the last hour is written below its line
+
+    &.named {
+      --head: 3.5rem;
+    }
+
+    h3 {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      height: var(--head);
+      margin: 0;
+      padding-block: var(--space-12);
+      background: var(--color-bg);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    section {
+      min-width: 0;
+    }
+
+    ol {
+      position: relative;
+      height: calc(var(--hours) * var(--hour));
+    }
+
+    li:not(:first-child) {
+      margin: 0; // the gap of the list would push the block off its hour
+    }
+
+    li {
+      position: absolute;
+      inset-inline: 0;
+      top: calc((var(--from) - var(--first)) / 60 * var(--hour));
+      height: calc(var(--size) / 60 * var(--hour));
+    }
+
+    // Three lines, or one in a block of 15 minutes. What does not fit ends in "…"
+    .block {
+      position: relative;
+      z-index: 1; // above the line of now, which would cross the text
+      display: block;
+      height: 100%;
+      min-height: 0;
+      padding: var(--space-8) var(--space-12);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      scroll-margin-top: var(--space-64); // the names stay on top
+
+      .customer,
+      .status {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .oneLine {
+      padding-block: var(--space-12);
+
+      .customer,
+      .status {
+        display: inline;
+      }
+
+      .status > * {
+        vertical-align: top;
+      }
+    }
+
+    .time {
+      font-size: inherit;
+    }
+
+    .time::after,
+    .oneLine .service::after,
+    .oneLine .customer::after {
+      content: " ";
+      white-space: pre;
+    }
+
+    .empty {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-12);
+      font-size: var(--text-label);
+    }
+  }
+
+  .lines {
+    position: absolute;
+    display: block;
+    inset: var(--head) 0 0;
+
+    span {
+      position: absolute;
+      inset-inline: 0;
+      top: calc((var(--from) - var(--first)) / 60 * var(--hour));
+      border-top: var(--hairline) solid var(--color-line);
+    }
+
+    .nowLine {
+      border-top: var(--rule-selected) solid var(--color-text);
+    }
+  }
+
+  .scale {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    display: block;
+    margin-top: var(--head);
+    background: var(--color-bg);
+    color: var(--color-muted);
+    font-size: var(--text-label);
+    font-variant-numeric: tabular-nums;
+
+    span {
+      position: absolute;
+      top: calc((var(--from) - var(--first)) / 60 * var(--hour));
+    }
+
+    .nowLabel {
+      inset-inline: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-weight: 500;
+      transform: translateY(-50%);
+    }
+  }
+
+  // Each list still says "now" to a screen reader. For the eyes there is one line for all
+  .board .nowItem {
+    top: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .canceled ol {
+    max-width: var(--column-max);
+  }
+}
+
+.details {
+  padding-top: var(--space-24);
+
+  h1 {
+    margin-block: var(--space-16) var(--space-24);
+    overflow-wrap: anywhere;
+  }
+
+  dl .awaiting {
+    padding-inline: var(--space-12);
+  }
+}

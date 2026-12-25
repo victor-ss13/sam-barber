@@ -462,7 +462,8 @@
 }
 
 .status,
-.statusDone {
+.statusDone,
+.statusAwaiting {
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
@@ -471,6 +472,11 @@
 
 .statusDone {
   color: var(--color-success);
+}
+
+.statusAwaiting {
+  color: var(--color-text);
+  font-weight: 500;
 }
 
 @include motion-ok {

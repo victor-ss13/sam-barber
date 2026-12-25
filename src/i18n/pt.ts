@@ -236,13 +236,6 @@ export const pt = {
     noScript: "Para entrar, ative o JavaScript no navegador.",
   },
   staff: {
-    metaTitle: "Equipe: SAM Barber",
-    title: "Área da equipe",
-    signedInAs: "Você entrou como",
-    roles: { admin: "Administrador", barber: "Barbeiro", customer: "Cliente" },
-    servicesLink: "Serviços",
-    barbersLink: "Barbeiros",
-    changePasswordLink: "Trocar senha",
     viewingAs: { admin: "Vendo como admin", barber: "Vendo como barbeiro" },
     menuLabel: "Menu",
     menu: { agenda: "Agenda", services: "Serviços", barbers: "Barbeiros" },

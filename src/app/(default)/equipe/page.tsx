@@ -1,44 +1,86 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireRole } from "@/app/_auth/require-role";
-import { SignOutButton } from "@/components/SignOutButton";
+import { requireViewer } from "@/app/_auth/require-viewer";
+import { Agenda } from "@/components/Agenda";
+import styles from "@/components/Agenda.module.scss";
+import { RefreshOnReturn } from "@/components/RefreshOnReturn";
+import { ScrollToNow } from "@/components/ScrollToNow";
+import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
-import { staffRoles } from "@/server/auth/roles";
+import { readAgenda } from "@/server/booking/agenda";
+import { agendaDay, neighborDays, wallClock, weekdayOf } from "@/server/booking/calendar";
+import { getDb } from "@/server/db/client";
+import { agendaHref, chosenBarber } from "./agenda-view";
 
-const { dict } = locales[rootLocale];
+const { booking, agenda: text } = locales[rootLocale].dict;
 
-export const metadata: Metadata = { title: dict.staff.metaTitle };
+type Param = string | string[] | undefined;
+type Props = { searchParams: Promise<{ dia?: Param; barbeiro?: Param }> };
 
-export default async function StaffPage() {
-  const { role } = await requireRole(staffRoles, "/equipe");
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { role } = await requireViewer("/equipe");
+  const { date } = agendaDay((await searchParams).dia, new Date());
+  return { title: text.metaTitle(text.titles[role], booking.longDate(weekdayOf(date), date)) };
+}
 
+export default async function AgendaPage({ searchParams }: Props) {
+  const viewer = await requireViewer("/equipe");
+  const params = await searchParams;
+  const now = new Date();
+  const { date, invalid } = agendaDay(params.dia, now);
+  const barbers = await readAgenda(getDb(), viewer, { date, now });
+
+  // For a barber "?barbeiro=" is not even looked at: the read above already has only their own
+  const chosen = viewer.role === "admin" ? chosenBarber(barbers, params.barbeiro)?.id : undefined;
+  const { previous, next } = neighborDays(date);
+  const day = text.fullDate(weekdayOf(date), date);
+
+  // The links do not prefetch: each one would read a whole agenda that may never be opened
   return (
-    <main id="main" className="container page">
-      <h1 className="page-title">{dict.staff.title}</h1>
-      <p>
-        {dict.staff.signedInAs} <strong>{dict.staff.roles[role]}</strong>.
-      </p>
-      {/* Only the admin sees the link. The page behind it checks the role again. */}
-      {role === "admin" ? (
-        <>
-          <p>
-            <Link href="/equipe/servicos" className="link-tap">
-              {dict.staff.servicesLink}
-            </Link>
-          </p>
-          <p>
-            <Link href="/equipe/barbeiros" className="link-tap">
-              {dict.staff.barbersLink}
-            </Link>
-          </p>
-        </>
-      ) : null}
-      <p>
-        <Link href="/equipe/senha" className="link-tap">
-          {dict.staff.changePasswordLink}
-        </Link>
-      </p>
-      <SignOutButton label={dict.staff.signOut} failed={dict.staff.signOutFailed} />
-    </main>
+    <>
+      <StaffHeader role={viewer.role} current="agenda" />
+      <main id="main" className={`container ${styles.page}`}>
+        <h1 className="page-title">{text.titles[viewer.role]}</h1>
+        {invalid ? <p className={styles.notice}>{text.invalidDay}</p> : null}
+        <div className={styles.day}>
+          <h2>{day}</h2>
+          <nav aria-label={text.daysLabel}>
+            {previous ? (
+              <Link
+                href={agendaHref(previous, chosen)}
+                prefetch={false}
+                scroll={false}
+                className="button button-outline"
+              >
+                {text.previousDay}
+              </Link>
+            ) : null}
+            {next ? (
+              <Link
+                href={agendaHref(next, chosen)}
+                prefetch={false}
+                scroll={false}
+                className="button button-outline"
+              >
+                {text.nextDay}
+              </Link>
+            ) : null}
+            {date === wallClock(now).date ? null : (
+              <Link
+                href={agendaHref(null, chosen)}
+                prefetch={false}
+                scroll={false}
+                className="link-tap"
+              >
+                {text.today}
+              </Link>
+            )}
+          </nav>
+        </div>
+        <Agenda role={viewer.role} barbers={barbers} chosen={chosen} date={date} now={now} />
+        <ScrollToNow />
+        <RefreshOnReturn />
+      </main>
+    </>
   );
 }

@@ -251,7 +251,7 @@ describe("R54: the provisional password", () => {
     const empty = { values: { name: "", duration: "", price: "" }, errors: {} };
     const data = new FormData();
     return {
-      "/equipe": () => StaffPage(),
+      "/equipe": () => StaffPage({ searchParams: Promise.resolve({}) }),
       "/equipe/servicos": () => ServicesPage(),
       "/equipe/servicos/novo": () => NewServicePage(),
       "/equipe/servicos/[id]": () => EditServicePage({ params: Promise.resolve({ id }) }),
