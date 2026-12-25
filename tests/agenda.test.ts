@@ -27,8 +27,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 const day = "2027-01-05"; // Tuesday
-const admin: Viewer = { role: "admin" };
-const as = (barberId: string): Viewer => ({ role: "barber", barberId });
+const userId = randomUUID(); // the reads do not use it
+const admin: Viewer = { role: "admin", userId };
+const as = (barberId: string): Viewer => ({ role: "barber", userId, barberId });
 
 // Easy to find in a text, and made up
 const secrets = {
@@ -189,13 +190,13 @@ describe("R44, R54 and R55: who becomes a viewer", () => {
   });
 
   test("the admin and the barber, by the id of the user", async () => {
-    await signedIn("admin");
-    expect(await enter()).toEqual({ role: "admin" });
-    const { barberId } = await signedIn("barber");
+    const { id } = await signedIn("admin");
+    expect(await enter()).toEqual({ role: "admin", userId: id });
+    const { id: userId, barberId } = await signedIn("barber");
     // Names of barbers sent by the browser change nothing
     request.headers.set("x-barbeiro", b);
     request.headers.set("referer", `http://localhost:3000/equipe?barbeiro=${b}`);
-    expect(await enter()).toEqual({ role: "barber", barberId });
+    expect(await enter()).toEqual({ role: "barber", userId, barberId });
   });
 
   test("an anonymous visitor and a customer do not", async () => {
@@ -389,6 +390,17 @@ test("R74: a canceled one and the new one at the same time are each in their pla
   const [ana] = await agenda(as(a));
   expect(ana.appointments.map((item) => item.id)).toEqual([current, late]);
   expect(ana.canceled.map((item) => item.id)).toEqual([canceled, byShop]);
+});
+
+test("R78: the reason is in the details, for whoever sees the agenda, and never in the day", async () => {
+  const id = await insert({ barberId: a, status: "canceled_by_shop" });
+  for (const viewer of [admin, as(a)]) {
+    expect(await findAgendaItem(db, viewer, id, now)).toMatchObject({ cancelReason: "Zyxmotivo" });
+    expect(inspect(await agenda(viewer), { depth: null }).includes("Zyxmotivo")).toBe(false);
+  }
+  expect(await findAgendaItem(db, as(b), id, now)).toBeNull();
+  const scheduled = await insert({ barberId: a });
+  expect(await findAgendaItem(db, admin, scheduled, now)).toMatchObject({ cancelReason: null });
 });
 
 test("R25: a later change of the service does not change the agenda", async () => {

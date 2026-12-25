@@ -1,8 +1,10 @@
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { userState } from "./barber-gate";
 
-// Who is looking at the agenda. Reads of appointments ask for this and filter by it (R12)
-export type Viewer = { role: "admin" } | { role: "barber"; barberId: string };
+// Who is looking at the agenda, or changing it. Reads and changes of appointments ask for this and
+// filter by it (R12, R15). The user is for the record of who did it
+export type Viewer =
+  { role: "admin"; userId: string } | { role: "barber"; userId: string; barberId: string };
 
 // The only way to make a Viewer: from the id of the signed-in user, never from the request. The
 // role and the barber come from the database, so nothing typed in the address can change them.
@@ -13,9 +15,9 @@ export async function findViewer<T extends Record<string, unknown>>(
 ): Promise<Viewer | null> {
   const state = await userState(db, userId);
   if (!state || state.mustChangePassword !== false) return null; // R54
-  if (state.role === "admin") return { role: "admin" };
+  if (state.role === "admin") return { role: "admin", userId };
   if (state.role === "barber" && state.barberId && state.barberActive === true) {
-    return { role: "barber", barberId: state.barberId };
+    return { role: "barber", userId, barberId: state.barberId };
   }
   return null;
 }

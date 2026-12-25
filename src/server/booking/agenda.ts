@@ -1,4 +1,4 @@
-// The agenda of the staff (R12, R25, R29, R72 to R76). Read only.
+// The agenda of the staff (R12, R25, R29, R72 to R76, R78). Read only.
 // Every function asks who is looking, and the filter is in the query itself: the row of another
 // barber never leaves the database.
 import { and, asc, eq, exists, or, sql } from "drizzle-orm";
@@ -32,10 +32,12 @@ export type AgendaDetails = AgendaItem & {
   barberId: string;
   barberName: string;
   customerPhone: MaskedPhone;
+  cancelReason: string | null; // R78: only in the details, never in the day
 };
 
-// R12. Only the exact role "admin" goes without a filter. The barber also has to be active still
-const visibleTo = (viewer: Viewer) =>
+// R12 and R15. Only the exact role "admin" goes without a filter. The barber also has to be active
+// still. The changes of change-status.ts use the same filter
+export const visibleTo = (viewer: Viewer) =>
   viewer.role === "admin"
     ? undefined
     : and(eq(barber.id, viewer.barberId), eq(barber.active, true));
@@ -148,6 +150,7 @@ export async function findAgendaItem(
         item: itemColumns,
         barberId: barber.id,
         phone: appointment.customerPhone,
+        cancelReason: appointment.cancelReason,
         barberName: barber.name,
       })
       .from(appointment)
@@ -159,6 +162,7 @@ export async function findAgendaItem(
       barberId: found.barberId,
       barberName: found.barberName,
       customerPhone: maskPhone(found.phone),
+      cancelReason: found.cancelReason,
     };
   } catch (error) {
     throw withoutDetails(error);

@@ -1,16 +1,16 @@
 import { forbidden } from "next/navigation";
 import { cache } from "react";
-import { staffRoles } from "@/server/auth/roles";
+import { staffRoles, type Role } from "@/server/auth/roles";
 import { findViewer } from "@/server/auth/viewer";
 import { getDb } from "@/server/db/client";
 import { withoutDetails } from "@/server/db/errors";
 import { log } from "@/server/log";
 import { requireRole } from "./require-role";
 
-// requireRole for the pages that show appointments: it also says whose agenda the person sees.
+// requireRole for the pages and actions of appointments: it also says whose agenda it is.
 // One check per request, shared by the title, the page and its not-found.tsx
-export const requireViewer = cache(async (route: string) => {
-  const { userId } = await requireRole(staffRoles, route);
+export const requireViewer = cache(async (route: string, allowed: readonly Role[] = staffRoles) => {
+  const { userId } = await requireRole(allowed, route);
   const viewer = await findViewer(getDb(), userId).catch((error) => {
     throw withoutDetails(error);
   });

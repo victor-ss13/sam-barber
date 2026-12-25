@@ -267,6 +267,9 @@ export const pt = {
     hiddenPhone: (digits: string) => `Celular oculto, final ${digits.split("").join(" ")}`,
     period: (start: string, end: string) => `${start} às ${end}`,
     until: (end: string) => `às ${end}`,
+    // R18: without the reason and without the link
+    canceledMessage: (name: string, service: string, barber: string, day: string, time: string) =>
+      `${name}, a barbearia precisou cancelar seu horário: ${service} com ${barber}, ${lowerFirst(day)}, às ${time}. Para remarcar, agende outro horário pelo site.`,
     details: {
       metaTitle: "Agendamento: SAM Barber",
       back: "Voltar à agenda",
