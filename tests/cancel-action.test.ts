@@ -5,7 +5,7 @@ import { cancelAction } from "@/app/(default)/agendamento/actions";
 import { bookAction } from "@/app/(default)/agendar/actions";
 import { newLinkCode } from "@/server/booking/link-code";
 import { getPool } from "@/server/db/client";
-import { counts, newBarber, newService, now, sql, wipe } from "./booking-helpers";
+import { counts, newBarber, newService, now, setStatus, wipe } from "./booking-helpers";
 
 vi.mock("next/navigation", () => ({
   notFound: () => {
@@ -126,7 +126,7 @@ test("section 4: the other states show only what is true", async () => {
     ["no_show", "Falta", null],
     ["canceled_by_shop", "Cancelado", { kind: "book_again" }],
   ] as const) {
-    await sql("update appointment set status = $1", [status]);
+    await setStatus(status);
     const answer = await cancel(codigo);
     expect(answer.message, status).toBeUndefined();
     expect(answer.view).toMatchObject({ statusLabel: label, below });

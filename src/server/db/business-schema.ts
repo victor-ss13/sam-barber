@@ -139,6 +139,8 @@ export const appointment = pgTable(
     customerEmail: text("customer_email"),
     // SHA-256 in hexadecimal. The code of the link itself is never stored
     cancelTokenHash: text("cancel_token_hash").notNull(),
+    // R18 and R78: internal, and it may have personal data. It never goes to the customer
+    cancelReason: text("cancel_reason"),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [
@@ -172,6 +174,16 @@ export const appointment = pgTable(
     check("appointment_email_check", sql`customer_email <> ''`),
     // Also refuses the code itself, if it is ever sent here by mistake
     check("appointment_token_hash_check", sql`cancel_token_hash ~ '^[0-9a-f]{64}$'`),
+    // R10 and R17: a reason if, and only if, the shop canceled
+    check(
+      "appointment_cancel_reason_status_check",
+      sql`(status = 'canceled_by_shop') = (cancel_reason is not null)`,
+    ),
+    // R78. "^" and "$" are the limits of the whole text, not of each line
+    check(
+      "appointment_cancel_reason_text_check",
+      sql`char_length(cancel_reason) between 1 and 500 and cancel_reason !~ '^\\s|\\s$'`,
+    ),
   ],
 );
 

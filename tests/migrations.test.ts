@@ -1,4 +1,10 @@
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { afterAll, expect, test } from "vitest";
+import { runMigrations } from "@/server/db/migrate";
 import { getPool } from "@/server/db/client";
 import { rebuildDatabase } from "./database";
 
@@ -23,4 +29,70 @@ test("the migrations create the database from nothing", async () => {
     "verification",
     "working_hours",
   ]);
+});
+
+test("0004 goes over a database with appointments, and the code before it still works", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  const folder = await mkdtemp(join(tmpdir(), "sam-barber-migrations-"));
+  try {
+    // The migrations as they were before this one
+    await cp("drizzle", folder, { recursive: true });
+    const journalPath = join(folder, "meta", "_journal.json");
+    const journal = JSON.parse(await readFile(journalPath, "utf8"));
+    journal.entries = journal.entries.filter((entry: { idx: number }) => entry.idx < 4);
+    await writeFile(journalPath, JSON.stringify(journal));
+    await migrate(drizzle(pool), { migrationsFolder: folder });
+  } finally {
+    await rm(folder, { recursive: true });
+  }
+
+  await pool.query(`insert into barber (name) values ('Caio');
+    insert into service (name, duration_minutes, price_cents) values ('Corte', 60, 5000)`);
+  // What the published code writes: no column of the reason
+  const insert = (hour: number, status: string, hash = hour) =>
+    pool.query(
+      `insert into appointment (barber_id, service_id, service_name, price_cents, starts_at,
+         ends_at, status, customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
+       select b.id, s.id, 'Corte', 5000, t, t + interval '1 hour', $2, 'Pessoa', 'Exemplo',
+         '11900000000', lpad($3::int::text, 64, '0')
+       from barber b, service s,
+         (select timestamptz '2027-01-05T00:00Z' + make_interval(hours => $1::int) as t) as x`,
+      [hour, status, hash],
+    );
+  // The two states that exist before this slice
+  for (let n = 0; n < 10; n++) await insert(n, n % 2 ? "canceled_by_customer" : "scheduled");
+  const rows = async () =>
+    (await pool.query("select * from appointment order by starts_at")).rows as object[];
+  const constraints = async () =>
+    (
+      await pool.query(
+        `select conname, pg_get_constraintdef(oid) as definition from pg_constraint
+         where conrelid = 'appointment'::regclass and contype <> 'n' order by conname`,
+      )
+    ).rows as { conname: string; definition: string }[];
+  const oid = async () =>
+    (await pool.query("select 'appointment'::regclass::oid as id")).rows[0].id;
+  const before = { rows: await rows(), constraints: await constraints(), oid: await oid() };
+  expect(before.rows[0]).not.toHaveProperty("cancel_reason");
+
+  await runMigrations(process.env.DATABASE_URL!);
+
+  expect(await rows()).toEqual(before.rows.map((row) => ({ ...row, cancel_reason: null })));
+  // The same table, with every constraint of before, the one written by hand included
+  expect(await oid()).toBe(before.oid);
+  const kept = await constraints();
+  expect(kept).toEqual(expect.arrayContaining(before.constraints));
+  expect(kept.map((one) => one.conname)).toContain("appointment_barber_overlap");
+  expect(kept).toHaveLength(before.constraints.length + 2);
+
+  await insert(20, "scheduled");
+  await expect(insert(20, "scheduled", 21)).rejects.toMatchObject({
+    constraint: "appointment_barber_overlap",
+  });
+  await pool.query(
+    "update appointment set status = 'canceled_by_customer' where status = 'scheduled'",
+  );
+  // Leaves the database as the other files expect it
+  await rebuildDatabase(process.env.DATABASE_URL!);
 });

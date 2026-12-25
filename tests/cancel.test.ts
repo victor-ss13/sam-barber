@@ -17,6 +17,7 @@ import {
   phone,
   racePool,
   request,
+  setStatus,
   sql,
   wipe,
   wipeAppointments,
@@ -119,7 +120,7 @@ test("section 4: the other states do not change and get no event", async () => {
     ["canceled_by_shop", "canceled"],
     ["canceled_by_customer", "canceled"],
   ]) {
-    await sql("update appointment set status = $1", [status]);
+    await setStatus(status);
     // also after the deadline: the state comes first
     for (const at of [now, oneSecondLate]) expect(await statusOf(code, at), status).toBe(answer);
     expect((await rowOf(code)).status).toBe(status);

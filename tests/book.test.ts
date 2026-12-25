@@ -19,6 +19,7 @@ import {
   phone,
   racePool,
   request,
+  setStatus,
   sql,
   wipe,
   wipeAppointments,
@@ -52,11 +53,12 @@ async function booked(overrides: Overrides = {}) {
 const insert = (from: string, to: string, { barber = barberId, status = "scheduled" } = {}) =>
   sql(
     `insert into appointment (barber_id, service_id, service_name, price_cents, starts_at, ends_at,
-       status, customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
-     values ($1, $2, 'Corte', 5000, $3, $4, $5, 'Pessoa', 'Exemplo', '11900000000', $6)`,
+       status, customer_first_name, customer_last_name, customer_phone, cancel_token_hash,
+       cancel_reason)
+     values ($1, $2, 'Corte', 5000, $3, $4, $5, 'Pessoa', 'Exemplo', '11900000000', $6,
+       case when $5 = 'canceled_by_shop' then 'Motivo de teste' end)`,
     [barber, serviceId, from, to, status, hashLinkCode(newLinkCode())],
   );
-const setStatus = (status: string) => sql("update appointment set status = $1", [status]);
 
 test("R3: a customer without an account books, with the event and the simulated notices", async () => {
   const { appointment } = await booked({ customer: { email: "pessoa@example.com" } });
@@ -167,7 +169,10 @@ describe("R5: one barber, one customer at a time", () => {
     await insert("2027-01-05T13:00:00Z", "2027-01-05T14:00:00Z", { status: "canceled_by_shop" });
     // a canceled one cannot come back over another
     await expect(
-      sql("update appointment set status = 'scheduled' where status = 'canceled_by_shop'"),
+      sql(
+        `update appointment set status = 'scheduled', cancel_reason = null
+         where status = 'canceled_by_shop'`,
+      ),
     ).rejects.toMatchObject(refusal);
   });
 
@@ -426,7 +431,7 @@ describe("R64: the same submission twice", () => {
   test("R64: repeating the submission of a canceled one neither confirms nor books", async () => {
     const { input } = await booked();
     for (const status of ["canceled_by_customer", "canceled_by_shop", "completed", "no_show"]) {
-      await sql("update appointment set status = $1", [status]);
+      await setStatus(status);
       const again = await book(db, input, now);
       expect(again.status, status).toBe("new_code");
       expect((await counts()).appointments).toBe(1);

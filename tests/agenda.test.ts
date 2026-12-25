@@ -70,8 +70,10 @@ type Row = {
 async function insert({ barberId, at = `${day} 10:00`, minutes = 60, ...row }: Row) {
   const { rows } = await sql(
     `insert into appointment (barber_id, service_id, service_name, price_cents, starts_at, ends_at,
-       status, customer_first_name, customer_last_name, customer_phone, customer_email, cancel_token_hash)
-     select $1, $2, 'Corte', 5000, t, t + make_interval(mins => $4), $5, $6, $7, $8, $9, $10
+       status, customer_first_name, customer_last_name, customer_phone, customer_email, cancel_token_hash,
+       cancel_reason)
+     select $1, $2, 'Corte', 5000, t, t + make_interval(mins => $4), $5, $6, $7, $8, $9, $10,
+       case when $5 = 'canceled_by_shop' then 'Zyxmotivo' end
      from (select $3::timestamp at time zone 'America/Sao_Paulo' as t) as x returning id`,
     [
       barberId,

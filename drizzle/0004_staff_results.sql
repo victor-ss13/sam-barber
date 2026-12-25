@@ -1,0 +1,3 @@
+ALTER TABLE "appointment" ADD COLUMN "cancel_reason" text;--> statement-breakpoint
+ALTER TABLE "appointment" ADD CONSTRAINT "appointment_cancel_reason_status_check" CHECK ((status = 'canceled_by_shop') = (cancel_reason is not null));--> statement-breakpoint
+ALTER TABLE "appointment" ADD CONSTRAINT "appointment_cancel_reason_text_check" CHECK (char_length(cancel_reason) between 1 and 500 and cancel_reason !~ '^\s|\s$');

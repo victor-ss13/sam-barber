@@ -58,6 +58,15 @@ export const request = (
 // A phone per number, so that R28 does not get in the way of other rules
 export const phone = (n: number) => `1190000${String(n).padStart(4, "0")}`;
 
+// Straight in the database, for the states that a test needs as a starting point. The reason goes
+// along because the database demands it (R78)
+export const setStatus = (status: string) =>
+  sql(
+    `update appointment set status = $1::text,
+       cancel_reason = case when $1::text = 'canceled_by_shop' then 'Motivo de teste' end`,
+    [status],
+  );
+
 export async function counts() {
   const { rows } = await sql(
     `select (select count(*)::int from appointment) as appointments,
