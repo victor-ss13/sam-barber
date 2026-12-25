@@ -50,6 +50,9 @@ export const isSlotTime = (text: string) => /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$
 export const isShortNotice = (startsAt: Date, now: Date) =>
   startsAt.getTime() - now.getTime() < cancelNoticeMs;
 
+// The last instant at which the customer can cancel (R6)
+export const cancelDeadline = (startsAt: Date) => new Date(startsAt.getTime() - cancelNoticeMs);
+
 // R59: from today to today plus 30, both included
 export function bookableDates(now: Date): string[] {
   const today = wallClock(now).date;

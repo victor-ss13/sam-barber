@@ -66,6 +66,7 @@ test("R3: a customer without an account books, with the event and the simulated 
     priceCents: 5000,
     durationMinutes: 60,
     barberName: "Caio",
+    startsAt: new Date("2027-01-05T13:00:00Z"),
     date: "2027-01-05",
     time: "10:00",
     channels: ["whatsapp", "email"],

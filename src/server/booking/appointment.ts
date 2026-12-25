@@ -2,7 +2,7 @@
 import { eq } from "drizzle-orm";
 import { appointment, barber, notification, type AppointmentStatus } from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
-import { wallClock } from "./calendar";
+import { cancelDeadline, isShortNotice, wallClock } from "./calendar";
 import { hashLinkCode, isLinkCode } from "./link-code";
 import type { Database, Reader } from "./offer";
 
@@ -12,7 +12,8 @@ export type PublicAppointment = {
   priceCents: number;
   durationMinutes: number;
   barberName: string;
-  date: string;
+  startsAt: Date;
+  date: string; // the same instant, on the clock of São Paulo
   time: string;
   channels: ("whatsapp" | "email")[]; // the notices of the booking
 };
@@ -51,10 +52,22 @@ export async function readByHash(db: Reader, hash: string) {
     priceCents,
     durationMinutes: (endsAt.getTime() - identity.startsAt.getTime()) / 60_000,
     barberName,
+    startsAt: identity.startsAt,
     ...wallClock(identity.startsAt),
     channels: channels.sort().reverse(), // WhatsApp first
   };
   return { identity, view };
+}
+
+// R6 and R21: what the page says about canceling. null when there is nothing left to cancel.
+// "today" is for the words: a deadline of another day has to say which one
+export function cancelWindow({ status, startsAt }: PublicAppointment, now: Date) {
+  if (status !== "scheduled") return null;
+  return {
+    open: !isShortNotice(startsAt, now),
+    until: wallClock(cancelDeadline(startsAt)),
+    today: wallClock(now).date,
+  };
 }
 
 // Malformed and unknown codes have the same answer
