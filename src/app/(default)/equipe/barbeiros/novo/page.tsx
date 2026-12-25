@@ -5,6 +5,7 @@ import { BarberForm } from "@/components/BarberForm";
 import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 import { createBarberAction } from "../actions";
+import { blankShift } from "../form-state";
 
 const { dict } = locales[rootLocale];
 const text = dict.barbers;
@@ -24,7 +25,7 @@ export default async function NewBarberPage() {
         <h1 className="page-title">{text.newTitle}</h1>
         <BarberForm
           action={createBarberAction}
-          initialValues={{ name: "", hours: {} }}
+          initialValues={{ name: "", shifts: [blankShift] }}
           labels={text.form}
         />
       </main>

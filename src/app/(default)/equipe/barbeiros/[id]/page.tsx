@@ -10,6 +10,7 @@ import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 import { getDb } from "@/server/db/client";
 import { findBarber } from "@/server/staff/barbers";
+import { shiftsFromHours } from "@/server/staff/shifts";
 import {
   changeEmailAction,
   createAccessAction,
@@ -17,7 +18,6 @@ import {
   setBarberActiveAction,
   updateBarberAction,
 } from "../actions";
-import { fieldName } from "../form-state";
 
 const { dict } = locales[rootLocale];
 const text = dict.barbers;
@@ -41,15 +41,6 @@ export default async function EditBarberPage({ params }: Props) {
   const item = await load((await params).id);
   if (!item) notFound();
 
-  const hours = Object.fromEntries(
-    item.hours.flatMap(({ weekday, periods }) =>
-      periods.flatMap(({ start, end }, period) => [
-        [fieldName(weekday, period, "start"), start],
-        [fieldName(weekday, period, "end"), end],
-      ]),
-    ),
-  );
-
   return (
     <>
       <StaffHeader role="admin" current="barbers" />
@@ -60,7 +51,7 @@ export default async function EditBarberPage({ params }: Props) {
         <h1 className="page-title">{text.editTitle}</h1>
         <BarberForm
           action={updateBarberAction.bind(null, item.id)}
-          initialValues={{ name: item.name, hours }}
+          initialValues={{ name: item.name, shifts: shiftsFromHours(item.hours) }}
           labels={text.form}
         />
         {/* key: moving to another barber starts with an empty memory */}

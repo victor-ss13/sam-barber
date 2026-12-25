@@ -9,11 +9,20 @@ import {
   setBarberActiveAction,
   updateBarberAction,
 } from "@/app/(default)/equipe/barbeiros/actions";
-import { fieldName, type BarberFormState } from "@/app/(default)/equipe/barbeiros/form-state";
+import {
+  blankShift,
+  dayField,
+  shiftCount,
+  shiftField,
+  weekdays,
+  type BarberFormState,
+} from "@/app/(default)/equipe/barbeiros/form-state";
 import EditBarberPage from "@/app/(default)/equipe/barbeiros/[id]/page";
 import BarbersPage from "@/app/(default)/equipe/barbeiros/page";
 import { getDb, getPool } from "@/server/db/client";
 import { findBarber } from "@/server/staff/barbers";
+import type { Weekday } from "@/server/staff/schedule";
+import type { Shift } from "@/server/staff/shifts";
 import { createUser, signIn } from "./helpers";
 
 const request = vi.hoisted(() => ({ headers: new Headers() }));
@@ -33,23 +42,50 @@ vi.mock("next/navigation", () => ({
 }));
 
 const sql = (text: string, values: unknown[] = []) => getPool().query(text, values);
-const empty: BarberFormState = { values: { name: "", hours: {} }, errors: {} };
+const empty: BarberFormState = { values: { name: "", shifts: [blankShift] }, errors: {} };
 
-// What the browser sends: the name and the 28 time fields, empty ones included
-function form(name: string, filled: Record<string, string> = {}) {
+// What the browser sends: a hidden field for each checkbox, and the times of the break only when
+// there is one
+function form(name: string, shifts: Shift[] = [blankShift]) {
   const data = new FormData();
   data.set("name", name);
-  for (const weekday of [0, 1, 2, 3, 4, 5, 6]) {
-    for (const period of [0, 1]) {
-      for (const end of ["start", "end"] as const) {
-        const key = fieldName(weekday, period, end);
-        data.set(key, filled[key] ?? "");
-      }
+  data.set(shiftCount, String(shifts.length));
+  shifts.forEach((shift, index) => {
+    for (const weekday of weekdays) {
+      data.append(dayField(index, weekday), "");
+      if (shift.days.includes(weekday)) data.append(dayField(index, weekday), "on");
     }
-  }
+    data.set(shiftField(index, "start"), shift.start);
+    data.set(shiftField(index, "end"), shift.end);
+    data.append(shiftField(index, "break"), "");
+    if (shift.break) {
+      data.append(shiftField(index, "break"), "on");
+      data.set(shiftField(index, "breakStart"), shift.break.start);
+      data.set(shiftField(index, "breakEnd"), shift.break.end);
+    }
+  });
   return data;
 }
-const monday = { d1p0start: "09:00", d1p0end: "12:00", d1p1start: "13:00", d1p1end: "18:00" };
+const weekWithBreak: Shift = {
+  days: [1, 2, 3, 4, 5],
+  start: "09:00",
+  end: "18:00",
+  break: { start: "12:00", end: "13:00" },
+};
+const saturday: Shift = { days: [6], start: "09:00", end: "14:00", break: null };
+const week = [weekWithBreak, saturday];
+const storedWeek = ([0, 1, 2, 3, 4, 5, 6] as Weekday[]).map((weekday) => ({
+  weekday,
+  periods:
+    weekday === 0
+      ? []
+      : weekday === 6
+        ? [{ start: "09:00", end: "14:00" }]
+        : [
+            { start: "09:00", end: "12:00" },
+            { start: "13:00", end: "18:00" },
+          ],
+}));
 const withEmail = (email: string) => {
   const data = new FormData();
   data.set("email", email);
@@ -97,8 +133,8 @@ afterAll(async () => {
 });
 
 const attempts = {
-  createBarber: () => createBarberAction(empty, form("Novo", monday)),
-  updateBarber: () => updateBarberAction(plain, empty, form("Alterado", monday)),
+  createBarber: () => createBarberAction(empty, form("Novo", week)),
+  updateBarber: () => updateBarberAction(plain, empty, form("Alterado", week)),
   deactivate: () => setBarberActiveAction(linked, false),
   createAccess: () => createAccessAction(plain, withEmail(anEmail())),
   changeEmail: () => changeEmailAction(linked, withEmail(anEmail())),
@@ -144,36 +180,78 @@ const editPage = async (id: string) =>
 describe("the admin", () => {
   beforeEach(() => signInAs("admin"));
 
-  test("R52: creates with a lunch break and goes back to the list", async () => {
-    await expect(createBarberAction(empty, form("Novo", monday))).rejects.toThrow(
+  test("R52: Monday to Friday with a break and Saturday without one", async () => {
+    await expect(createBarberAction(empty, form("Novo", week))).rejects.toThrow(
       "redirect /equipe/barbeiros",
     );
     const { rows } = await sql("select id from barber where name = 'Novo'");
-    expect((await findBarber(getDb(), rows[0].id))?.hours[1].periods).toHaveLength(2);
+    expect((await findBarber(getDb(), rows[0].id))?.hours).toEqual(storedWeek);
+  });
+
+  test("R52: a barber without any day is accepted", async () => {
+    await expect(createBarberAction(empty, form("Novo"))).rejects.toThrow("redirect");
+    const { rows } = await sql("select id from barber where name = 'Novo'");
+    const saved = await findBarber(getDb(), rows[0].id);
+    expect(saved?.hours.flatMap(({ periods }) => periods)).toEqual([]);
   });
 
   test("errors come back with what was typed", async () => {
-    const state = await updateBarberAction(
-      plain,
-      empty,
-      form("com acesso", { d2p0start: "09:00" }),
-    );
-    expect(state.values).toMatchObject({ name: "com acesso", hours: { d2p0start: "09:00" } });
-    expect(state.errors.hours).toMatchObject([{ weekday: 2, field: "end", code: "incomplete" }]);
-    const duplicate = await updateBarberAction(plain, empty, form("com acesso"));
-    expect(duplicate.errors).toEqual({ name: "duplicate" });
+    const wrong = [{ ...weekWithBreak, end: "" }, saturday];
+    const state = await updateBarberAction(plain, empty, form("com acesso", wrong));
+    expect(state).toEqual({
+      values: { name: "com acesso", shifts: wrong },
+      errors: { name: undefined, shifts: [{ shift: 0, field: "end", code: "incomplete" }] },
+    });
+    const both = await updateBarberAction(plain, empty, form(" ", wrong));
+    expect(both.errors).toMatchObject({ name: "required", shifts: [{ field: "end" }] });
+    const duplicate = await updateBarberAction(plain, empty, form("com acesso", week));
+    expect(duplicate).toEqual({
+      values: { name: "com acesso", shifts: week },
+      errors: { name: "duplicate" },
+    });
   });
 
-  test("R52: a request without the hour fields is refused, and erases nothing", async () => {
-    await expect(updateBarberAction(plain, empty, form("Sem acesso", monday))).rejects.toThrow(
+  test("R52: a request without any one of its fields is refused, and erases nothing", async () => {
+    await expect(updateBarberAction(plain, empty, form("Sem acesso", week))).rejects.toThrow(
       "redirect",
     );
+    const fields = [...new Set(form("Outro", week).keys())].filter((field) => field !== "name");
+    expect(fields).toHaveLength(1 + 2 * (7 + 3) + 2);
+    const requests = fields.map((field) => {
+      const data = form("Outro", week);
+      data.delete(field);
+      return data;
+    });
     const onlyName = new FormData();
     onlyName.set("name", "Outro");
-    const state = await updateBarberAction(plain, empty, onlyName);
-    expect(state.errors.hours).toMatchObject([{ code: "malformed" }]);
-    expect(await findBarber(getDb(), plain)).toMatchObject({ name: "Sem acesso" });
-    expect((await findBarber(getDb(), plain))?.hours[1].periods).toHaveLength(2);
+    requests.push(onlyName);
+    for (const count of ["0", "8", "3", "-1", "1.5", "x", "", "1e9"]) {
+      const data = form("Outro", week);
+      data.set(shiftCount, count);
+      requests.push(data);
+    }
+
+    for (const data of requests) {
+      const state = await updateBarberAction(plain, empty, data);
+      expect(state.errors.shifts).toEqual([{ shift: null, field: null, code: "malformed" }]);
+    }
+    expect(await findBarber(getDb(), plain)).toMatchObject({
+      name: "Sem acesso",
+      hours: storedWeek,
+    });
+  });
+
+  test("R52: the edition opens with the shifts of what is stored", async () => {
+    await expect(updateBarberAction(plain, empty, form("Sem acesso", week))).rejects.toThrow(
+      "redirect",
+    );
+    const html = await editPage(plain);
+    expect(html).toContain("Jornada 2");
+    expect(html).not.toContain("Jornada 3");
+    expect(html).toContain("Não atende: domingo.");
+    expect(html.match(/value="(\d\d:\d\d)"/g)).toEqual(
+      ["09:00", "18:00", "12:00", "13:00", "09:00", "14:00"].map((time) => `value="${time}"`),
+    );
   });
 
   test("R54: the password is only in the answer of the action, never in the page", async () => {

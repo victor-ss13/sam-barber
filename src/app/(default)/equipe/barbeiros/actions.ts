@@ -12,9 +12,18 @@ import {
   createBarberAccess,
   newProvisionalPassword,
 } from "@/server/staff/barber-access";
-import { createBarber, setBarberActive, updateBarber } from "@/server/staff/barbers";
 import {
-  fieldName,
+  createBarber,
+  setBarberActive,
+  updateBarber,
+  type BarberErrors,
+} from "@/server/staff/barbers";
+import { hoursFromShifts, maxShifts, type ShiftError } from "@/server/staff/shifts";
+import {
+  blankShift,
+  dayField,
+  shiftCount,
+  shiftField,
   weekdays,
   type AccessState,
   type ActiveState,
@@ -27,31 +36,72 @@ const route = "/equipe/barbeiros";
 // would read as "does not work on this day" and erase the hours
 function readInput(formData: FormData) {
   const name = formData.get("name");
+  // Each checkbox has a hidden field with its name, so nothing at all means that it got lost
+  const checked = (field: string) => {
+    const sent = formData.getAll(field);
+    return sent.length ? sent.includes("on") : null;
+  };
+  const readShift = (shift: number) => {
+    const days = weekdays.map((weekday) => checked(dayField(shift, weekday)));
+    const hasBreak = checked(shiftField(shift, "break"));
+    return {
+      days: days.includes(null) ? null : weekdays.filter((_, index) => days[index]),
+      start: formData.get(shiftField(shift, "start")),
+      end: formData.get(shiftField(shift, "end")),
+      break: hasBreak
+        ? {
+            start: formData.get(shiftField(shift, "breakStart")),
+            end: formData.get(shiftField(shift, "breakEnd")),
+          }
+        : hasBreak === null
+          ? undefined
+          : null,
+    };
+  };
+  const count = Number(formData.get(shiftCount));
   return {
     name: typeof name === "string" ? name : "",
-    hours: weekdays.map((weekday) => ({
-      weekday,
-      periods: [0, 1].map((period) => ({
-        start: formData.get(fieldName(weekday, period, "start")),
-        end: formData.get(fieldName(weekday, period, "end")),
-      })),
-    })),
+    shifts:
+      Number.isInteger(count) && count >= 1 && count <= maxShifts
+        ? Array.from({ length: count }, (_, shift) => readShift(shift))
+        : null,
   };
 }
 
-// The typed text goes back with the errors: React clears the form after an action
-function failed(
-  input: ReturnType<typeof readInput>,
-  errors: BarberFormState["errors"],
+type Input = ReturnType<typeof readInput>;
+
+// With wrong shifts the hours are null, which createBarber and updateBarber refuse: nothing is
+// written, and the errors of the name still come in the same answer
+function toBarber({ name, shifts }: Input) {
+  const week = hoursFromShifts(shifts);
+  return {
+    barber: { name, hours: week.ok ? week.hours : null },
+    shiftErrors: week.ok ? undefined : week.errors,
+  };
+}
+
+// The typed text goes back with the errors, for a form sent before the JavaScript is ready
+function failed(input: Input, errors: BarberFormState["errors"]): BarberFormState {
+  const text = (value: FormDataEntryValue | null) => (typeof value === "string" ? value : "");
+  const shifts = (input.shifts ?? []).map((shift) => ({
+    days: shift.days ?? [],
+    start: text(shift.start),
+    end: text(shift.end),
+    break: shift.break ? { start: text(shift.break.start), end: text(shift.break.end) } : null,
+  }));
+  return { values: { name: input.name, shifts: shifts.length ? shifts : [blankShift] }, errors };
+}
+
+function invalid(
+  input: Input,
+  errors: BarberErrors,
+  shiftErrors: ShiftError[] | undefined,
 ): BarberFormState {
-  const hours: Record<string, string> = {};
-  for (const { weekday, periods } of input.hours) {
-    periods.forEach(({ start, end }, period) => {
-      hours[fieldName(weekday, period, "start")] = typeof start === "string" ? start : "";
-      hours[fieldName(weekday, period, "end")] = typeof end === "string" ? end : "";
-    });
-  }
-  return { values: { name: input.name, hours }, errors };
+  // parseSchedule has the last word. If it refuses what the shifts accepted, say so
+  const refused: ShiftError[] | undefined = errors.hours && [
+    { shift: null, field: null, code: "malformed" },
+  ];
+  return failed(input, { name: errors.name, shifts: shiftErrors ?? refused });
 }
 
 export async function createBarberAction(
@@ -60,9 +110,10 @@ export async function createBarberAction(
 ): Promise<BarberFormState> {
   await requireRole(["admin"], route);
   const input = readInput(formData);
-  const result = await createBarber(getDb(), input);
+  const { barber, shiftErrors } = toBarber(input);
+  const result = await createBarber(getDb(), barber);
   if (result.status === "duplicate_name") return failed(input, { name: "duplicate" });
-  if (result.status === "invalid") return failed(input, result.errors);
+  if (result.status === "invalid") return invalid(input, result.errors, shiftErrors);
 
   revalidatePath(route, "layout");
   redirect(route);
@@ -75,10 +126,11 @@ export async function updateBarberAction(
 ): Promise<BarberFormState> {
   await requireRole(["admin"], route);
   const input = readInput(formData);
-  const result = await updateBarber(getDb(), id, input);
+  const { barber, shiftErrors } = toBarber(input);
+  const result = await updateBarber(getDb(), id, barber);
   if (result.status === "not_found") notFound();
   if (result.status === "duplicate_name") return failed(input, { name: "duplicate" });
-  if (result.status === "invalid") return failed(input, result.errors);
+  if (result.status === "invalid") return invalid(input, result.errors, shiftErrors);
 
   revalidatePath(route, "layout");
   redirect(route);

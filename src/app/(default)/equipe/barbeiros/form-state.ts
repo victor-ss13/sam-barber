@@ -1,11 +1,12 @@
 import type { BarberErrors } from "@/server/staff/barbers";
+import type { Weekday } from "@/server/staff/schedule";
+import type { Shift, ShiftError } from "@/server/staff/shifts";
 
-// Field names of the hours: d{weekday}p{0|1}{start|end}
-export type BarberValues = { name: string; hours: Record<string, string> };
+export type BarberValues = { name: string; shifts: Shift[] };
 
 export type BarberFormErrors = {
   name?: NonNullable<BarberErrors["name"]> | "duplicate";
-  hours?: BarberErrors["hours"];
+  shifts?: ShiftError[];
 };
 
 export type BarberFormState = { values: BarberValues; errors: BarberFormErrors };
@@ -21,6 +22,14 @@ export type AccessState = {
 // Why the barber was not deactivated (R27)
 export type ActiveState = { error?: "has_appointments" };
 
-export const weekdays = [0, 1, 2, 3, 4, 5, 6] as const;
-export const fieldName = (weekday: number, period: number, end: "start" | "end") =>
-  `d${weekday}p${period}${end}`;
+export const weekdays: Weekday[] = [1, 2, 3, 4, 5, 6, 0]; // Monday first; 0 is Sunday
+export const blankShift: Shift = { days: [], start: "", end: "", break: null };
+
+// Field names of the shifts. The form also sends how many there are, and each checkbox comes
+// with a hidden field of the same name: an unchecked box is then different from one that got lost
+export const shiftCount = "shifts";
+export const dayField = (shift: number, weekday: Weekday) => `s${shift}d${weekday}`;
+export const shiftField = (
+  shift: number,
+  field: "start" | "end" | "break" | "breakStart" | "breakEnd",
+) => `s${shift}${field}`;
