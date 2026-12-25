@@ -5,7 +5,7 @@ import { afterAll, afterEach, beforeEach, describe, expect, test, vi } from "vit
 import { requireViewer } from "@/app/_auth/require-viewer";
 import { findViewer, type Viewer } from "@/server/auth/viewer";
 import { findAgendaItem, readAgenda } from "@/server/booking/agenda";
-import { agendaDay } from "@/server/booking/calendar";
+import { agendaDay, neighborDays } from "@/server/booking/calendar";
 import { hashLinkCode, newLinkCode } from "@/server/booking/link-code";
 import { maskName, maskPhone } from "@/server/booking/mask";
 import * as businessSchema from "@/server/db/business-schema";
@@ -232,6 +232,18 @@ describe("R76: the mask", () => {
     expect(maskName("Pessoa", lastName).masked).toBe(masked);
   });
 
+  test.each([
+    ["Ana", "Ana E•••"],
+    ["Ana Silva", "Ana E•••"],
+    ["  Ana   Maria Silva ", "Ana E•••"],
+    ["Ana\u00a0Silva", "Ana E•••"], // the space that does not break the line
+    ["a".repeat(200), `${"a".repeat(200)} E•••`],
+  ])("only the first word of the name %#", (firstName, masked) => {
+    const result = maskName(firstName, "Exemplo");
+    expect(result.masked).toBe(masked);
+    expect(JSON.stringify(result)).not.toMatch(/Silva|Maria|Exemplo/);
+  });
+
   test("phone", () => {
     expect(maskPhone("11900000000")).toEqual({ lastDigits: "00", masked: "(11) 9••••-••00" });
   });
@@ -317,6 +329,15 @@ describe("R72: the day and the barbers", () => {
       expect(agendaDay(param, now)).toEqual({ date: "2027-01-04", invalid: true });
     },
   );
+
+  test("no link leads to a date that the agenda refuses", () => {
+    expect(neighborDays("2027-01-01")).toEqual({ previous: "2026-12-31", next: "2027-01-02" });
+    expect(neighborDays("2000-01-01")).toEqual({ previous: null, next: "2000-01-02" });
+    expect(neighborDays("2999-12-31")).toEqual({ previous: "2999-12-30", next: null });
+    for (const date of ["2000-01-01", "2999-12-31"]) {
+      expect(agendaDay(date, now)).toEqual({ date, invalid: false });
+    }
+  });
 
   test("a deactivated barber appears only in the days with an appointment", async () => {
     const id = await insert({ barberId: b, at: "2027-01-03 10:00", status: "completed" });

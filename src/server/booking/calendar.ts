@@ -50,6 +50,13 @@ export function agendaDay(param: string | string[] | undefined, now: Date) {
   return { date: wallClock(now).date, invalid: param !== undefined };
 }
 
+// The days next to one of the agenda. null at the limits of isDate: no link leads to a date that
+// the agenda itself refuses
+export function neighborDays(date: string) {
+  const [previous, next] = [-1, 1].map((step) => addDays(date, step));
+  return { previous: isDate(previous) ? previous : null, next: isDate(next) ? next : null };
+}
+
 // Quarter hours from 00:00 to 23:45 (R24)
 export const isSlotTime = (text: string) => /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/.test(text);
 
