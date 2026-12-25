@@ -88,6 +88,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R68.** Abrir o link nunca cancela. O cancelamento pede uma confirmação e não pode ser desfeito: para voltar atrás, o cliente agenda de novo.
 - **R69.** O prazo de R6 é conferido pelo relógio do sistema quando o pedido de cancelamento chega, e não quando a página foi aberta.
 - **R70.** Quando o próprio cliente cancela, nenhum aviso é enviado: o resultado aparece na tela.
+- **R72.** A agenda mostra um dia por vez, passado ou futuro, e abre no dia de hoje. O admin vê os barbeiros ativos e também o desativado que tem agendamento naquele dia.
+- **R73.** "Aguardando resultado" não é um estado: é um lembrete para o agendamento que ainda está "Agendado" e cujo horário já terminou.
+- **R74.** Os agendamentos cancelados não ocupam lugar na agenda. Eles aparecem numa lista à parte, "Cancelados neste dia".
+- **R75.** Para o barbeiro, o agendamento de outro barbeiro e o que não existe têm a mesma resposta.
 
 ### Acesso do cliente
 
@@ -114,6 +118,7 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R66.** O celular do formulário só é aceito de (11) 90000-0000 a (11) 90000-9999, e cada visita recebe um número sorteado nessa faixa.
 - **R67.** O e-mail, se preenchido, só é aceito com final `@example.com`, domínio reservado para exemplos.
 - **R71.** O telefone da barbearia é de exemplo, (11) 90000-0001. Ele aparece só como texto, sem link para ligar, porque a faixa ainda não foi confirmada na Anatel.
+- **R76.** A máscara de R33 mostra o primeiro nome, a inicial do sobrenome e os dois últimos números do celular: "Pessoa E•••" e "(11) 9••••-••00". A quantidade de pontos é fixa. Ela é aplicada no servidor, e o dado completo nunca chega ao navegador. O e-mail não aparece.
 
 ## 4. Estados do agendamento
 
