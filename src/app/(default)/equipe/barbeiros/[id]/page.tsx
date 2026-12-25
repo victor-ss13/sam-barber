@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { requireRole } from "@/app/_auth/require-role";
 import { ActiveToggle } from "@/components/ActiveToggle";
 import { BarberAccess } from "@/components/BarberAccess";
@@ -20,13 +21,23 @@ import { fieldName } from "../form-state";
 const { dict } = locales[rootLocale];
 const text = dict.barbers;
 
-export const metadata: Metadata = { title: text.editMetaTitle };
+type Props = { params: Promise<{ id: string }> };
 
-export default async function EditBarberPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  // The role first: a visitor must not learn whether an id exists
+// One check and one reading per request, shared by the title and the page.
+// The role first: a visitor must not learn whether an id exists, not even from the title
+const load = cache(async (id: string) => {
   await requireRole(["admin"], "/equipe/barbeiros/[id]");
-  const item = await findBarber(getDb(), id);
+  return findBarber(getDb(), id);
+});
+
+// The title of this page replaces the one of not-found.tsx, so it has to know both
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const item = await load((await params).id);
+  return { title: item ? text.editMetaTitle : text.notFoundMetaTitle };
+}
+
+export default async function EditBarberPage({ params }: Props) {
+  const item = await load((await params).id);
   if (!item) notFound();
 
   const hours = Object.fromEntries(

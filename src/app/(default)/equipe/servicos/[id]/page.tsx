@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { requireRole } from "@/app/_auth/require-role";
 import { ServiceForm } from "@/components/ServiceForm";
 import { locales, rootLocale } from "@/i18n/locales";
@@ -13,14 +14,24 @@ import { setServiceActiveAction, updateServiceAction } from "../actions";
 const { dict } = locales[rootLocale];
 const text = dict.services;
 
-export const metadata: Metadata = { title: text.editMetaTitle };
+type Props = { params: Promise<{ id: string }> };
+
+// One check and one reading per request, shared by the title and the page.
+// The role first: a visitor must not learn whether an id exists, not even from the title
+const load = cache(async (id: string) => {
+  await requireRole(["admin"], "/equipe/servicos/[id]");
+  return findService(getDb(), id);
+});
+
+// The title of this page replaces the one of not-found.tsx, so it has to know both
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const item = await load((await params).id);
+  return { title: item ? text.editMetaTitle : text.notFoundMetaTitle };
+}
 
 // In this version of Next, params is a Promise
-export default async function EditServicePage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
-  // The role first: a visitor must not learn whether an id exists
-  await requireRole(["admin"], "/equipe/servicos/[id]");
-  const item = await findService(getDb(), id);
+export default async function EditServicePage({ params }: Props) {
+  const item = await load((await params).id);
   if (!item) notFound();
 
   return (
