@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireRole } from "@/app/_auth/require-role";
 import { ActiveStatus } from "@/components/ActiveStatus";
+import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 import { listServices } from "@/server/catalog/services";
 import { formatPrice } from "@/server/catalog/money";
@@ -19,39 +20,39 @@ export default async function ServicesPage() {
   const services = await listServices(getDb());
 
   return (
-    <main id="main" className="container page">
-      <Link href="/equipe" className="link-tap">
-        {text.backToStaff}
-      </Link>
-      <h1 className="page-title">{text.title}</h1>
-      <Link href="/equipe/servicos/novo" className="button">
-        {text.newButton}
-      </Link>
+    <>
+      <StaffHeader role="admin" current="services" />
+      <main id="main" className="container page">
+        <h1 className="page-title">{text.title}</h1>
+        <Link href="/equipe/servicos/novo" className="button">
+          {text.newButton}
+        </Link>
 
-      {services.length === 0 ? (
-        <div className={styles.empty}>
-          <p>{text.empty}</p>
-          <p>{text.emptyHint}</p>
-        </div>
-      ) : (
-        <ul className={styles.list}>
-          {services.map((item) => (
-            <li key={item.id} className={styles.row}>
-              <div className={styles.info}>
-                <span className={styles.name}>{item.name}</span>
-                <span className={styles.details}>
-                  {item.durationMinutes} {text.minutes} · {formatPrice(item.priceCents)}
-                </span>
-              </div>
-              <ActiveStatus active={item.active} labels={text} />
-              <Link href={`/equipe/servicos/${item.id}`} className="link-tap">
-                {text.edit}
-                <span className="sr-only"> {item.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+        {services.length === 0 ? (
+          <div className={styles.empty}>
+            <p>{text.empty}</p>
+            <p>{text.emptyHint}</p>
+          </div>
+        ) : (
+          <ul className={styles.list}>
+            {services.map((item) => (
+              <li key={item.id} className={styles.row}>
+                <div className={styles.info}>
+                  <span className={styles.name}>{item.name}</span>
+                  <span className={styles.details}>
+                    {item.durationMinutes} {text.minutes} · {formatPrice(item.priceCents)}
+                  </span>
+                </div>
+                <ActiveStatus active={item.active} labels={text} />
+                <Link href={`/equipe/servicos/${item.id}`} className="link-tap">
+                  {text.edit}
+                  <span className="sr-only"> {item.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </>
   );
 }

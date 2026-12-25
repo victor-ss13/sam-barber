@@ -185,3 +185,14 @@ a.button {
   @include tap-target;
   justify-content: flex-start;
 }
+
+// An action that looks like the links next to it
+button.link-tap {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

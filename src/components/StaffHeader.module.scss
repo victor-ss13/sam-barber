@@ -1,0 +1,67 @@
+@use "../styles/mixins" as *;
+
+.header {
+  padding-top: var(--space-12);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-24);
+}
+
+.brand {
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: var(--text-brand);
+  font-weight: 600;
+  line-height: 1;
+}
+
+// On phones it has its own line below the name (DESIGN.md)
+.role {
+  flex-basis: 100%;
+  margin-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: var(--text-label);
+
+  @include from(md) {
+    flex-basis: auto;
+    margin-top: 0;
+  }
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+
+  @include from(md) {
+    margin-left: auto;
+  }
+}
+
+// Also the barbers above the list on phones
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  border-bottom: var(--hairline) solid var(--color-line);
+
+  a {
+    @include tap-target;
+    max-width: 100%;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      border-color: var(--color-line-strong);
+    }
+
+    &[aria-current] {
+      border-color: var(--color-text);
+      font-weight: 600;
+    }
+  }
+}

@@ -20,6 +20,7 @@ const request = vi.hoisted(() => ({ headers: new Headers() }));
 vi.mock("next/headers", () => ({ headers: async () => request.headers }));
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({}), // the "Sair" button of the header
   redirect: (path: string) => {
     throw new Error(`redirect ${path}`);
   },

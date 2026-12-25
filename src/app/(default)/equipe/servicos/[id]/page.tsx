@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { requireRole } from "@/app/_auth/require-role";
 import { ServiceForm } from "@/components/ServiceForm";
+import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 import { formatPriceInput } from "@/server/catalog/money";
 import { findService } from "@/server/catalog/services";
@@ -35,30 +36,33 @@ export default async function EditServicePage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <main id="main" className="container page">
-      <Link href="/equipe/servicos" className="link-tap">
-        {text.backToList}
-      </Link>
-      <h1 className="page-title">{text.editTitle}</h1>
-      <ServiceForm
-        action={updateServiceAction.bind(null, item.id)}
-        initialValues={{
-          name: item.name,
-          duration: String(item.durationMinutes),
-          price: formatPriceInput(item.priceCents),
-        }}
-        labels={text.form}
-      />
-      {/* Its own form: it works even before the JavaScript loads */}
-      <form
-        className={styles.toggle}
-        action={setServiceActiveAction.bind(null, item.id, !item.active)}
-      >
-        {item.active ? null : <p>{text.inactiveNote}</p>}
-        <button type="submit" className="button button-outline">
-          {item.active ? text.deactivate : text.reactivate}
-        </button>
-      </form>
-    </main>
+    <>
+      <StaffHeader role="admin" current="services" />
+      <main id="main" className="container page">
+        <Link href="/equipe/servicos" className="link-tap">
+          {text.backToList}
+        </Link>
+        <h1 className="page-title">{text.editTitle}</h1>
+        <ServiceForm
+          action={updateServiceAction.bind(null, item.id)}
+          initialValues={{
+            name: item.name,
+            duration: String(item.durationMinutes),
+            price: formatPriceInput(item.priceCents),
+          }}
+          labels={text.form}
+        />
+        {/* Its own form: it works even before the JavaScript loads */}
+        <form
+          className={styles.toggle}
+          action={setServiceActiveAction.bind(null, item.id, !item.active)}
+        >
+          {item.active ? null : <p>{text.inactiveNote}</p>}
+          <button type="submit" className="button button-outline">
+            {item.active ? text.deactivate : text.reactivate}
+          </button>
+        </form>
+      </main>
+    </>
   );
 }
