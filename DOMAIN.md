@@ -81,6 +81,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R59.** Os 30 dias de R19 contam em datas de São Paulo: de hoje até hoje mais 30, os dois incluídos.
 - **R60.** O serviço cabe inteiro dentro de um período do expediente e não atravessa o intervalo. Dois períodos encostados (um termina às 12:00 e o outro começa às 12:00) contam como um só.
 - **R61.** O cliente só vê serviços ativos e barbeiros ativos com pelo menos um período de expediente. Do barbeiro, a parte pública mostra apenas nome e dias de atendimento.
+- **R62.** Ao confirmar, o sistema confere tudo de novo: serviço e barbeiro ativos, prazo, expediente e horário livre. O que o cliente viu na tela não vale como prova.
+- **R63.** Se o preço ou a duração do serviço mudou depois que o cliente viu o resumo, o sistema não agenda: mostra os valores novos e pede outra confirmação.
+- **R64.** Repetir o mesmo envio, por clique duplo ou queda de conexão, não cria outro agendamento: o cliente recebe a mesma confirmação.
+- **R65.** O limite de R28 conta só agendamentos com estado "Agendado" que ainda não começaram. Cancelado não conta.
 
 ### Acesso do cliente
 
@@ -104,6 +108,8 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R33.** O formulário já vem com dados fictícios e pede para não usar dados reais. Na área interna, sobrenome e celular aparecem mascarados, porque qualquer visitante pode entrar nela.
 - **R34.** Todos os dados voltam ao exemplo inicial uma vez por dia.
 - **R45.** O código aparece na tela, marcado como simulado. Por isso, agendamento, busca e conta só aceitam celulares de uma faixa de exemplo, e nenhum número real é guardado.
+- **R66.** O celular do formulário só é aceito de (11) 90000-0000 a (11) 90000-9999, e cada visita recebe um número sorteado nessa faixa.
+- **R67.** O e-mail, se preenchido, só é aceito com final `@example.com`, domínio reservado para exemplos.
 
 ## 4. Estados do agendamento
 
@@ -234,7 +240,7 @@ As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do
 
 | Pendência | Quando resolver |
 |---|---|
-| Faixa de celulares de exemplo que não pertença a ninguém | Antes da fatia 4 |
+| Confirmar na Anatel que a faixa (11) 90000-0000 a 90000-9999 não pertence a ninguém. A demo não envia nada a ela | Antes de qualquer envio real |
 | Número que muda de dono: quem recebe o número antigo de alguém conseguiria entrar na conta dessa pessoa | Antes de qualquer uso real. Não afeta a demo |
 | Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
 | No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
