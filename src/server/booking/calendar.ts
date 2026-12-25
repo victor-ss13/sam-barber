@@ -43,6 +43,13 @@ export function isDate(text: string): boolean {
   return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text);
 }
 
+// R72: the day of the agenda, from the address bar. Without a date it is today. Anything that is
+// not one real date, also a repeated parameter, is today too, and the screen says so
+export function agendaDay(param: string | string[] | undefined, now: Date) {
+  if (typeof param === "string" && isDate(param)) return { date: param, invalid: false };
+  return { date: wallClock(now).date, invalid: param !== undefined };
+}
+
 // Quarter hours from 00:00 to 23:45 (R24)
 export const isSlotTime = (text: string) => /^(?:[01]\d|2[0-3]):(?:00|15|30|45)$/.test(text);
 

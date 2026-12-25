@@ -41,7 +41,8 @@ const serviceColumns = {
   priceCents: service.priceCents,
 };
 
-const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, "pt-BR");
+export const byName = (a: { name: string }, b: { name: string }) =>
+  a.name.localeCompare(b.name, "pt-BR");
 
 export async function listOfferedServices(db: Database): Promise<OfferedService[]> {
   const rows = await db.select(serviceColumns).from(service).where(eq(service.active, true));
