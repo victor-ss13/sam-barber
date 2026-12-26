@@ -57,8 +57,8 @@ describe("R61: the home page shows only what is offered", () => {
     await setBarberActive(db, gone, false);
     await newBarber("Nestor", hours());
     const html = await page();
-    expect(html).toContain("terça a sábado");
-    expect(html).toContain("segunda, quarta e sexta");
+    expect(html).toContain("Terça a sábado");
+    expect(html).toContain("Segunda, quarta e sexta");
     expect(html).not.toMatch(/Renato|Nestor/);
     expect(html).toContain('href="#barbeiros"');
   });

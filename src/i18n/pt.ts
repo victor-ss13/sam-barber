@@ -46,14 +46,6 @@ function monthTitle(first: string, last: string) {
   return capitalize(`${monthOf(first)}${year} e ${end}`);
 }
 
-// "terça a sábado", "segunda, quarta e sexta"
-function barberDays(days: number[]) {
-  const names = days.map((day) => weekdays[day]);
-  const run = days.length > 2 && days.every((day, i) => i === 0 || day === days[i - 1] + 1);
-  if (run) return `${names[0]} a ${names.at(-1)}`;
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names.join("");
-}
-
 export const pt = {
   meta: {
     title: "SAM Barber",
@@ -79,8 +71,7 @@ export const pt = {
     services: "Serviços e preços",
     noServices: "Nenhum serviço disponível no momento.",
     barbers: "Quem atende",
-    // Weekdays of a barber, 0 is Sunday: a run reads "terça a sábado"
-    days: (days: number[]) => barberDays(days),
+    days: workingDays, // the same words as /agendar
     how: "Como funciona",
     steps: [
       { title: "Escolha", text: "Serviço, barbeiro e horário." },
