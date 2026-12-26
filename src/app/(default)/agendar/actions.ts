@@ -2,6 +2,7 @@
 
 // A public POST endpoint. It only translates between the screen and src/server/booking/, where
 // everything is checked again (R62).
+import { readAccessToken } from "@/app/_auth/customer-access";
 import { locales, rootLocale } from "@/i18n/locales";
 import { book } from "@/server/booking/book";
 import { formatPhone, randomExamplePhone } from "@/server/booking/customer";
@@ -16,7 +17,10 @@ const text = locales[rootLocale].dict.booking;
 export async function bookAction(formData: FormData): Promise<BookingAnswer> {
   const now = new Date();
   const input = readBooking(formData);
-  const result = await book(getDb(), input, now);
+  // The form of who is connected has no phone: it is the one of the account (R100)
+  const connected = formData.get("conectado") === "1";
+  const accessToken = await readAccessToken();
+  const result = await book(getDb(), { ...input, accessToken, connected }, now);
 
   switch (result.status) {
     case "booked":
@@ -27,6 +31,7 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
         nextCode: newLinkCode(),
       };
     case "too_many":
+      if (connected) return { status: "confirm_again", message: text.accountTooMany };
       // R28 must not hold the visitor of the demo: the message brings a number to use
       return {
         status: "invalid",

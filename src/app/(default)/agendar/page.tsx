@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { readAccessToken } from "@/app/_auth/customer-access";
 import styles from "@/components/Booking.module.scss";
 import { BookingForm } from "@/components/BookingForm";
 import { BookingNotice } from "@/components/BookingMemory";
@@ -10,6 +11,8 @@ import { weekdayOf } from "@/server/booking/calendar";
 import { formatPhone, randomExamplePhone } from "@/server/booking/customer";
 import { newLinkCode } from "@/server/booking/link-code";
 import { formatShortPrice } from "@/server/catalog/money";
+import { findProfile, type Profile } from "@/server/customer/account";
+import { getDb } from "@/server/db/client";
 import { bookAction } from "./actions";
 import { loadStep, readChoice, type Choices, type Step } from "./load-step";
 
@@ -40,9 +43,10 @@ export default async function BookingPage({ searchParams }: PageProps<"/agendar"
   const { step, choices } = await readUrl(searchParams);
   const main = { id: "main", className: `container page ${styles.booking}` };
   if (step.step === 4) {
+    const account = await findProfile(getDb(), await readAccessToken(), new Date());
     return (
       <main {...main}>
-        <CustomerStep {...step} />
+        <CustomerStep {...step} account={account} />
       </main>
     );
   }
@@ -101,7 +105,10 @@ export default async function BookingPage({ searchParams }: PageProps<"/agendar"
   );
 }
 
-function CustomerStep({ service, barber, date, time, shortNotice }: Extract<Step, { step: 4 }>) {
+type CustomerStepProps = Extract<Step, { step: 4 }> & { account: Profile | null };
+
+function CustomerStep(props: CustomerStepProps) {
+  const { service, barber, date, time, shortNotice, account } = props;
   const choices = { servico: service.id, barbeiro: barber.id, dia: date, hora: time };
   return (
     <BookingForm
@@ -113,7 +120,14 @@ function CustomerStep({ service, barber, date, time, shortNotice }: Extract<Step
         ...text.example, // R33
         phone: formatPhone(randomExamplePhone()), // R66
         email: "",
+        // R100: the data of who is connected, which may be changed for this booking only
+        ...(account && {
+          firstName: account.firstName,
+          lastName: account.lastName,
+          email: account.email ?? "",
+        }),
       }}
+      accountPhone={account ? formatPhone(account.phone) : undefined}
       summary={text.fullSummary(
         service.name,
         barber.name,

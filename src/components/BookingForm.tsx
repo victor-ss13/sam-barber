@@ -15,6 +15,7 @@ import { ErrorMessage } from "@/components/ErrorMessage";
 import { Field } from "@/components/Field";
 import { sendBooking } from "@/components/send-booking";
 import { StaffConfirmation } from "@/components/StaffConfirmation";
+import { Value } from "@/components/Value";
 import type { Dictionary } from "@/i18n/pt";
 import styles from "./Booking.module.scss";
 
@@ -27,6 +28,8 @@ type BookingFormProps = {
   choices: { servico: string; barbeiro?: string; dia: string; hora: string };
   // No code when the staff books (R83)
   initial: Omit<Draft, "code"> & { code?: string };
+  // Who is connected does not type the phone: it is the one of the account (R100)
+  accountPhone?: string;
   summary: string; // without the price, which may change (R63)
   seen: { priceCents: number; durationMinutes: number; price: string };
   shortNotice: boolean;
@@ -57,6 +60,7 @@ export function BookingForm({
   action,
   choices,
   initial,
+  accountPhone,
   summary,
   seen: seenAtFirst,
   shortNotice: shortAtFirst,
@@ -147,6 +151,7 @@ export function BookingForm({
   const hidden = {
     ...choices,
     ...(first.code === undefined ? {} : { codigo: draft.code }),
+    ...(accountPhone === undefined ? {} : { conectado: 1 }),
     preco: seen.priceCents,
     duracao: seen.durationMinutes,
     aviso: shortNotice ? 1 : 0,
@@ -180,21 +185,25 @@ export function BookingForm({
         {Object.entries(hidden).map(([name, value]) => (
           <input key={name} type="hidden" name={name} value={value} />
         ))}
-        {fields.map(({ name, type, required }) => (
-          <Field
-            key={name}
-            id={name}
-            name={name}
-            type={type}
-            label={labels.fields[name]}
-            error={errors[name]}
-            value={draft[name]}
-            onChange={(event) => setDraft({ ...draft, [name]: event.target.value })}
-            readOnly={pending} // what is on the screen is what was sent
-            autoComplete="off"
-            aria-required={required || undefined}
-          />
-        ))}
+        {fields.map(({ name, type, required }) =>
+          name === "phone" && accountPhone !== undefined ? (
+            <Value key={name} label={labels.fields.phone} value={accountPhone} />
+          ) : (
+            <Field
+              key={name}
+              id={name}
+              name={name}
+              type={type}
+              label={labels.fields[name]}
+              error={errors[name]}
+              value={draft[name]}
+              onChange={(event) => setDraft({ ...draft, [name]: event.target.value })}
+              readOnly={pending} // what is on the screen is what was sent
+              autoComplete="off"
+              aria-required={required || undefined}
+            />
+          ),
+        )}
         {shortNotice ? <p className={styles.notice}>{labels.shortNotice}</p> : null}
         <noscript>
           <p>{labels.noScript}</p>
