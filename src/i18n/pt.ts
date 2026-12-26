@@ -61,6 +61,53 @@ export const pt = {
   home: {
     title: "SAM Barber",
     book: "Agendar horário",
+    mine: "Ver meus horários",
+  },
+  // The entrance of the customer with a code (R37) and what it opens
+  customer: {
+    entry: {
+      metaTitle: "Ver meus horários: SAM Barber",
+      title: "Ver meus horários",
+      text: "Digite seu celular para receber um código.",
+      phone: "Celular",
+      phoneHint: "Use o celular do agendamento. Nesta demonstração, ele começa com (11) 90000.",
+      send: "Receber código",
+      sending: "Enviando…",
+      codeTitle: "Digite o código",
+      codeText: "Se o número estiver certo, o código chega pelo WhatsApp em instantes.",
+      message: (code: string) => `Seu código da SAM Barber é ${code}. Ele vale por 5 minutos.`,
+      code: "Código",
+      enter: "Entrar",
+      entering: "Entrando…",
+      again: "Pedir outro código",
+      againIn: "Pedir outro código em",
+      wrong: "O código não confere ou já venceu. Confira os números ou peça outro.",
+      wait: (n: number) =>
+        `Aguarde ${n} ${n === 1 ? "segundo" : "segundos"} para pedir outro código.`,
+      tooMany: "Você pediu códigos demais. Tente de novo mais tarde.",
+      ended: "Seu acesso terminou. Peça outro código.",
+      unknown: "A resposta não chegou. Confira a internet e tente de novo.",
+      noScript: "Para ver seus horários, ative o JavaScript no navegador.",
+      phoneErrors: {
+        required: "Digite o celular.",
+        invalid: "Digite o celular com DDD, 11 números.",
+        not_example: "Nesta demonstração, use um celular que começa com (11) 90000.",
+      },
+    },
+    list: {
+      metaTitle: "Meus horários: SAM Barber",
+      title: "Meus horários",
+      empty: "Nenhum horário marcado para este celular.",
+      item: (service: string, barber: string) => `${service} com ${barber}`,
+      when: (day: string, time: string) => `${day}, às ${time}`,
+      see: "Ver agendamento",
+      book: "Agendar horário",
+      signOut: "Sair",
+    },
+    details: {
+      back: "Voltar aos meus horários",
+      notFoundText: "Volte à lista e escolha de novo.",
+    },
   },
   booking: {
     metaTitle: (title: string) => `${title} Agendar: SAM Barber`,
