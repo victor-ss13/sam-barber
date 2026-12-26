@@ -27,7 +27,12 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
         create: {
           // R55: a deactivated barber does not get in. The answer is the same 401 of a
           // wrong password
-          before: async (session) => !(await isBlockedBarber(config.db, session.userId)),
+          before: async (session) => {
+            if (await isBlockedBarber(config.db, session.userId)) return false;
+            // R111: the session does not keep where it came from. The limit of attempts reads
+            // the address from the request, so it is not affected
+            return { data: { ipAddress: null, userAgent: null } };
+          },
         },
       },
     },
@@ -37,6 +42,8 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
         role: { type: "string", required: true, input: false, defaultValue: "customer" },
         // R54: set for a provisional password. Only the server turns it on and off
         mustChangePassword: { type: "boolean", required: true, input: false, defaultValue: false },
+        // R106: one of the two users of the public demo
+        demo: { type: "boolean", required: true, input: false, defaultValue: false },
       },
     },
     // In the database because instances do not share memory. On in development too

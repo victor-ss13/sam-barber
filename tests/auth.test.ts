@@ -3,7 +3,8 @@ import { afterAll, describe, expect, test } from "vitest";
 import { getAuth } from "@/server/auth";
 import { createAdmin } from "@/server/auth/create-admin";
 import { getPool } from "@/server/db/client";
-import { createUser, post, signIn } from "./helpers";
+import { createUser, password, post, signIn } from "./helpers";
+import { handleAuthRequest } from "@/server/http/auth-handler";
 
 afterAll(() => getPool().end());
 
@@ -121,4 +122,43 @@ test("the database refuses a second account with the same provider and account i
       [user.id],
     ),
   ).rejects.toMatchObject({ code: "23505", constraint: "account_provider_id_account_id_unique" });
+});
+
+describe("R111: where a session came from", () => {
+  const signIn = (email: string, ip: string) =>
+    handleAuthRequest(
+      getAuth,
+      new Request("http://localhost:3000/api/auth/sign-in/email", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          origin: "http://localhost:3000",
+          "user-agent": "Navegador de teste",
+          "x-forwarded-for": ip,
+        },
+        body: JSON.stringify({ email, password }),
+      }),
+    );
+
+  test("R111: a new session has neither address nor browser", async () => {
+    const { id, email } = await createUser("admin");
+
+    expect((await signIn(email, "203.0.113.20")).status).toBe(200);
+
+    const { rows } = await getPool().query(
+      "select ip_address, user_agent from session where user_id = $1",
+      [id],
+    );
+    expect(rows).toEqual([{ ip_address: null, user_agent: null }]);
+  });
+
+  test("R111: the limit of attempts still tells two addresses apart", async () => {
+    const attempt = async (ip: string) =>
+      (await post("/sign-in/email", { email: "none@example.test", password }, { ip })).status;
+
+    for (let i = 0; i < 3; i++) await attempt("203.0.113.31");
+
+    expect(await attempt("203.0.113.31")).toBe(429);
+    expect(await attempt("203.0.113.32")).toBe(401);
+  });
 });
