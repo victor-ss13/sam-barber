@@ -101,6 +101,14 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R82.** O limite de R28 não vale para a equipe, e o que ela agenda não conta para o limite do cliente.
 - **R83.** O link de um agendamento feito pela equipe vai só na mensagem ao cliente. A equipe não o vê, porque cancelar por ele não registraria motivo nem quem cancelou.
 - **R84.** A tela "Avisos" é só do admin. Ela lista os avisos do mais novo para o mais antigo, com um filtro para ver só os que falharam. Não mostra o link, o motivo nem dado completo do cliente.
+- **R85.** Só o admin cadastra folga, e só para barbeiro ativo. A folga é de dias inteiros seguidos, no máximo 90, ou de um período dentro de um só dia, com horários múltiplos de 15 minutos e fim depois do início. Ela começa no máximo 365 dias à frente.
+- **R86.** Os 14 dias de R7 contam em datas de São Paulo: a folga pode começar a partir de hoje mais 14.
+- **R87.** Duas folgas do mesmo barbeiro não se sobrepõem, nem em parte. O fim de uma pode ser o começo da outra.
+- **R88.** Antes de cadastrar, o admin vê os agendamentos que serão cancelados e confirma. São os "Agendado" que ocupam qualquer parte do período. Se surgir outro depois disso, nada é gravado, e o sistema mostra a lista nova e pede outra confirmação. O motivo gravado é "Folga do barbeiro".
+- **R89.** O admin pode remover uma folga que ainda não começou. Os horários voltam a ser oferecidos, mas os agendamentos cancelados continuam cancelados. Folga não é editada: remove e cadastra outra, com os mesmos 14 dias.
+- **R90.** Nenhum horário que ocupe parte de uma folga é oferecido, nem ao cliente nem à equipe. O cliente não fica sabendo que é folga.
+- **R91.** Um agendamento futuro fica "fora do expediente" quando não cabe inteiro em um período do expediente atual, seguindo R60. O admin vê a lista ao salvar o expediente e, enquanto houver algum, na página do barbeiro. Só o estado "Agendado" conta.
+- **R92.** A folga aparece na agenda do dia, para o admin e para o próprio barbeiro. O barbeiro só vê: não cadastra nem remove.
 
 ### Acesso do cliente
 
@@ -248,6 +256,8 @@ erDiagram
 ```
 
 O próprio banco impede a sobreposição de R5, com uma restrição de exclusão por barbeiro e intervalo que ignora os cancelados. O fim de um atendimento pode ser o começo do seguinte.
+
+O banco também impede duas folgas sobrepostas do mesmo barbeiro (R87), com outra restrição de exclusão.
 
 `APPOINTMENT_EVENT` guarda cada mudança de estado, com quem fez e quando.
 
