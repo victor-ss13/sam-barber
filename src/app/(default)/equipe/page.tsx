@@ -8,9 +8,15 @@ import { ScrollToNow } from "@/components/ScrollToNow";
 import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 import { readAgenda } from "@/server/booking/agenda";
-import { agendaDay, neighborDays, wallClock, weekdayOf } from "@/server/booking/calendar";
+import {
+  agendaDay,
+  isBookableDate,
+  neighborDays,
+  wallClock,
+  weekdayOf,
+} from "@/server/booking/calendar";
 import { getDb } from "@/server/db/client";
-import { agendaHref, chosenBarber } from "./agenda-view";
+import { agendaHref, chosenBarber, newBookingHref } from "./agenda-view";
 
 const { booking, agenda: text } = locales[rootLocale].dict;
 
@@ -34,6 +40,12 @@ export default async function AgendaPage({ searchParams }: Props) {
   const chosen = viewer.role === "admin" ? chosenBarber(barbers, params.barbeiro)?.id : undefined;
   const { previous, next } = neighborDays(date);
   const day = text.fullDate(weekdayOf(date), date);
+  // What the booking opens with: the day, if it can be booked (R59), and the barber that the
+  // admin chose on the phone
+  const newBooking = newBookingHref({
+    ...(isBookableDate(date, now) ? { dia: date } : {}),
+    ...(chosen && params.barbeiro === chosen ? { barbeiro: chosen } : {}),
+  });
 
   // The links do not prefetch: each one would read a whole agenda that may never be opened
   return (
@@ -77,6 +89,11 @@ export default async function AgendaPage({ searchParams }: Props) {
             )}
           </nav>
         </div>
+        <p>
+          <Link href={newBooking} prefetch={false} className="button">
+            {text.newBooking}
+          </Link>
+        </p>
         <Agenda role={viewer.role} barbers={barbers} chosen={chosen} date={date} now={now} />
         <ScrollToNow />
         <RefreshOnReturn />

@@ -49,3 +49,9 @@ export const detailsHref = (id: string, barberId?: string) =>
   withBarber(`/equipe/agenda/${id}`, barberId);
 export const cancelHref = (id: string, barberId?: string) =>
   withBarber(`/equipe/agenda/${id}/cancelar`, barberId);
+
+// The choices of the booking by the staff: ids, a date and a time, nothing about a customer
+export const newBookingHref = (choices: Record<string, string> = {}) => {
+  const query = new URLSearchParams(choices);
+  return query.size ? `/equipe/agenda/novo?${query}` : "/equipe/agenda/novo";
+};
