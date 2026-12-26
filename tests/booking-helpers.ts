@@ -92,6 +92,7 @@ export async function wipeAppointments() {
 export async function wipe() {
   await wipeAppointments();
   await sql("delete from customer_access");
+  await sql("delete from customer_account");
   await sql("delete from verification_code");
   await sql("delete from time_off");
   await sql("delete from working_hours");

@@ -112,6 +112,35 @@ export type AppointmentStatus = (typeof appointmentStatuses)[number];
 const oneOf = (column: string, values: readonly string[]) =>
   sql.raw(`${column} in (${values.map((value) => `'${value}'`).join(", ")})`);
 
+// R97 to R104: the optional account of a customer. It is not a user, and never reaches the internal
+// area (R44)
+export const customerAccount = pgTable(
+  "customer_account",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    firstName: text("first_name").notNull(),
+    lastName: text("last_name").notNull(),
+    phone: text("phone").notNull(), // only digits, with the area code
+    email: text("email"),
+    emailConfirmedAt: timestamp("email_confirmed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    unique("customer_account_phone_unique").on(table.phone),
+    // R102: only a confirmed e-mail belongs to one account. The others reserve nothing
+    uniqueIndex("customer_account_confirmed_email_unique")
+      .on(sql`lower(${table.email})`)
+      .where(sql`email_confirmed_at is not null`),
+    check("customer_account_first_name_check", sql`first_name <> '' and first_name !~ '^\\s|\\s$'`),
+    check("customer_account_last_name_check", sql`last_name <> '' and last_name !~ '^\\s|\\s$'`),
+    check("customer_account_phone_check", sql`phone ~ '^[0-9]{11}$'`),
+    check("customer_account_email_check", sql`email <> ''`),
+    check("customer_account_confirmed_check", sql`email_confirmed_at is null or email is not null`),
+  ],
+);
+
 // R5 is enforced by "appointment_barber_overlap", an exclusion constraint that Drizzle cannot
 // describe. It was written by hand in drizzle/0003_appointments.sql, and db:generate does not
 // see it: a migration that recreates this table must bring it back.
@@ -127,6 +156,10 @@ export const appointment = pgTable(
     serviceId: uuid("service_id")
       .notNull()
       .references(() => service.id, { onDelete: "restrict" }),
+    // R98. Deleting the account leaves the appointment as it was booked (R103)
+    customerAccountId: uuid("customer_account_id").references(() => customerAccount.id, {
+      onDelete: "set null",
+    }),
     // R25: copies from the moment of the booking. The duration is ends_at - starts_at
     serviceName: text("service_name").notNull(),
     priceCents: integer("price_cents").notNull(),
@@ -148,6 +181,12 @@ export const appointment = pgTable(
     index("appointment_barber_id_starts_at_idx").on(table.barberId, table.startsAt),
     index("appointment_service_id_idx").on(table.serviceId),
     index("appointment_customer_phone_idx").on(table.customerPhone),
+    // The history of an account, in the order of its pages
+    index("appointment_customer_account_id_idx").on(
+      table.customerAccountId,
+      table.startsAt,
+      table.id,
+    ),
     check("appointment_status_check", oneOf("status", appointmentStatuses)),
     check("appointment_order_check", sql`starts_at < ends_at`),
     // R24. date_bin, because the minute given by extract() depends on the zone of the connection
@@ -294,14 +333,16 @@ export const verificationCode = pgTable(
   ],
 );
 
-// R40 and R95: who entered with a code, for 30 minutes. It is not a user
+// Who entered with a code. It is not a user. Either a phone, for 30 minutes (R40, R95), or an
+// account, for 30 days (R97): the check demands exactly one
 export const customerAccess = pgTable(
   "customer_access",
   {
     id: uuid("id")
       .default(sql`pg_catalog.gen_random_uuid()`)
       .primaryKey(),
-    phone: text("phone").notNull(),
+    phone: text("phone"),
+    accountId: uuid("account_id").references(() => customerAccount.id, { onDelete: "cascade" }),
     // SHA-256 of the value of the cookie, which is never stored
     tokenHash: text("token_hash").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
@@ -309,7 +350,9 @@ export const customerAccess = pgTable(
   },
   (table) => [
     unique("customer_access_token_hash_unique").on(table.tokenHash),
+    index("customer_access_account_id_idx").on(table.accountId),
     check("customer_access_phone_check", sql`phone ~ '^[0-9]{11}$'`),
+    check("customer_access_subject_check", sql`num_nonnulls(phone, account_id) = 1`),
     check("customer_access_token_hash_check", sql`token_hash ~ '^[0-9a-f]{64}$'`),
     check("customer_access_order_check", sql`created_at < expires_at`),
   ],

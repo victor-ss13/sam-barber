@@ -50,6 +50,13 @@
       "when": 1798261893140,
       "tag": "0006_customer_access",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798298690197,
+      "tag": "0007_customer_account",
+      "breakpoints": true
     }
   ]
 }

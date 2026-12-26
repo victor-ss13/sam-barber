@@ -22,6 +22,7 @@ test("the migrations create the database from nothing", async () => {
     "appointment_event",
     "barber",
     "customer_access",
+    "customer_account",
     "notification",
     "rate_limit",
     "service",
@@ -86,13 +87,17 @@ test("0004 goes over a database with appointments, and the code before it still 
 
   await runMigrations(process.env.DATABASE_URL!);
 
-  expect(await rows()).toEqual(before.rows.map((row) => ({ ...row, cancel_reason: null })));
+  // The columns of 0004 and of 0007, both empty
+  expect(await rows()).toEqual(
+    before.rows.map((row) => ({ ...row, cancel_reason: null, customer_account_id: null })),
+  );
   // The same table, with every constraint of before, the one written by hand included
   expect(await oid()).toBe(before.oid);
   const kept = await constraints();
   expect(kept).toEqual(expect.arrayContaining(before.constraints));
   expect(kept.map((one) => one.conname)).toContain("appointment_barber_overlap");
-  expect(kept).toHaveLength(before.constraints.length + 2);
+  // Two of 0004 and the foreign key of 0007
+  expect(kept).toHaveLength(before.constraints.length + 3);
 
   await insert(20, "scheduled");
   await expect(insert(20, "scheduled", 21)).rejects.toMatchObject({
@@ -131,7 +136,9 @@ test("0005 goes over a database at 0004 with data and changes no existing row", 
     const { rows: shape } = await pool.query(
       `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
        from pg_constraint where connamespace = 'public'::regnamespace
-         and conrelid::regclass::text not in ('time_off', 'verification_code', 'customer_access')
+         and conrelid::regclass::text not in
+           ('time_off', 'verification_code', 'customer_access', 'customer_account')
+         and conname <> 'appointment_customer_account_id_customer_account_id_fk'
        order by 1, 2`,
     );
     return { rows, shape };
@@ -140,6 +147,8 @@ test("0005 goes over a database at 0004 with data and changes no existing row", 
 
   await runMigrations(process.env.DATABASE_URL!);
 
+  // The appointment gained an empty column in 0007, and nothing else changed
+  before.rows[3] = before.rows[3].map((row) => ({ ...row, customer_account_id: null }));
   expect(await state()).toEqual(before);
   const { rows } = await pool.query(
     "select conname from pg_constraint where conname like 'time_off%'",
@@ -163,7 +172,9 @@ test("0006 goes over a database at 0005 with data and changes no existing row", 
       await pool.query(
         `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
          from pg_constraint where connamespace = 'public'::regnamespace
-           and conrelid::regclass::text not in ('verification_code', 'customer_access')
+           and conrelid::regclass::text not in
+             ('verification_code', 'customer_access', 'customer_account')
+           and conname <> 'appointment_customer_account_id_customer_account_id_fk'
          order by 1, 2`,
       )
     ).rows,
@@ -173,5 +184,57 @@ test("0006 goes over a database at 0005 with data and changes no existing row", 
   await runMigrations(process.env.DATABASE_URL!);
 
   expect(await state()).toEqual(before);
+  await rebuildDatabase(process.env.DATABASE_URL!);
+});
+
+test("0007 goes over a database at 0006 with data, and the code before it still works", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  await migrateBefore(7);
+  await pool.query(`insert into barber (name) values ('Caio');
+    insert into service (name, duration_minutes, price_cents) values ('Corte', 60, 5000);
+    insert into appointment (barber_id, service_id, service_name, price_cents, starts_at, ends_at,
+        customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
+      select b.id, s.id, 'Corte', 5000, '2027-01-05 13:00Z', '2027-01-05 14:00Z', 'Pessoa',
+        'Exemplo', '11900000000', repeat('a', 64) from barber b, service s;
+    insert into time_off (barber_id, starts_at, ends_at)
+      select id, '2027-02-01 03:00Z', '2027-02-02 03:00Z' from barber;
+    insert into verification_code (contact, code_hash, created_at, expires_at)
+      values ('11900000000', repeat('b', 64), now(), now() + interval '5 minutes')`);
+  // What the published code writes: an access with a phone and no column of the account
+  const access = (hash: string) =>
+    pool.query(
+      `insert into customer_access (phone, token_hash, created_at, expires_at)
+       values ('11900000000', repeat($1, 64), now(), now() + interval '30 minutes')`,
+      [hash],
+    );
+  await access("c");
+  const tables = ["barber", "service", "appointment", "time_off", "verification_code"];
+  const state = async () => {
+    const rows: Record<string, object[]> = {};
+    for (const table of [...tables, "customer_access"]) {
+      rows[table] = (await pool.query(`select * from ${table} order by 1`)).rows;
+    }
+    return rows;
+  };
+  const before = await state();
+
+  await runMigrations(process.env.DATABASE_URL!);
+
+  expect(await state()).toEqual({
+    ...before,
+    appointment: before.appointment.map((row) => ({ ...row, customer_account_id: null })),
+    customer_access: before.customer_access.map((row) => ({ ...row, account_id: null })),
+  });
+  await access("d");
+  const { rows } = await pool.query(
+    `select conname from pg_constraint where conname in ('appointment_barber_overlap',
+       'time_off_barber_overlap', 'customer_access_subject_check') order by 1`,
+  );
+  expect(rows.map((row) => row.conname)).toEqual([
+    "appointment_barber_overlap",
+    "customer_access_subject_check",
+    "time_off_barber_overlap",
+  ]);
   await rebuildDatabase(process.env.DATABASE_URL!);
 });
