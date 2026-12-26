@@ -6,8 +6,8 @@ import { lockPhones } from "../booking/locks";
 import type { Database } from "../booking/offer";
 import { appointment, customerAccess, customerAccount } from "../db/business-schema";
 import { databaseRefusal, withoutDetails } from "../db/errors";
-import { findAccess, hashToken } from "./access";
-import { lockAccount } from "./account";
+import { hashToken } from "./access";
+import { findAccount, lockAccount } from "./account";
 import {
   lockContacts,
   readCode,
@@ -19,20 +19,6 @@ import {
 
 type NoAccess = { status: "no_access" };
 type Invalid = { status: "invalid"; error: "required" | "invalid" | "not_example" };
-
-async function findAccount(db: Database, token: unknown, now: Date) {
-  const access = await findAccess(db, token, now);
-  if (access?.kind !== "account") return null;
-  try {
-    const [found] = await db
-      .select()
-      .from(customerAccount)
-      .where(eq(customerAccount.id, access.accountId));
-    return found ?? null;
-  } catch (error) {
-    throw withoutDetails(error);
-  }
-}
 
 // R39: whether another account has this e-mail is only said after the right code
 export async function requestEmailChange(

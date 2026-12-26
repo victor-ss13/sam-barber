@@ -20,27 +20,27 @@ export type Profile = {
 };
 type NoAccess = { status: "no_access" };
 
-// The account of whoever is connected. The only place where its data is read for the screen
-export async function findProfile(db: Reader, token: unknown, now: Date): Promise<Profile | null> {
+// The row of the account of whoever is connected. It has the id: it stays in the server
+export async function findAccount(db: Reader, token: unknown, now: Date) {
   const access = await findAccess(db, token, now);
   if (access?.kind !== "account") return null;
   try {
     const [found] = await db
-      .select({
-        firstName: customerAccount.firstName,
-        lastName: customerAccount.lastName,
-        phone: customerAccount.phone,
-        email: customerAccount.email,
-        emailConfirmedAt: customerAccount.emailConfirmedAt,
-      })
+      .select()
       .from(customerAccount)
       .where(eq(customerAccount.id, access.accountId));
-    if (!found) return null;
-    const { emailConfirmedAt, ...profile } = found;
-    return { ...profile, emailConfirmed: emailConfirmedAt !== null };
+    return found ?? null;
   } catch (error) {
     throw withoutDetails(error);
   }
+}
+
+// What the screen may show
+export async function findProfile(db: Reader, token: unknown, now: Date): Promise<Profile | null> {
+  const account = await findAccount(db, token, now);
+  if (!account) return null;
+  const { firstName, lastName, phone, email, emailConfirmedAt } = account;
+  return { firstName, lastName, phone, email, emailConfirmed: emailConfirmedAt !== null };
 }
 
 // The row of the account, locked, if the token still opens it: it is read again after the lock,
