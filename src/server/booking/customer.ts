@@ -27,7 +27,9 @@ export type CustomerErrors = {
 
 // R66: (11) 90000-0000 to (11) 90000-9999
 const examplePhones = "1190000";
-export const randomExamplePhone = () => examplePhones + String(randomInt(10_000)).padStart(4, "0");
+// R110: 0000 to 0099 belong to the example and to the shop, and are never drawn for a visitor
+export const randomExamplePhone = () =>
+  examplePhones + String(randomInt(100, 10_000)).padStart(4, "0");
 
 // R67. Drawn too: the limit of codes is per contact, and the visitors would share one address
 export const randomExampleEmail = () =>
