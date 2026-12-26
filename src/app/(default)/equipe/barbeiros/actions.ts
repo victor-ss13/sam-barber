@@ -5,7 +5,9 @@
 import { revalidatePath } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { requireRole } from "@/app/_auth/require-role";
+import { requireViewer } from "@/app/_auth/require-viewer";
 import { hashPassword } from "@/server/auth";
+import { listOutsideHours } from "@/server/booking/outside-hours";
 import { getDb } from "@/server/db/client";
 import {
   changeBarberEmail,
@@ -133,7 +135,10 @@ export async function updateBarberAction(
   if (result.status === "invalid") return invalid(input, result.errors, shiftErrors);
 
   revalidatePath(route, "layout");
-  redirect(route);
+  // R26 and R91: nothing was canceled. The admin stays to see what is left outside
+  const viewer = await requireViewer(route, ["admin"]);
+  const outside = await listOutsideHours(getDb(), viewer, id, new Date());
+  redirect(outside?.length ? `${route}/${id}?salvo=${Date.now()}` : route);
 }
 
 export async function setBarberActiveAction(id: string, active: boolean): Promise<ActiveState> {
