@@ -124,6 +124,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R46.** A conta tem identidade própria. Trocar o celular ou o e-mail não cria outra conta nem perde o histórico.
 - **R47.** O e-mail confirmado por código também serve para entrar e recuperar a conta. E-mail não confirmado não serve.
 - **R48.** Trocar o celular da conta exige um código no número novo e outro no número antigo ou no e-mail confirmado.
+- **R93.** Vale só o último código pedido: um novo invalida o anterior. Código errado, vencido, já usado ou sem tentativas tem a mesma resposta.
+- **R94.** Sem conta, a lista mostra os agendamentos com estado "Agendado" que ainda não começaram, daquele celular, tenham sido feitos pelo site ou pela equipe. Nome, celular e e-mail não aparecem.
+- **R95.** Os 30 minutos de R40 contam da validação do código e não se renovam com o uso. "Sair" encerra o acesso na hora.
+- **R96.** Para o cliente, o agendamento de outro celular e o que não existe têm a mesma resposta.
 
 ### Só para a demo pública
 
@@ -165,6 +169,7 @@ erDiagram
   APPOINTMENT ||--o{ APPOINTMENT_EVENT : "registra"
   USER |o--o| BARBER : "acessa como"
   USER ||--o| CUSTOMER_ACCOUNT : "acessa como"
+  VERIFICATION_CODE }o..o{ CUSTOMER_ACCESS : "abre, sem conta"
   CUSTOMER_ACCOUNT |o--o{ APPOINTMENT : "reúne"
 
   USER {
@@ -185,10 +190,18 @@ erDiagram
   VERIFICATION_CODE {
     uuid id PK
     text contact "🔒 celular ou e-mail"
-    text code_hash
-    int attempts
+    text code_hash "HMAC"
+    int attempts "de 0 a 5"
+    timestamptz created_at
     timestamptz expires_at
     timestamptz used_at "opcional"
+  }
+  CUSTOMER_ACCESS {
+    uuid id PK
+    text phone "🔒"
+    text token_hash UK
+    timestamptz created_at
+    timestamptz expires_at
   }
   BARBER {
     uuid id PK
@@ -261,7 +274,7 @@ O banco também impede duas folgas sobrepostas do mesmo barbeiro (R87), com outr
 
 `APPOINTMENT_EVENT` guarda cada mudança de estado, com quem fez e quando.
 
-As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do Better Auth, que pode dar outros nomes e colunas. Ele exige e-mail em todo usuário: para cliente sem e-mail, a solução é definida na fatia da entrada por código.
+`USER` e a sessão seguem o formato do Better Auth, que pode dar outros nomes e colunas. `VERIFICATION_CODE` e `CUSTOMER_ACCESS` são tabelas próprias: quem entra por código sem conta não é um usuário (R40). O Better Auth exige e-mail em todo usuário: para a conta de cliente sem e-mail, a solução é definida na fatia da conta.
 
 ## 6. Pendências
 
@@ -273,4 +286,5 @@ As tabelas de acesso (`USER`, `VERIFICATION_CODE` e sessão) seguem o formato do
 | No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
 | Se o admin gera outra senha provisória no instante em que o barbeiro troca a dele, pode acabar valendo a senha escolhida pelo barbeiro, ou a provisória sem a troca obrigatória (`mustChangePassword = false`). Caminho seguro: desativar o barbeiro, gerar a senha e reativar | Antes de qualquer uso real |
 | Um robô pode trocar de celular e ocupar a agenda, porque R28 limita só por número. Decidir se haverá limite por visitante | Antes da fatia 11 e de qualquer uso real |
+| O código de entrada aparece na tela sem depender do modo demo. Ligar isso à variável de ambiente do modo demo antes de qualquer uso real | Fatia 11 |
 | O log do próprio Postgres pode guardar a linha recusada por um CHECK, com nome e celular. Conferir a configuração do provedor | Antes de qualquer uso real |
