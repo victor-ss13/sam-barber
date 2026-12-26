@@ -11,6 +11,11 @@ export default function Home() {
       <Link href="/agendar" className="button">
         {dict.home.book}
       </Link>
+      <p>
+        <Link href="/entrar" prefetch={false} className="link-tap">
+          {dict.home.mine}
+        </Link>
+      </p>
     </main>
   );
 }
