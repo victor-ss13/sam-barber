@@ -4,6 +4,8 @@ import { getAuth } from "@/server/auth";
 import { checkAccess, type Access } from "@/server/auth/access";
 import { getDb } from "@/server/db/client";
 import type { Role } from "@/server/auth/roles";
+import { wasDemoVisit } from "@/server/demo/visit-marker";
+import { isDemoMode } from "@/server/env";
 import { describeError, log } from "@/server/log";
 
 // The only door to the internal area: every internal page and action calls it
@@ -39,6 +41,12 @@ export async function requireRole(
   }
 
   log("warn", { route, result: `access_${access.status}` });
-  if (access.status === "anonymous") redirect("/equipe/entrar");
+  if (access.status === "anonymous") {
+    // A visitor of the demo whose access ended goes to the home page, where one enters again
+    if (isDemoMode() && (access.demoEnded || wasDemoVisit(requestHeaders))) {
+      redirect("/?visita=encerrada");
+    }
+    redirect("/equipe/entrar");
+  }
   forbidden();
 }

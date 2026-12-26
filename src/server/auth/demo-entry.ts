@@ -13,6 +13,7 @@ import { and, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { z } from "zod";
 import { user } from "../db/schema";
+import { visitCookie, visitMarker } from "../demo/visit-marker";
 import { isDemoMode } from "../env";
 
 export const demoEntryPath = "/sign-in/demo";
@@ -57,6 +58,10 @@ export function demoEntry<T extends Record<string, unknown>>(db: NodePgDatabase<
           }
           const signedIn = await context.context.internalAdapter.findUserById(found.id);
           await setSessionCookie(context, { session, user: signedIn! });
+          context.setCookie(visitCookie, visitMarker(session.token), {
+            ...context.context.authCookies.sessionToken.attributes,
+            maxAge: 24 * 60 * 60,
+          });
           return context.json({ success: true });
         },
       ),
