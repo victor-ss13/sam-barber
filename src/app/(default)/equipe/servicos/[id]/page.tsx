@@ -75,7 +75,7 @@ export default async function EditServicePage({ params }: Props) {
 function ServiceView({ item }: { item: Service }) {
   return (
     <>
-      <StaffHeader role="admin" current="services" />
+      <StaffHeader role="admin" demo current="services" />
       <main id="main" className="container page">
         <Link href="/equipe/servicos" className="link-tap">
           {text.backToList}

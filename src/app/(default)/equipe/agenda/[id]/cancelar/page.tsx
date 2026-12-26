@@ -32,7 +32,7 @@ export default async function CancelPage({ params, searchParams }: ItemProps) {
   const { date, time } = wallClock(item.startsAt);
   return (
     <>
-      <StaffHeader role={viewer.role} current="agenda" />
+      <StaffHeader role={viewer.role} demo={viewer.demo} current="agenda" />
       <main id="main" className={`container page ${styles.details}`}>
         <h1 className="page-title">{text.title}</h1>
         <p>{summary(item.serviceName, booking.longDate(weekdayOf(date), date), time)}</p>

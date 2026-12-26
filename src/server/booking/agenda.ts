@@ -13,7 +13,7 @@ import {
 import { withoutDetails } from "../db/errors";
 import { isId } from "../input";
 import type { Period } from "../staff/schedule";
-import { timeZone, wallClock, weekdayOf } from "./calendar";
+import { addDays, timeZone, wallClock, weekdayOf } from "./calendar";
 import { maskName, maskPhone, type MaskedName, type MaskedPhone } from "./mask";
 import { byName, type Database } from "./offer";
 
@@ -201,4 +201,17 @@ export async function findAgendaItem(
   } catch (error) {
     throw withoutDetails(error);
   }
+}
+
+// The first day, from today on, on which who is looking has someone working: where the agenda of a
+// visitor of the demo opens, so that it is not empty. null when nobody has working hours
+export async function firstWorkingDay(db: Database, viewer: Viewer, today: string) {
+  const rows = await db
+    .selectDistinct({ weekday: workingHours.weekday })
+    .from(workingHours)
+    .innerJoin(barber, eq(barber.id, workingHours.barberId))
+    .where(and(eq(barber.active, true), visibleTo(viewer)));
+  const worked = new Set(rows.map((row) => row.weekday));
+  const week = Array.from({ length: 7 }, (_, days) => addDays(today, days));
+  return week.find((date) => worked.has(weekdayOf(date))) ?? null;
 }

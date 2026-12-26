@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: appointment.notFoundMetaTitle };
 
 // R75: one screen for malformed, unknown and of another barber
 export default async function AgendaItemNotFound() {
-  const { role } = await requireViewer("/equipe/agenda/[id]", staffRoles, "visitor"); // the same check of the page
+  const { role, demo } = await requireViewer("/equipe/agenda/[id]", staffRoles, "visitor"); // the same check of the page
   return (
     <>
-      <StaffHeader role={role} current="agenda" />
+      <StaffHeader role={role} demo={demo} current="agenda" />
       <main id="main" className="container page">
         <h1 className="page-title">{appointment.notFoundTitle}</h1>
         <p>{agenda.details.notFoundText}</p>

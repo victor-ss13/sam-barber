@@ -2,7 +2,9 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { BarberPole } from "@/components/BarberPole";
 import { Brand } from "@/components/Brand";
+import { DemoEntry } from "@/components/DemoEntry";
 import { FixedBooking } from "@/components/FixedBooking";
+import { FocusedNote } from "@/components/FocusedNote";
 import styles from "@/components/Home.module.scss";
 import { HomeMenu } from "@/components/HomeMenu";
 import { SeenOnce } from "@/components/SeenOnce";
@@ -11,13 +13,19 @@ import { locales, rootLocale } from "@/i18n/locales";
 import { listOfferedBarbers, listOfferedServices } from "@/server/booking/offer";
 import { formatShortPrice } from "@/server/catalog/money";
 import { getDb } from "@/server/db/client";
+import { isDemoMode } from "@/server/env";
 
 const { dict } = locales[rootLocale];
 const text = dict.home;
 
-export default async function Home() {
+type Props = { searchParams?: Promise<{ visita?: string | string[] }> };
+
+export default async function Home({ searchParams }: Props = {}) {
   // The lists come from the database at each visit, never from the build
   await connection();
+  const demo = isDemoMode(); // R31 and R105
+  // Set when the access of a visitor ended in the middle of the use
+  const ended = demo && (await searchParams)?.visita === "encerrada";
   // The reads of /agendar (R61): only what the public may see
   const [services, barbers] = await Promise.all([
     listOfferedServices(getDb()),
@@ -63,6 +71,11 @@ export default async function Home() {
       </header>
 
       <main id="main">
+        {ended ? (
+          <div className="container">
+            <FocusedNote className={styles.ended}>{dict.demoEntry.ended}</FocusedNote>
+          </div>
+        ) : null}
         <div className={`container ${styles.hero}`}>
           <div>
             <h1>
@@ -163,6 +176,20 @@ export default async function Home() {
 
       <footer className={`container ${styles.footer}`}>
         <p>{text.footer}</p>
+        {demo ? (
+          <div className={styles.demo}>
+            <p>{dict.demoEntry.line}</p>
+            <DemoEntry
+              buttons={[
+                { role: "admin", label: dict.demoEntry.admin },
+                { role: "barber", label: dict.demoEntry.barber },
+              ]}
+              failed={dict.demoEntry.failed}
+              buttonClassName="button button-outline"
+              className={styles.demoButtons}
+            />
+          </div>
+        ) : null}
       </footer>
       <FixedBooking label={text.book} />
     </>

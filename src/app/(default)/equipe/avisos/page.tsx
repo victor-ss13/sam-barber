@@ -45,7 +45,7 @@ export default async function NoticesPage({ searchParams }: Props) {
   // The links do not prefetch: each one would read a list that may never be opened
   return (
     <>
-      <StaffHeader role="admin" current="notices" />
+      <StaffHeader role="admin" demo={viewer.demo} current="notices" />
       <main id="main" className="container page">
         <h1 className="page-title">{text.title}</h1>
         <p>{text.simulatedNote}</p>

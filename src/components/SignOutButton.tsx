@@ -8,9 +8,12 @@ type SignOutButtonProps = {
   label: string;
   failed: string;
   className?: string;
+  // Where one goes after leaving
+  to?: string;
 };
 
-export function SignOutButton({ label, failed, className = "button" }: SignOutButtonProps) {
+export function SignOutButton(props: SignOutButtonProps) {
+  const { label, failed, className = "button", to = "/equipe/entrar" } = props;
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -23,7 +26,7 @@ export function SignOutButton({ label, failed, className = "button" }: SignOutBu
     }).catch(() => null);
 
     if (!response?.ok) return setError(failed);
-    router.replace("/equipe/entrar");
+    router.replace(to);
     // Drops internal pages from the router cache
     router.refresh();
   }

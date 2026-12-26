@@ -89,7 +89,7 @@ export default async function AgendaItemPage({ params, searchParams }: ItemProps
 
   return (
     <>
-      <StaffHeader role={viewer.role} current="agenda" />
+      <StaffHeader role={viewer.role} demo={viewer.demo} current="agenda" />
       <main id="main" className={`container page ${styles.details}`}>
         <Link href={agendaHref(date, barberId)} prefetch={false} className="link-tap">
           {text.back}

@@ -75,7 +75,7 @@ export default async function NewBookingPage({ searchParams }: Props) {
 
   return (
     <>
-      <StaffHeader role={role} current="agenda" />
+      <StaffHeader role={role} demo={viewer.demo} current="agenda" />
       <main id="main" className={`container page ${styles.booking}`}>
         {step.step === 4 ? (
           <CustomerStep {...step} role={role} progress={progress} />

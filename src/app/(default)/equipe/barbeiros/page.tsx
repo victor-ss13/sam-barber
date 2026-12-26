@@ -19,7 +19,7 @@ export default async function BarbersPage() {
 
   return (
     <>
-      <StaffHeader role="admin" current="barbers" />
+      <StaffHeader role="admin" demo={demo} current="barbers" />
       <main id="main" className="container page">
         <h1 className="page-title">{text.title}</h1>
         {demo ? (

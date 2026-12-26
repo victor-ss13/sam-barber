@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requireViewer } from "@/app/_auth/require-viewer";
 import { staffRoles } from "@/server/auth/roles";
 import { Agenda } from "@/components/Agenda";
@@ -8,7 +9,7 @@ import { RefreshOnReturn } from "@/components/RefreshOnReturn";
 import { ScrollToNow } from "@/components/ScrollToNow";
 import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
-import { readAgenda } from "@/server/booking/agenda";
+import { firstWorkingDay, readAgenda } from "@/server/booking/agenda";
 import {
   agendaDay,
   isBookableDate,
@@ -22,7 +23,8 @@ import { agendaHref, chosenBarber, newBookingHref } from "./agenda-view";
 const { booking, agenda: text } = locales[rootLocale].dict;
 
 type Param = string | string[] | undefined;
-type Props = { searchParams: Promise<{ dia?: Param; barbeiro?: Param }> };
+// entrada: set by the entry of the demo
+type Props = { searchParams: Promise<{ dia?: Param; barbeiro?: Param; entrada?: Param }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { role } = await requireViewer("/equipe", staffRoles, "visitor");
@@ -34,6 +36,12 @@ export default async function AgendaPage({ searchParams }: Props) {
   const viewer = await requireViewer("/equipe", staffRoles, "visitor");
   const params = await searchParams;
   const now = new Date();
+  // A visitor who just got in: today may have nobody working, as on Sunday and Monday
+  if (params.entrada && viewer.demo) {
+    const today = wallClock(now).date;
+    const first = await firstWorkingDay(getDb(), viewer, today);
+    redirect(agendaHref(first === today ? null : first, undefined));
+  }
   const { date, invalid } = agendaDay(params.dia, now);
   const barbers = await readAgenda(getDb(), viewer, { date, now });
 
@@ -51,7 +59,7 @@ export default async function AgendaPage({ searchParams }: Props) {
   // The links do not prefetch: each one would read a whole agenda that may never be opened
   return (
     <>
-      <StaffHeader role={viewer.role} current="agenda" />
+      <StaffHeader role={viewer.role} demo={viewer.demo} current="agenda" />
       <main id="main" className={`container ${styles.page}`}>
         <h1 className="page-title">{text.titles[viewer.role]}</h1>
         {invalid ? <p className={styles.notice}>{text.invalidDay}</p> : null}

@@ -72,7 +72,7 @@ export default async function EditBarberPage({ params, searchParams }: Props) {
 
   return (
     <>
-      <StaffHeader role="admin" current="barbers" />
+      <StaffHeader role="admin" demo={readOnly} current="barbers" />
       <main id="main" className="container page">
         <Link href="/equipe/barbeiros" className="link-tap">
           {text.backToList}

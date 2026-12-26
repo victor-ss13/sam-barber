@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function NewTimeOffPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireRole(["admin"], route, { visitor: true });
+  const { demo } = await requireRole(["admin"], route, { visitor: true });
   const item = await findBarber(getDb(), (await params).id);
   if (!item) notFound();
   const barberHref = `/equipe/barbeiros/${item.id}`;
@@ -34,7 +34,7 @@ export default async function NewTimeOffPage({ params }: { params: Promise<{ id:
 
   return (
     <>
-      <StaffHeader role="admin" current="barbers" />
+      <StaffHeader role="admin" demo={demo} current="barbers" />
       <main id="main" className="container page">
         <Link href={barberHref} className="link-tap">
           {text.back}

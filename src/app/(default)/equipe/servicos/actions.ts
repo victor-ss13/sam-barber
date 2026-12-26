@@ -47,7 +47,7 @@ export async function createServiceAction(
   if (result.status !== "created") return failed(input, result);
 
   revalidatePath(route);
-  redirect(route);
+  redirect(`${route}?salvo=${Date.now()}`);
 }
 
 // The id arrives already fixed by .bind(null, id) in the page, but it travels through the
@@ -64,7 +64,7 @@ export async function updateServiceAction(
   if (result.status !== "updated") return failed(input, result);
 
   revalidatePath(route);
-  redirect(route);
+  redirect(`${route}?salvo=${Date.now()}`);
 }
 
 // R27 and R51: the only "removal" is turning the service off, and it can be turned on again

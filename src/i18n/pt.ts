@@ -84,6 +84,14 @@ export const pt = {
     closing: "Agende seu horário",
     footer: "Projeto de portfólio. Nenhum agendamento é real.",
   },
+  // R31: the entry of the visitor in the staff area, only in the demo
+  demoEntry: {
+    line: "Conheça a área da equipe, sem senha.",
+    admin: "Ver como admin",
+    barber: "Ver como barbeiro",
+    failed: "Não foi possível entrar. Tente de novo.",
+    ended: "Sua visita à área da equipe acabou. Entre de novo quando quiser.",
+  },
   // The entrance of the customer with a code (R37) and what it opens
   customer: {
     entry: {
@@ -424,6 +432,7 @@ export const pt = {
     signOutFailed: "Não foi possível sair. Tente de novo.",
     changePassword: "Trocar senha",
     readOnly: "Na demonstração, os cadastros são só para ver.",
+    demoNote: "Os dados voltam ao exemplo toda madrugada.",
     view: "Ver",
   },
   agenda: {
@@ -569,6 +578,7 @@ export const pt = {
     newMetaTitle: "Novo serviço: SAM Barber",
     editMetaTitle: "Editar serviço: SAM Barber",
     viewTitle: "Serviço",
+    saved: "Serviço salvo.",
     viewMetaTitle: "Serviço: SAM Barber",
     notFoundMetaTitle: "Serviço não encontrado: SAM Barber",
     title: "Serviços",
