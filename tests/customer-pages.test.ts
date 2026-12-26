@@ -1,5 +1,4 @@
 // The screens of the customer who enters with a code: the actions, the cookie and the HTML
-import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { requestCodeAction, verifyCodeAction } from "@/app/(default)/entrar/actions";
@@ -32,6 +31,7 @@ vi.mock("next/headers", () => ({
     delete: (name: string) => void incoming.cookies.delete(name),
   }),
 }));
+vi.mock("next/server", () => ({ connection: async () => {} }));
 vi.mock("next/cache", () => ({ refresh: () => {} }));
 vi.mock("next/navigation", async (original) => ({
   unstable_rethrow: (await original<typeof import("next/navigation")>()).unstable_rethrow,
@@ -148,10 +148,12 @@ describe("R37 and R45: entering", () => {
     expect(incoming.cookies.size).toBe(0);
   });
 
-  test("the home page has the link, and only one filled button", () => {
-    const page = html(createElement(Home));
+  test("the home page has the link, and only one filled action, repeated", async () => {
+    const page = html(await Home());
     expect(page).toContain('href="/entrar"');
-    expect(page.match(/class="button"/g)).toHaveLength(1);
+    // DESIGN.md: on the home page, the repeats of "Agendar horário" count as one
+    const filled = [...page.matchAll(/<a[^>]*class="button"[^>]*>([^<]*)</g)];
+    expect(new Set(filled.map((found) => found[1]))).toEqual(new Set([pt.home.book]));
   });
 });
 
