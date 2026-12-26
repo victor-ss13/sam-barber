@@ -12,7 +12,10 @@ import { setBarberActive, updateBarber } from "@/server/staff/barbers";
 import { counts, db, everyDay, newBarber, newService, phone, wipe } from "./booking-helpers";
 
 // Nobody is connected here: the booking reads the cookie (R100)
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => undefined }),
+  headers: async () => new Headers(), // R108: the booking reads where it came from
+}));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("not-found");
