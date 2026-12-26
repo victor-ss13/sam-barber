@@ -242,6 +242,8 @@
 
     section {
       min-width: 0;
+      // A column with no list is still as tall as the hours, or what comes after sits on the lines
+      min-height: calc(var(--head) + var(--hours) * var(--hour));
     }
 
     ol {
