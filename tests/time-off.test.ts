@@ -607,6 +607,30 @@ describe("R88: simultaneous requests", () => {
       expect(rows[0].changes).toBe(times.length); // one change each, never two
     }));
 
+  // Without the race: a booking that holds the barber and has not committed yet
+  test("R88: waits for a booking in progress, and sees it", async () => {
+    const client = await getPool().connect();
+    try {
+      await client.query("begin");
+      await client.query("select id from barber where id = $1 for update", [caio]);
+      let answered = false;
+      const off = timeOff(whole(), []).finally(() => (answered = true));
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      expect(answered).toBe(false);
+      await client.query(
+        `insert into appointment (barber_id, service_id, service_name, price_cents, starts_at,
+           ends_at, customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
+         values ($1, $2, 'Corte', 5000, '2027-01-19 13:00Z', '2027-01-19 14:00Z', 'Pessoa',
+           'Exemplo', '11900000000', repeat('a', 64))`,
+        [caio, serviceId],
+      );
+      await client.query("commit");
+      expect(await off).toMatchObject({ status: "changed" });
+    } finally {
+      client.release();
+    }
+  });
+
   test("R87: two that overlap, and the same one many times", () =>
     rounds(async () => {
       const seen = [(await booked("11:00")).id];
