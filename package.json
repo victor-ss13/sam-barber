@@ -15,7 +15,8 @@
     "env:create": "node scripts/create-env.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env scripts/db-migrate.ts",
-    "db:create-admin": "tsx --env-file-if-exists=.env scripts/db-create-admin.ts"
+    "db:create-admin": "tsx --env-file-if-exists=.env scripts/db-create-admin.ts",
+    "db:demo-init": "tsx --env-file-if-exists=.env scripts/db-demo-init.ts"
   },
   "dependencies": {
     "better-auth": "1.7.30",
