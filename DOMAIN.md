@@ -148,6 +148,14 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R67.** O e-mail, se preenchido, só é aceito com final `@example.com`, domínio reservado para exemplos.
 - **R71.** O telefone da barbearia é de exemplo, (11) 90000-0001. Ele aparece só como texto, sem link para ligar, porque a faixa ainda não foi confirmada na Anatel.
 - **R76.** A máscara de R33 mostra a primeira palavra do nome, a inicial do sobrenome e os dois últimos números do celular: "Pessoa E•••" e "(11) 9••••-••00". A quantidade de pontos é fixa. Ela é aplicada no servidor, e o dado completo nunca chega ao navegador. O e-mail não aparece.
+- **R105.** O modo demo só existe quando uma variável de ambiente o liga. Desligado: os botões de R31 não aparecem, quem entrou por eles perde o acesso na hora, o código de entrada do cliente nunca aparece na tela, o pedido de código responde que a entrada não está disponível, e a limpeza de R34 não roda.
+- **R106.** Os botões de R31 usam dois usuários próprios da demo, um admin e um barbeiro, o Caio. Eles não têm senha e nunca recebem uma, nem do admin de verdade. O acesso dura 2 horas, sem renovar com o uso. O admin de verdade continua entrando com e-mail e senha, e não é um usuário da demo.
+- **R107.** O visitante da demo usa a agenda, os avisos e as folgas como o papel dele permite. Serviços, barbeiros, expediente e acessos ele só vê: não cria, não altera, não ativa nem desativa. Também não troca senha. Assim, nenhum texto escrito por um visitante aparece na parte pública do site.
+- **R108.** No modo demo, cada visitante faz por dia no máximo 10 agendamentos pelo site, 20 pela área interna e 30 pedidos de código. Visitante é o endereço de rede de onde vem o pedido; por isso, pessoas na mesma rede dividem o limite. O dia é o de São Paulo. Repetir o mesmo envio (R64) não conta outra vez. O admin de verdade não tem esse limite.
+- **R109.** A limpeza de R34 roda uma vez por dia, entre 4h e 5h de São Paulo. Ela apaga agendamentos, avisos, folgas, serviços, barbeiros, acessos de barbeiro, contas de clientes, códigos, acessos e contagens, e grava o exemplo de novo. Ficam só os admins de verdade, com a senha deles. É tudo ou nada: se falhar no meio, os dados de antes continuam. Repetir não muda o resultado.
+- **R110.** O exemplo tem quatro serviços, três barbeiros e agendamentos de 7 dias antes até 13 dias depois do dia da limpeza, com todos os estados, uma folga futura e avisos. Tudo nele respeita as regras de um dado real, com nomes, celulares e e-mails de exemplo. Os celulares de (11) 90000-0000 a (11) 90000-0099 são do exemplo e da barbearia, e nunca são sorteados para um visitante.
+- **R111.** O sistema não guarda o IP nem o navegador na sessão. O limite de R108 guarda só um valor derivado do endereço com uma chave secreta, que não permite voltar a ele sem a chave. O limite de tentativas de login usa o endereço, e a limpeza diária o apaga.
+- **R112.** A limpeza só roda num banco preparado para a demo por um comando próprio, dado por uma pessoa. Ligar a variável de R105 num banco comum não apaga nada.
 
 ## 4. Estados do agendamento
 
@@ -185,6 +193,7 @@ erDiagram
     text email UK "🔒"
     enum role "admin, barber ou customer"
     boolean must_change_password "senha provisória"
+    boolean demo "usuário da demo (R106)"
   }
   CUSTOMER_ACCOUNT {
     uuid id PK
@@ -267,6 +276,17 @@ erDiagram
     uuid user_id FK "opcional"
     timestamptz created_at
   }
+  DEMO_STATE {
+    boolean id PK "no máximo uma linha (R112)"
+    timestamptz prepared_at
+    timestamptz reset_at "opcional; a última limpeza"
+  }
+  VISITOR_USAGE {
+    text visitor PK "HMAC do endereço (R111)"
+    text kind PK "agendamento, agendamento interno ou código"
+    date day PK "de São Paulo"
+    int count "mais de zero"
+  }
   NOTIFICATION {
     uuid id PK
     uuid appointment_id FK
@@ -283,6 +303,8 @@ O banco também impede duas folgas sobrepostas do mesmo barbeiro (R87), com outr
 
 `APPOINTMENT_EVENT` guarda cada mudança de estado, com quem fez e quando.
 
+`DEMO_STATE` é a marca de um banco preparado para a demo: nasce vazia e só o comando de preparo cria a linha (R112). `VISITOR_USAGE` conta o que cada visitante fez no dia, para o limite de R108. As duas não se ligam a nenhuma outra.
+
 `USER` e a sessão seguem o formato do Better Auth, que pode dar outros nomes e colunas, e são só da equipe. `CUSTOMER_ACCOUNT`, `VERIFICATION_CODE` e `CUSTOMER_ACCESS` são tabelas próprias: a conta de cliente não é um usuário do Better Auth, que exige e-mail em todo usuário e guarda o token da sessão em claro. Com tabelas separadas, uma conta de cliente nunca chega à área interna (R44).
 
 ## 6. Pendências
@@ -292,8 +314,5 @@ O banco também impede duas folgas sobrepostas do mesmo barbeiro (R87), com outr
 | Confirmar na Anatel que a faixa (11) 90000-0000 a 90000-9999 não pertence a ninguém. A demo não envia nada a ela | Antes de qualquer envio real |
 | Número que muda de dono: quem recebe o número antigo de alguém conseguiria entrar na conta dessa pessoa | Antes de qualquer uso real. Não afeta a demo |
 | Por quanto tempo guardar os dados; conferir a LGPD em fonte oficial | Antes de qualquer uso real |
-| No modo demo, o visitante não pode criar acesso, gerar nem trocar senha | Fatia 11 |
 | Se o admin gera outra senha provisória no instante em que o barbeiro troca a dele, pode acabar valendo a senha escolhida pelo barbeiro, ou a provisória sem a troca obrigatória (`mustChangePassword = false`). Caminho seguro: desativar o barbeiro, gerar a senha e reativar | Antes de qualquer uso real |
-| Um robô pode trocar de celular e ocupar a agenda, porque R28 limita só por número. Decidir se haverá limite por visitante | Antes da fatia 11 e de qualquer uso real |
-| O código de entrada aparece na tela sem depender do modo demo. Ligar isso à variável de ambiente do modo demo antes de qualquer uso real | Fatia 11 |
 | O log do próprio Postgres pode guardar a linha recusada por um CHECK, com nome e celular. Conferir a configuração do provedor | Antes de qualquer uso real |
