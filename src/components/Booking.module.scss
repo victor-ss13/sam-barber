@@ -37,7 +37,8 @@
 
 .bars {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr; // four steps, or three for a barber
   gap: var(--space-8);
 }
 
@@ -485,4 +486,16 @@
   .time {
     transition: background-color var(--duration-fast) var(--ease-out);
   }
+}
+
+// A notice that was not delivered (R30). Not the error color, which is never a status
+.statusFailed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12);
+  border-left: var(--rule-accent) solid var(--color-text);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
 }

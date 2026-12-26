@@ -13,7 +13,7 @@ export type Draft = {
 type Notice = { step: number; message: string };
 type Memory = {
   draft: Draft | null;
-  setDraft: (draft: Draft) => void;
+  setDraft: (draft: Draft | null) => void;
   notice: Notice | null;
   setNotice: (notice: Notice | null) => void;
 };

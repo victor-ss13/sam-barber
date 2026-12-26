@@ -7,6 +7,7 @@ import { ErrorMessage } from "@/components/ErrorMessage";
 import styles from "./Booking.module.scss";
 
 type ChoiceFormProps = {
+  path: string; // the page of the wizard: the one of the customer or the one of the staff
   previous: Record<string, string>; // choices of the steps before
   problem?: string;
   labels: { missing: string; submit: string };
@@ -16,7 +17,14 @@ type ChoiceFormProps = {
 
 // A GET form: the choice goes to the URL, also without JavaScript. With it, <Form> changes the
 // step without loading another page, so BookingMemory survives.
-export function ChoiceForm({ previous, problem, labels, fixedSubmit, children }: ChoiceFormProps) {
+export function ChoiceForm({
+  path,
+  previous,
+  problem,
+  labels,
+  fixedSubmit,
+  children,
+}: ChoiceFormProps) {
   const { setNotice } = useBookingMemory();
   const [error, setError] = useState(problem);
   const [refusals, setRefusals] = useState(0);
@@ -37,7 +45,7 @@ export function ChoiceForm({ previous, problem, labels, fixedSubmit, children }:
 
   return (
     <Form
-      action="/agendar"
+      action={path}
       prefetch={false}
       onInvalidCapture={refuse}
       onChange={() => setError(undefined)}

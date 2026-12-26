@@ -3,36 +3,47 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { BookingAnswer, CustomerField } from "@/app/(default)/agendar/form-state";
+import type {
+  BookingAnswer,
+  CustomerField,
+  StaffBookingAnswer,
+} from "@/app/(default)/agendar/form-state";
 import { BookingConfirmation } from "@/components/BookingConfirmation";
 import { useBookingMemory, type Draft } from "@/components/BookingMemory";
 import { BookingProgress } from "@/components/BookingProgress";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { Field } from "@/components/Field";
+import { sendBooking } from "@/components/send-booking";
+import { StaffConfirmation } from "@/components/StaffConfirmation";
 import type { Dictionary } from "@/i18n/pt";
 import styles from "./Booking.module.scss";
 
+type Answer = BookingAnswer | StaffBookingAnswer;
+type Booked = Extract<Answer, { status: "booked" }>;
+
 type BookingFormProps = {
-  action: (formData: FormData) => Promise<BookingAnswer>;
-  choices: { servico: string; barbeiro: string; dia: string; hora: string };
-  initial: Draft;
+  action: (formData: FormData) => Promise<Answer>;
+  // No barber when a barber of the staff books: it comes from the session
+  choices: { servico: string; barbeiro?: string; dia: string; hora: string };
+  // No code when the staff books (R83)
+  initial: Omit<Draft, "code"> & { code?: string };
   summary: string; // without the price, which may change (R63)
   seen: { priceCents: number; durationMinutes: number; price: string };
   shortNotice: boolean;
+  progress: { current: number; total: number; label: string };
   backHref: string;
-  labels: Dictionary["booking"]["customer"] & {
-    title: string;
-    progress: string;
-    back: string;
-    confirmation: Dictionary["booking"]["confirmation"];
-  };
+  // Where to go when something has to be chosen again, from step 1 to step 3
+  retry: readonly [string, string, string];
+  labels: Dictionary["booking"]["customer"] & { title: string; back: string };
+  confirmation:
+    Dictionary["booking"]["confirmation"] | Dictionary["agenda"]["booking"]["confirmation"];
 };
 
 type State =
   | { status: "idle" }
   | { status: "unknown" } // the answer never arrived: it may or may not be booked
-  | Exclude<BookingAnswer, { status: "booked" }>
-  | (Extract<BookingAnswer, { status: "booked" }> & { code: string });
+  | Exclude<Answer, { status: "booked" }>
+  | (Booked & { code: string });
 
 const fields = [
   { name: "firstName", type: "text", required: true },
@@ -41,7 +52,7 @@ const fields = [
   { name: "email", type: "email", required: false },
 ] satisfies { name: CustomerField; type: string; required: boolean }[];
 
-// Step 4 and, after the answer of the server, the confirmation in its place
+// The last step and, after the answer of the server, the confirmation in its place
 export function BookingForm({
   action,
   choices,
@@ -49,14 +60,17 @@ export function BookingForm({
   summary,
   seen: seenAtFirst,
   shortNotice: shortAtFirst,
+  progress,
   backHref,
+  retry,
   labels,
+  confirmation,
 }: BookingFormProps) {
   const router = useRouter();
   const { draft: remembered, setDraft, setNotice } = useBookingMemory();
   // The server draws another phone and code each time it renders: the first ones are kept
   const [first] = useState(initial);
-  const draft = remembered ?? first;
+  const draft: Draft = remembered ?? { ...first, code: first.code ?? "" };
   const [seen, setSeen] = useState(seenAtFirst);
   const [shortNotice, setShortNotice] = useState(shortAtFirst);
   const sending = useRef(false);
@@ -69,17 +83,16 @@ export function BookingForm({
       // even after going to another step and coming back
       setDraft(draft);
       try {
-        const answer = await action(formData);
+        const answer = await sendBooking(action, formData);
         if (answer.status === "booked") {
-          setDraft({ ...draft, code: answer.nextCode });
+          // The staff books the next one for another customer: nothing of this one stays
+          setDraft("nextCode" in answer ? { ...draft, code: answer.nextCode } : null);
           return { ...answer, code: draft.code };
         }
         if (answer.status === "choose_again") {
-          const { servico, barbeiro, dia } = choices;
-          const kept = [{}, { servico }, { servico, barbeiro, dia }][answer.step - 1];
           setNotice({ step: answer.step, message: answer.message });
           // replace: "back" must not return to the time that was lost
-          router.replace(`/agendar?${new URLSearchParams(kept as Record<string, string>)}`);
+          router.replace(retry[answer.step - 1]);
         }
         if (answer.status === "confirm_again") {
           if (answer.seen) setSeen(answer.seen);
@@ -87,8 +100,6 @@ export function BookingForm({
           if (answer.code) setDraft({ ...draft, code: answer.code });
         }
         return answer;
-      } catch {
-        return { status: "unknown" };
       } finally {
         sending.current = false;
       }
@@ -104,7 +115,18 @@ export function BookingForm({
   }, [state]);
 
   if (state.status === "booked") {
-    return <BookingConfirmation {...state} labels={labels.confirmation} />;
+    // Each page gives the words of its own confirmation
+    return "agendaHref" in state ? (
+      <StaffConfirmation
+        {...state}
+        labels={confirmation as Dictionary["agenda"]["booking"]["confirmation"]}
+      />
+    ) : (
+      <BookingConfirmation
+        {...state}
+        labels={confirmation as Dictionary["booking"]["confirmation"]}
+      />
+    );
   }
 
   const errors = state.status === "invalid" ? state.errors : {};
@@ -116,7 +138,7 @@ export function BookingForm({
         : undefined;
   const hidden = {
     ...choices,
-    codigo: draft.code,
+    ...(first.code === undefined ? {} : { codigo: draft.code }),
     preco: seen.priceCents,
     duracao: seen.durationMinutes,
     aviso: shortNotice ? 1 : 0,
@@ -124,11 +146,11 @@ export function BookingForm({
 
   return (
     <>
-      <BookingProgress current={4} total={4} label={labels.progress} />
+      <BookingProgress {...progress} />
       <Link href={backHref} className="link-tap">
         {labels.back}
       </Link>
-      <h1>{labels.title}</h1>
+      <h1 className="page-title">{labels.title}</h1>
       <p className={styles.summary}>
         {summary} {seen.price}
       </p>

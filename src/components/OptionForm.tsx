@@ -4,6 +4,7 @@ import { ChoiceForm } from "@/components/ChoiceForm";
 import styles from "./Booking.module.scss";
 
 type OptionFormProps = {
+  path: string;
   name: string;
   options: { value: string; content: ReactNode }[];
   chosen?: string; // before "Voltar"
@@ -13,6 +14,7 @@ type OptionFormProps = {
 };
 
 export function OptionForm({
+  path,
   name,
   options,
   chosen,
@@ -21,7 +23,7 @@ export function OptionForm({
   labels,
 }: OptionFormProps) {
   return (
-    <ChoiceForm previous={previous} problem={problem} labels={labels}>
+    <ChoiceForm path={path} previous={previous} problem={problem} labels={labels}>
       <fieldset className={styles.options}>
         <legend className="sr-only">{labels.legend}</legend>
         {options.map(({ value, content }) => (

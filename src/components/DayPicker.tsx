@@ -6,13 +6,14 @@ import { CheckIcon } from "@/components/CheckIcon";
 import styles from "./Booking.module.scss";
 
 type DayPickerProps = {
-  choices: Record<string, string>; // service and barber
+  path: string;
+  choices: Record<string, string>; // the steps before
   days: { date: string; weekday: string; number: number; fullName: string; free: boolean }[];
   selected: string | null;
   labels: { legend: string; noTimes: string; submit: string };
 };
 
-export function DayPicker({ choices, days, selected, labels }: DayPickerProps) {
+export function DayPicker({ path, choices, days, selected, labels }: DayPickerProps) {
   const router = useRouter();
   // Marks the day at once; when the server answers, "selected" is the truth again
   const [marked, setMarked] = useOptimistic(selected);
@@ -21,14 +22,14 @@ export function DayPicker({ choices, days, selected, labels }: DayPickerProps) {
     startTransition(() => {
       setMarked(date);
       // replace: the arrow keys pass by several days, and "back" must leave this step
-      router.replace(`/agendar?${new URLSearchParams({ ...choices, dia: date })}`, {
+      router.replace(`${path}?${new URLSearchParams({ ...choices, dia: date })}`, {
         scroll: false,
       });
     });
   }
 
   return (
-    <form action="/agendar">
+    <form action={path}>
       {Object.entries(choices).map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}

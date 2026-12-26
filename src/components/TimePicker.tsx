@@ -3,6 +3,7 @@ import { ChoiceForm } from "@/components/ChoiceForm";
 import styles from "./Booking.module.scss";
 
 type TimePickerProps = {
+  path: string;
   groups: { title: string; times: string[] }[];
   chosen?: string; // before "Voltar"
   previous: Record<string, string>;
@@ -11,9 +12,9 @@ type TimePickerProps = {
 };
 
 // One group of radios (same name), shown in up to three parts of the day
-export function TimePicker({ groups, chosen, previous, problem, labels }: TimePickerProps) {
+export function TimePicker({ path, groups, chosen, previous, problem, labels }: TimePickerProps) {
   return (
-    <ChoiceForm previous={previous} problem={problem} labels={labels} fixedSubmit>
+    <ChoiceForm path={path} previous={previous} problem={problem} labels={labels} fixedSubmit>
       <fieldset className={styles.times}>
         <legend>{labels.legend}</legend>
         {groups.map(({ title, times }) => (
