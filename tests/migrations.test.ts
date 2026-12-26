@@ -21,6 +21,7 @@ test("the migrations create the database from nothing", async () => {
     "appointment",
     "appointment_event",
     "barber",
+    "customer_access",
     "notification",
     "rate_limit",
     "service",
@@ -28,6 +29,7 @@ test("the migrations create the database from nothing", async () => {
     "time_off",
     "user",
     "verification",
+    "verification_code",
     "working_hours",
   ]);
 });
@@ -129,7 +131,8 @@ test("0005 goes over a database at 0004 with data and changes no existing row", 
     const { rows: shape } = await pool.query(
       `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
        from pg_constraint where connamespace = 'public'::regnamespace
-         and conrelid <> coalesce(to_regclass('time_off'), 0) order by 1, 2`,
+         and conrelid::regclass::text not in ('time_off', 'verification_code', 'customer_access')
+       order by 1, 2`,
     );
     return { rows, shape };
   };
@@ -142,5 +145,33 @@ test("0005 goes over a database at 0004 with data and changes no existing row", 
     "select conname from pg_constraint where conname like 'time_off%'",
   );
   expect(rows.map((row) => row.conname)).toContain("time_off_barber_overlap");
+  await rebuildDatabase(process.env.DATABASE_URL!);
+});
+
+test("0006 goes over a database at 0005 with data and changes no existing row", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  await migrateBefore(6);
+  await pool.query(`insert into barber (name) values ('Caio');
+    insert into time_off (barber_id, starts_at, ends_at)
+      select id, '2027-02-01 03:00Z', '2027-02-02 03:00Z' from barber`);
+  const state = async () => ({
+    barbers: (await pool.query("select * from barber")).rows,
+    timeOff: (await pool.query("select * from time_off")).rows,
+    // The constraints of the tables that already existed
+    shape: (
+      await pool.query(
+        `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
+         from pg_constraint where connamespace = 'public'::regnamespace
+           and conrelid::regclass::text not in ('verification_code', 'customer_access')
+         order by 1, 2`,
+      )
+    ).rows,
+  });
+  const before = await state();
+
+  await runMigrations(process.env.DATABASE_URL!);
+
+  expect(await state()).toEqual(before);
   await rebuildDatabase(process.env.DATABASE_URL!);
 });

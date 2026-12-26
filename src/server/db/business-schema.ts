@@ -269,3 +269,48 @@ export const timeOff = pgTable(
     ),
   ],
 );
+
+// R37, R38 and R93: the codes asked by a contact. Only the last one is valid
+export const verificationCode = pgTable(
+  "verification_code",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    contact: text("contact").notNull(), // the phone; the e-mail too, when it exists (R47)
+    // HMAC of the code with the contact. With six digits, a plain hash would be reversed at once
+    codeHash: text("code_hash").notNull(),
+    attempts: integer("attempts").default(0).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+  },
+  (table) => [
+    index("verification_code_contact_created_at_idx").on(table.contact, table.createdAt),
+    check("verification_code_contact_check", sql`contact <> ''`),
+    check("verification_code_hash_check", sql`code_hash ~ '^[0-9a-f]{64}$'`),
+    check("verification_code_attempts_check", sql`attempts between 0 and 5`),
+    check("verification_code_order_check", sql`created_at < expires_at`),
+  ],
+);
+
+// R40 and R95: who entered with a code, for 30 minutes. It is not a user
+export const customerAccess = pgTable(
+  "customer_access",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    phone: text("phone").notNull(),
+    // SHA-256 of the value of the cookie, which is never stored
+    tokenHash: text("token_hash").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    unique("customer_access_token_hash_unique").on(table.tokenHash),
+    check("customer_access_phone_check", sql`phone ~ '^[0-9]{11}$'`),
+    check("customer_access_token_hash_check", sql`token_hash ~ '^[0-9a-f]{64}$'`),
+    check("customer_access_order_check", sql`created_at < expires_at`),
+  ],
+);

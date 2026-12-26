@@ -43,6 +43,13 @@
       "when": 1798258931405,
       "tag": "0005_time_off",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798261893140,
+      "tag": "0006_customer_access",
+      "breakpoints": true
     }
   ]
 }
