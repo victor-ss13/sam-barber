@@ -59,7 +59,8 @@
     z-index: 3;
     display: flex;
     flex-direction: column;
-    min-width: 12rem;
+    // Never wider than the phone, also with a large font
+    min-width: min(12rem, 100vw - 2 * var(--gutter));
     margin-top: var(--space-4);
     padding: var(--space-8) var(--space-16);
     border: var(--hairline) solid var(--color-line-strong);
