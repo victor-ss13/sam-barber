@@ -49,6 +49,12 @@ async function lockBarber(tx: Transaction, id: string) {
   return row;
 }
 
+// R106: the access of the demo has no password nor address to manage, not even by a real admin
+async function isDemoUser(tx: Transaction, userId: string) {
+  const [row] = await tx.select({ demo: user.demo }).from(user).where(eq(user.id, userId));
+  return row?.demo !== false;
+}
+
 // The unique constraint of user.email is what decides, also against a simultaneous request.
 // An existing user (customer, admin, anyone) is never turned into a barber.
 function emailTaken(error: unknown): { status: "email_taken" } {
@@ -112,7 +118,9 @@ export async function changeBarberEmail(
     return await db.transaction(async (tx) => {
       const row = await lockBarber(tx, barberId);
       if (!row) return { status: "not_found" } as const;
-      if (!row.userId) return { status: "no_access" } as const;
+      if (!row.userId || (await isDemoUser(tx, row.userId))) {
+        return { status: "no_access" } as const;
+      }
 
       await tx
         .update(user)
@@ -138,7 +146,9 @@ export async function newProvisionalPassword(
     return await db.transaction(async (tx) => {
       const row = await lockBarber(tx, barberId);
       if (!row) return { status: "not_found" } as const;
-      if (!row.userId) return { status: "no_access" } as const;
+      if (!row.userId || (await isDemoUser(tx, row.userId))) {
+        return { status: "no_access" } as const;
+      }
 
       const changed = await tx
         .update(account)

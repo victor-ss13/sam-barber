@@ -7,7 +7,7 @@ import type { Dictionary } from "@/i18n/pt";
 import styles from "./BarberAccess.module.scss";
 
 type BarberAccessProps = {
-  access: "none" | "active" | "provisional";
+  access: "none" | "active" | "provisional" | "demo";
   active: boolean;
   email: string;
   // Server Actions already bound to the id
@@ -34,6 +34,16 @@ export function BarberAccess(props: BarberAccessProps) {
   }, [state]);
 
   const guard = (event: MouseEvent) => pending && event.preventDefault();
+
+  // R106: nothing to manage in the access of the demo
+  if (access === "demo") {
+    return (
+      <section className={styles.access} aria-labelledby="access-title">
+        <h2 id="access-title">{labels.title}</h2>
+        <p>{labels.demo}</p>
+      </section>
+    );
+  }
 
   return (
     <section ref={section} className={styles.access} aria-labelledby="access-title">

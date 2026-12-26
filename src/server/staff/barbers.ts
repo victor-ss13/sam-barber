@@ -12,7 +12,7 @@ export type Database = ReturnType<typeof getDb>;
 
 export type BarberInput = { name: string; hours: unknown };
 
-export type AccessState = "none" | "active" | "provisional";
+export type AccessState = "none" | "active" | "provisional" | "demo";
 
 export type BarberSummary = {
   id: string;
@@ -48,8 +48,13 @@ export type UpdateResult =
 export type SetActiveResult =
   { status: "updated"; id: string } | { status: "not_found" } | { status: "has_appointments" };
 
-const accessState = (userId: string | null, mustChange: boolean | null): AccessState =>
-  !userId ? "none" : mustChange === false ? "active" : "provisional";
+// "demo": the access of the public demo (R106), with nothing to manage
+const accessState = (
+  userId: string | null,
+  mustChange: boolean | null,
+  demo: boolean | null,
+): AccessState =>
+  !userId ? "none" : demo ? "demo" : mustChange === false ? "active" : "provisional";
 
 function parseInput(input: BarberInput) {
   const name = nameSchema.safeParse(input.name);
@@ -78,6 +83,7 @@ export async function listBarbers(db: Database): Promise<BarberSummary[]> {
       active: barber.active,
       userId: barber.userId,
       mustChange: user.mustChangePassword,
+      demo: user.demo,
     })
     .from(barber)
     .leftJoin(user, eq(user.id, barber.userId));
@@ -87,9 +93,9 @@ export async function listBarbers(db: Database): Promise<BarberSummary[]> {
     .orderBy(asc(workingHours.weekday));
 
   return barbers
-    .map(({ userId, mustChange, ...row }) => ({
+    .map(({ userId, mustChange, demo, ...row }) => ({
       ...row,
-      access: accessState(userId, mustChange),
+      access: accessState(userId, mustChange, demo),
       days: [
         ...new Set(hours.filter((h) => h.barberId === row.id).map((h) => h.weekday as Weekday)),
       ],
@@ -107,6 +113,7 @@ export async function findBarber(db: Database, id: string): Promise<BarberDetail
       userId: barber.userId,
       email: user.email,
       mustChange: user.mustChangePassword,
+      demo: user.demo,
     })
     .from(barber)
     .leftJoin(user, eq(user.id, barber.userId))
@@ -118,10 +125,11 @@ export async function findBarber(db: Database, id: string): Promise<BarberDetail
     .where(eq(workingHours.barberId, id))
     .orderBy(asc(workingHours.weekday), asc(workingHours.position));
 
-  const { userId, mustChange, ...details } = row;
+  const { userId, mustChange, demo, email, ...details } = row;
   return {
     ...details,
-    access: accessState(userId, mustChange),
+    email: demo ? null : email,
+    access: accessState(userId, mustChange, demo),
     hours: ([0, 1, 2, 3, 4, 5, 6] as const).map((weekday) => ({
       weekday,
       // Postgres answers "09:00:00"; the screen and the rules use "09:00"

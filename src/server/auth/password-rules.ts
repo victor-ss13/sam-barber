@@ -16,10 +16,12 @@ export function passwordHooks<T extends Record<string, unknown>>(db: NodePgDatab
       const session = await getSessionFromCtx(context);
       if (!session) return; // the endpoint itself answers 401
 
-      // Only admin and an active barber. A customer is refused
+      // Only admin and an active barber. A customer is refused, and a user of the demo (R106)
       const state = await userState(db, session.user.id);
       const staff = staffRoles.includes(state?.role as Role);
-      if (!staff || (await isBlockedBarber(db, session.user.id))) throw new APIError("FORBIDDEN");
+      if (!staff || state!.demo || (await isBlockedBarber(db, session.user.id))) {
+        throw new APIError("FORBIDDEN");
+      }
 
       const { currentPassword, newPassword } = context.body ?? {};
       // NFKC is what the hash applies: two spellings of one password are one password

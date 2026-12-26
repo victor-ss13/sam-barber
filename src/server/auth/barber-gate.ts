@@ -11,6 +11,7 @@ export async function userState<T extends Record<string, unknown>>(
   const [row] = await db
     .select({
       role: user.role,
+      demo: user.demo,
       mustChangePassword: user.mustChangePassword,
       barberId: barber.id,
       barberActive: barber.active,

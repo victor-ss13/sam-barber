@@ -21,6 +21,10 @@ export async function createAdmin(auth: Auth, source: Record<string, string | un
   if (found && (found.user as { role?: string }).role !== "admin") {
     throw new Error("This e-mail belongs to a user that is not an admin: nothing was changed.");
   }
+  // R106: never a password for a user of the demo
+  if ((found?.user as { demo?: boolean } | undefined)?.demo) {
+    throw new Error("This e-mail belongs to a user of the demo: nothing was changed.");
+  }
   if (found?.accounts.some((account) => account.providerId === "credential")) return "exists";
 
   // A previous run may have stopped between the two inserts: the user is then reused
