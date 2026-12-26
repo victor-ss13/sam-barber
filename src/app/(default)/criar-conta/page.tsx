@@ -4,7 +4,7 @@ import { accessEnded, readAccessToken } from "@/app/_auth/customer-access";
 import { CustomerShell } from "@/components/CustomerShell";
 import { PersonForm } from "@/components/PersonForm";
 import { locales, rootLocale } from "@/i18n/locales";
-import { formatPhone } from "@/server/booking/customer";
+import { formatPhone, randomExampleEmail } from "@/server/booking/customer";
 import { findAccess } from "@/server/customer/access";
 import { getDb } from "@/server/db/client";
 import { createAccountAction } from "./actions";
@@ -27,7 +27,7 @@ export default async function CreateAccountPage() {
       <PersonForm
         action={createAccountAction}
         phone={{ label: text.phone, value: formatPhone(access.phone) }}
-        initial={{ ...dict.booking.example, email: text.example.email }} // R33
+        initial={{ ...dict.booking.example, email: randomExampleEmail() }} // R33
         labels={{
           fields,
           exampleNotice,

@@ -111,7 +111,7 @@ describe("R41: creating the account", () => {
     const form = html(await CreateAccountPage());
     expect(form).toContain("(11) 90000-1111");
     expect(form).not.toContain('type="tel"');
-    expect(form).toContain('value="pessoa@example.com"');
+    expect(form).toMatch(/value="pessoa\d{4}@example\.com"/);
     expect(form).toContain(pt.booking.customer.exampleNotice);
   });
 

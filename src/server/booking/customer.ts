@@ -29,6 +29,10 @@ export type CustomerErrors = {
 const examplePhones = "1190000";
 export const randomExamplePhone = () => examplePhones + String(randomInt(10_000)).padStart(4, "0");
 
+// R67. Drawn too: the limit of codes is per contact, and the visitors would share one address
+export const randomExampleEmail = () =>
+  `pessoa${String(randomInt(10_000)).padStart(4, "0")}@example.com`;
+
 // "11900001234" -> "(11) 90000-1234"
 export const formatPhone = (phone: string) =>
   phone.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");

@@ -1,5 +1,10 @@
 import { expect, test } from "vitest";
-import { formatPhone, parseCustomer, randomExamplePhone } from "@/server/booking/customer";
+import {
+  formatPhone,
+  parseCustomer,
+  randomExampleEmail,
+  randomExamplePhone,
+} from "@/server/booking/customer";
 import { hashLinkCode, isLinkCode, newLinkCode } from "@/server/booking/link-code";
 
 const parse = (overrides: Record<string, unknown> = {}) =>
@@ -73,6 +78,13 @@ test("R66: the drawn number is always accepted", () => {
   expect(drawn.every((phone) => parse({ phone: formatPhone(phone) }).ok)).toBe(true);
   expect(new Set(drawn).size).toBeGreaterThan(400);
   expect(formatPhone("11900001234")).toBe("(11) 90000-1234");
+});
+
+test("R67: the drawn e-mail is always accepted, and changes from one draw to the next", () => {
+  const drawn = Array.from({ length: 500 }, randomExampleEmail);
+  expect(drawn.every((email) => /^pessoa\d{4}@example\.com$/.test(email))).toBe(true);
+  expect(drawn.every((email) => customer({ email }).email === email)).toBe(true);
+  expect(new Set(drawn).size).toBeGreaterThan(400);
 });
 
 test("R67: the e-mail must end in @example.com", () => {

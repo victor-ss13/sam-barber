@@ -175,7 +175,6 @@ export const pt = {
     create: {
       metaTitle: "Criar conta: SAM Barber",
       title: "Criar conta",
-      example: { email: "pessoa@example.com" },
       phone: "Celular",
       submit: "Criar conta",
       pending: "Criando conta…",
