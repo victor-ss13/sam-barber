@@ -306,7 +306,7 @@ export const cases: {
       const results = await together<{ status: string }>(
         [
           later(() => deleteAccount(pool, token, now)),
-          ...Array.from({ length: size - 1 }, (__, n) =>
+          ...Array.from({ length: size - 1 }, () =>
             later(() => cancelWithAccess(pool, token, id, now)),
           ),
         ],
