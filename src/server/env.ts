@@ -29,7 +29,6 @@ export function getEnv(): Env {
   return cached;
 }
 
-// Read at each call: a test turns the mode on and off
 // Read at each call, as the switch below
 export const cronSecret = () => {
   getEnv();

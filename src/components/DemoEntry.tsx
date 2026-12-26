@@ -55,8 +55,9 @@ export function DemoEntry({ buttons, failed, buttonClassName, className }: DemoE
     window.location.assign("/equipe?entrada=1");
   }
 
+  // One element, so that the empty region of the message takes no place in a row
   return (
-    <>
+    <div>
       <div ref={message} tabIndex={-1}>
         <ErrorMessage>{error}</ErrorMessage>
       </div>
@@ -73,6 +74,6 @@ export function DemoEntry({ buttons, failed, buttonClassName, className }: DemoE
           </button>
         ))}
       </div>
-    </>
+    </div>
   );
 }
