@@ -19,6 +19,13 @@ function joinTouching(periods: Period[]): Period[] {
   return joined;
 }
 
+// R60 and R91: the whole service inside one period, also one made of two that touch
+export const fitsInHours = (periods: Period[], time: string, durationMinutes: number) =>
+  joinTouching(periods).some(
+    ({ start, end }) =>
+      toMinutes(start) <= toMinutes(time) && toMinutes(time) + durationMinutes <= toMinutes(end),
+  );
+
 export type DayRequest = {
   periods: Period[]; // the working hours of that weekday
   busy: Period[]; // what the appointments of that day already take
