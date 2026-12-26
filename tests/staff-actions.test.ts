@@ -229,6 +229,8 @@ test("R13, R18 and R32: the simulated message, without the reason and without th
     }),
   );
   expect(page).toContain("Cancelado");
+  expect(page).toContain("A barbearia cancelou este horário.");
+  expect(page).toContain("Agendar outro horário");
   const seen = JSON.stringify(answer) + page;
   const personal = [reason, "Segundonome", "Zyxsobrenome", "8642", "zyxcorreio", code];
   expect(personal.filter((part) => seen.includes(part))).toEqual([]);

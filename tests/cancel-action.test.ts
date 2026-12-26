@@ -109,6 +109,7 @@ test("the answer of the cancellation is the new screen, without another visit", 
   const html = await open(codigo);
   expect(html).toContain("Agendar outro horário");
   expect(html).not.toContain("Horário cancelado.");
+  expect(html).not.toContain("A barbearia cancelou");
 });
 
 test("R69: the page was open and the deadline passed", async () => {

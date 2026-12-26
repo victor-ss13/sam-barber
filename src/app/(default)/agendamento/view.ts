@@ -9,6 +9,7 @@ const { booking, appointment: text } = locales[rootLocale].dict;
 const longDate = (date: string) => booking.longDate(weekdayOf(date), date);
 
 export type AppointmentView = {
+  notice: string | null; // who canceled, when it was not the customer. Never the reason (R18)
   facts: { label: string; value: string }[];
   status: PublicAppointment["status"];
   statusLabel: string;
@@ -49,6 +50,7 @@ function below(item: PublicAppointment, now: Date): AppointmentView["below"] {
 
 export function appointmentView(item: PublicAppointment, now: Date): AppointmentView {
   return {
+    notice: item.status === "canceled_by_shop" ? text.canceledByShop : null,
     facts: [
       { label: text.service, value: item.serviceName },
       { label: text.barber, value: item.barberName },

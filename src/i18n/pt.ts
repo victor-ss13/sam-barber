@@ -201,6 +201,7 @@ export const pt = {
     question: (service: string, barber: string, day: string, time: string) =>
       `${service} com ${barber}, ${lowerFirst(day)}, às ${time}. O horário volta a ficar livre para outras pessoas.`,
     canceled: "Horário cancelado.",
+    canceledByShop: "A barbearia cancelou este horário.",
     details: {
       status: "Estado",
       cancel: "Cancelar agendamento",

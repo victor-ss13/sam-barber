@@ -62,7 +62,13 @@ export function AppointmentDetails({ initial, cancel, labels }: AppointmentDetai
     });
   }
 
-  const focusOn = message ? "message" : below?.kind === "too_late" ? "deadline" : "status";
+  const focusOn = message
+    ? "message"
+    : view.notice
+      ? "notice"
+      : below?.kind === "too_late"
+        ? "deadline"
+        : "status";
   const target = (place: typeof focusOn) =>
     place === focusOn ? { "data-news": true, tabIndex: -1 } : {};
 
@@ -74,6 +80,7 @@ export function AppointmentDetails({ initial, cancel, labels }: AppointmentDetai
           {message}
         </p>
       ) : null}
+      {view.notice ? <p {...target("notice")}>{view.notice}</p> : null}
       <dl className={styles.facts}>
         {view.facts.map(({ label, value }) => (
           <div key={label}>
