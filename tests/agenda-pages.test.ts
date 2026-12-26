@@ -173,7 +173,8 @@ test("the name of a block is its own content, in the order of the screen", async
   await insert(own);
   await insert(own, `${day} 10:15`, "canceled_by_customer");
   as("admin");
-  const blocks = (await agenda()).match(/<a [^>]*href="\/equipe\/agenda\/.*?<\/a>/g)!;
+  // only the blocks, which have an id: "Novo agendamento" also starts with this address
+  const blocks = (await agenda()).match(/<a [^>]*href="\/equipe\/agenda\/[0-9a-f]{8}-.*?<\/a>/g)!;
   expect(blocks.join()).not.toContain("aria-label");
   expect(blocks.map((html) => spoken(html).replace(/\s+/g, " "))).toEqual([
     "10:15 às 10:45 Corte Pessoa Z sobrenome oculto Agendado",
