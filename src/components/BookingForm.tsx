@@ -107,6 +107,14 @@ export function BookingForm({
     { status: "idle" },
   );
 
+  // "Back" after confirming: Next draws again the form it kept, while the address no longer has
+  // the time, which the confirmation took out. Sending it again could book once more
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has("hora")) {
+      window.location.replace(window.location.pathname);
+    }
+  }, []);
+
   useEffect(() => {
     if (state.status === "invalid") {
       form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
