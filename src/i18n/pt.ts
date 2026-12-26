@@ -259,6 +259,8 @@ export const pt = {
     noBarbers: "Nenhum barbeiro ativo.",
     notWorking: "Não atende neste dia",
     empty: "Nenhum agendamento neste dia.",
+    timeOffAllDay: "Folga o dia todo",
+    timeOffPart: (start: string, end: string) => `Folga, das ${start} às ${end}`,
     now: (time: string) => `Agora, ${time}`,
     awaiting: "Aguardando resultado",
     canceledTitle: "Cancelados neste dia",
@@ -450,6 +452,87 @@ export const pt = {
       currentRequired: "Digite a senha atual.",
       noScript: "Para trocar a senha, ative o JavaScript no navegador.",
     },
+  },
+  timeOff: {
+    title: "Folgas",
+    empty: "Nenhuma folga cadastrada.",
+    add: "Cadastrar folga",
+    // The dates come with the year: a time off may be almost a year ahead
+    wholeDay: (day: string) => `${day}, o dia todo`,
+    wholeDays: (first: string, last: string) => `De ${lowerFirst(first)} a ${lowerFirst(last)}`,
+    partOfDay: (day: string, start: string, end: string) => `${day}, das ${start} às ${end}`,
+    remove: "Remover",
+    removeText: "Os horários voltam a ser oferecidos. Os agendamentos cancelados não voltam.",
+    removeConfirm: "Remover folga",
+    keep: "Voltar",
+    removing: "Removendo…",
+    removed: "Folga removida.",
+    started: "Esta folga já começou e não pode ser removida.",
+    gone: "Esta folga já tinha sido removida.",
+    unknown:
+      "A resposta não chegou, e não sabemos se o pedido foi feito. Confira a internet e tente de novo: repetir o pedido não causa problema.",
+    noScript: "Para mudar as folgas, ative o JavaScript no navegador.",
+    created: (n: number) =>
+      n === 0
+        ? "Folga cadastrada. Nenhum agendamento cancelado."
+        : n === 1
+          ? "Folga cadastrada. 1 agendamento cancelado."
+          : `Folga cadastrada. ${n} agendamentos cancelados.`,
+    form: {
+      metaTitle: "Cadastrar folga: SAM Barber",
+      title: "Cadastrar folga",
+      back: "Voltar ao barbeiro",
+      kind: "Tipo de folga",
+      days: "Dias inteiros",
+      part: "Parte de um dia",
+      firstDay: "Primeiro dia",
+      lastDay: "Último dia",
+      day: "Dia",
+      start: "Início",
+      end: "Fim",
+      hint: (day: string) =>
+        `A folga começa a partir de ${lowerFirst(day)}. Para imprevistos antes disso, cancele cada agendamento pela agenda.`,
+      next: "Continuar",
+      checking: "Conferindo…",
+      checkTitle: "Confira a folga",
+      none: "Nenhum agendamento neste período.",
+      willCancel: (n: number) =>
+        n === 1
+          ? "1 agendamento será cancelado, e o cliente, avisado."
+          : `${n} agendamentos serão cancelados, e os clientes, avisados.`,
+      submit: (n: number) =>
+        n === 0
+          ? "Cadastrar folga"
+          : n === 1
+            ? "Cadastrar folga e cancelar 1 agendamento"
+            : `Cadastrar folga e cancelar ${n} agendamentos`,
+      edit: "Voltar",
+      saving: "Gravando…",
+      changed: "Um agendamento novo entrou neste período. Confira a lista e confirme de novo.",
+      overlaps: "Já existe uma folga deste barbeiro que pega parte deste período.",
+      unavailable: "Este barbeiro não está ativo. Volte à lista de barbeiros.",
+      errors: {
+        kind: "Escolha o tipo de folga.",
+        required: "Preencha este campo.",
+        invalid: {
+          date: "Digite uma data que existe.",
+          time: "Use horários de 15 em 15 minutos, de 00:00 a 23:45.",
+        },
+        before_first: "O último dia não pode ser antes do primeiro.",
+        too_long: "A folga pode ter no máximo 90 dias.",
+        end_not_after_start: "O fim precisa ser depois do início.",
+        too_soon: (day: string) => `A folga começa a partir de ${lowerFirst(day)}.`,
+        too_far: (day: string) => `A folga pode começar até ${lowerFirst(day)}.`,
+      },
+    },
+  },
+  outsideHours: {
+    title: "Fora do expediente",
+    text: "Estes agendamentos continuam marcados.",
+    saved: (n: number) =>
+      n === 1
+        ? "Expediente salvo. 1 agendamento ficou fora do novo horário. Ele continua marcado."
+        : `Expediente salvo. ${n} agendamentos ficaram fora do novo horário. Eles continuam marcados.`,
   },
   barbers: {
     metaTitle: "Barbeiros: SAM Barber",
