@@ -6,6 +6,7 @@ import {
   appointment,
   appointmentEvent,
   barber,
+  customerAccount,
   notification,
   service,
 } from "../db/business-schema";
@@ -15,6 +16,7 @@ import { readById, type PublicAppointment } from "./appointment";
 import { isDate, isShortNotice, isSlotTime, weekdayOf } from "./calendar";
 import { parseCustomer, type Customer, type CustomerErrors, type CustomerInput } from "./customer";
 import { freeTimes } from "./free-times";
+import { lockPhones } from "./locks";
 import {
   findBarberHours,
   findBusyTimes,
@@ -44,6 +46,8 @@ export type ReservationRefusal =
   | { status: "time_taken" }
   | { status: "service_changed"; service: OfferedService }
   | { status: "short_notice" };
+// The one who was connected when the form was shown is not anymore (R100)
+export type Disconnected = { status: "disconnected" };
 
 // What was asked, already checked, for the search of a repeated submission
 export type Asked = { serviceId: string; barberId: string; startsAt: Date; customer: Customer };
@@ -54,7 +58,7 @@ type Way<Extra> = {
   creator: { actor: "customer" } | { actor: Viewer["role"]; userId: string };
   // R64: the answer of a submission that was already made, or null. The barber is locked
   findRepeated: (tx: Reader, asked: Asked) => Promise<Booked | Extra | null>;
-  // The last check before writing
+  // The last check before writing, with the phone locked
   refuse?: (tx: Reader, customer: Customer) => Promise<Extra | null>;
   // Another booking took this same hash at the same instant
   hashTaken?: () => Extra;
@@ -76,7 +80,7 @@ export async function reserve<Extra = never>(
 
   try {
     // Every return before the first insert ends a transaction that wrote nothing.
-    // The locks are always taken in this order, barber, service, phone, and last until the end.
+    // The locks are taken in the order of locks.ts, and last until the end.
     return await db.transaction(async (tx): Promise<Booked | ReservationRefusal | Extra> => {
       // 1. Bookings of one barber form a queue here. It also waits for whoever is deactivating
       // the barber or changing the hours: both lock this same row
@@ -130,8 +134,16 @@ export async function reserve<Extra = never>(
       // R20: the 2 hours may have passed while the form was open
       if (isShortNotice(startsAt, now) && !seen.shortNotice) return { status: "short_notice" };
 
+      // 3. The phone, then the account that has it
+      await lockPhones(tx, customer.phone);
       const refused = await refuse?.(tx, customer);
       if (refused) return refused;
+      // R98: whoever books, the account of the phone receives the appointment
+      const [account] = await tx
+        .select({ id: customerAccount.id })
+        .from(customerAccount)
+        .where(eq(customerAccount.phone, customer.phone))
+        .for("share");
 
       // All or nothing: a failure in any insert undoes the ones before it
       const [{ id }] = await tx
@@ -139,6 +151,7 @@ export async function reserve<Extra = never>(
         .values({
           barberId,
           serviceId,
+          customerAccountId: account?.id,
           serviceName: offered.name,
           priceCents,
           startsAt,

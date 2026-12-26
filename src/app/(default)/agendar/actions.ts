@@ -34,6 +34,8 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
       };
     case "new_code":
       return { status: "confirm_again", message: text.newCode, code: result.code };
+    case "disconnected":
+      return { status: "confirm_again", message: text.disconnected };
     default:
       return refusalAnswer(result, text);
   }

@@ -207,6 +207,8 @@ export const pt = {
       `O serviço mudou enquanto você preenchia: agora custa ${price} e dura ${duration}. Nada foi marcado. Se estiver de acordo, confirme de novo.`,
     shortNoticeNow:
       "Agora faltam menos de 2 horas para este horário. Nada foi marcado. Leia o aviso antes do botão e, se estiver de acordo, confirme de novo.",
+    disconnected:
+      "Sua conta foi desconectada. Entre de novo ou recarregue a página para agendar sem conta.",
     newCode:
       "Este horário não foi marcado. Esta página já foi usada em outro agendamento, que pode estar marcado ou cancelado. Se quiser marcar este, confirme de novo.",
     simulated: {
