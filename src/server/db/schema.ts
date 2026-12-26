@@ -1,5 +1,5 @@
 // Tables of Better Auth, generated with scripts/auth-schema.config.ts and then edited:
-// timestamps have a time zone, "role" has a CHECK and "account" is unique per
+// timestamps have a time zone, "role" and "demo" have a CHECK and "account" is unique per
 // (provider_id, account_id).
 import { relations, sql } from "drizzle-orm";
 import {
@@ -32,8 +32,13 @@ export const user = pgTable(
       .notNull(),
     role: text("role").default("customer").notNull(),
     mustChangePassword: boolean("must_change_password").default(false).notNull(),
+    demo: boolean("demo").default(false).notNull(),
   },
-  () => [check("user_role_check", sql`role in ('admin', 'barber', 'customer')`)],
+  () => [
+    check("user_role_check", sql`role in ('admin', 'barber', 'customer')`),
+    // R106: the demo has no customer
+    check("user_demo_check", sql`not demo or role in ('admin', 'barber')`),
+  ],
 );
 
 export const session = pgTable(

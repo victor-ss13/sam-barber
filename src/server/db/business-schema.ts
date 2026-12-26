@@ -3,9 +3,11 @@ import { sql } from "drizzle-orm";
 import {
   boolean,
   check,
+  date,
   index,
   integer,
   pgTable,
+  primaryKey,
   text,
   time,
   timestamp,
@@ -355,5 +357,37 @@ export const customerAccess = pgTable(
     check("customer_access_subject_check", sql`num_nonnulls(phone, account_id) = 1`),
     check("customer_access_token_hash_check", sql`token_hash ~ '^[0-9a-f]{64}$'`),
     check("customer_access_order_check", sql`created_at < expires_at`),
+  ],
+);
+
+// R112: at most one row. It only exists in a database prepared for the demo by a person
+export const demoState = pgTable(
+  "demo_state",
+  {
+    id: boolean("id").default(true).primaryKey(),
+    preparedAt: timestamp("prepared_at", { withTimezone: true }).notNull(),
+    resetAt: timestamp("reset_at", { withTimezone: true }), // the last cleaning
+  },
+  () => [check("demo_state_single_check", sql`id`)],
+);
+
+export const usageKinds = ["booking", "staff_booking", "code"] as const;
+export type UsageKind = (typeof usageKinds)[number];
+
+// R108: how many times a visitor did something on a day of São Paulo. R111: "visitor" is an HMAC
+// of the address, never the address
+export const visitorUsage = pgTable(
+  "visitor_usage",
+  {
+    visitor: text("visitor").notNull(),
+    kind: text("kind").$type<UsageKind>().notNull(),
+    day: date("day").notNull(),
+    count: integer("count").notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.visitor, table.kind, table.day] }),
+    check("visitor_usage_visitor_check", sql`visitor ~ '^[0-9a-f]{64}$'`),
+    check("visitor_usage_kind_check", oneOf("kind", usageKinds)),
+    check("visitor_usage_count_check", sql`count > 0`),
   ],
 );

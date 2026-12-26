@@ -23,6 +23,7 @@ test("the migrations create the database from nothing", async () => {
     "barber",
     "customer_access",
     "customer_account",
+    "demo_state",
     "notification",
     "rate_limit",
     "service",
@@ -31,6 +32,7 @@ test("the migrations create the database from nothing", async () => {
     "user",
     "verification",
     "verification_code",
+    "visitor_usage",
     "working_hours",
   ]);
 });
@@ -137,8 +139,9 @@ test("0005 goes over a database at 0004 with data and changes no existing row", 
       `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
        from pg_constraint where connamespace = 'public'::regnamespace
          and conrelid::regclass::text not in
-           ('time_off', 'verification_code', 'customer_access', 'customer_account')
-         and conname <> 'appointment_customer_account_id_customer_account_id_fk'
+           ('time_off', 'verification_code', 'customer_access', 'customer_account', 'demo_state',
+            'visitor_usage')
+         and conname not in ('appointment_customer_account_id_customer_account_id_fk', 'user_demo_check', 'user_demo_not_null')
        order by 1, 2`,
     );
     return { rows, shape };
@@ -173,8 +176,8 @@ test("0006 goes over a database at 0005 with data and changes no existing row", 
         `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
          from pg_constraint where connamespace = 'public'::regnamespace
            and conrelid::regclass::text not in
-             ('verification_code', 'customer_access', 'customer_account')
-           and conname <> 'appointment_customer_account_id_customer_account_id_fk'
+             ('verification_code', 'customer_access', 'customer_account', 'demo_state', 'visitor_usage')
+           and conname not in ('appointment_customer_account_id_customer_account_id_fk', 'user_demo_check', 'user_demo_not_null')
          order by 1, 2`,
       )
     ).rows,
@@ -236,5 +239,55 @@ test("0007 goes over a database at 0006 with data, and the code before it still 
     "customer_access_subject_check",
     "time_off_barber_overlap",
   ]);
+  await rebuildDatabase(process.env.DATABASE_URL!);
+});
+
+test("R111 and R112: 0008 goes over a database at 0007 with data, and changes none of it", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  await migrateBefore(8);
+  await pool.query(`insert into "user" (name, email, role, updated_at)
+      values ('admin', 'admin@example.test', 'admin', now()),
+        ('cliente', 'cliente@example.test', 'customer', now());
+    insert into session (user_id, token, expires_at, updated_at, ip_address, user_agent)
+      select id, 'token-' || name, now() + interval '1 day', now(), '203.0.113.9', 'Navegador'
+      from "user";
+    insert into barber (name) values ('Caio');
+    insert into service (name, duration_minutes, price_cents) values ('Corte', 60, 5000)`);
+  const tables = ['"user"', "session", "barber", "service"];
+  const state = async () => {
+    const rows: Record<string, object[]> = {};
+    for (const table of tables) {
+      rows[table] = (await pool.query(`select * from ${table} order by 1`)).rows;
+    }
+    return rows;
+  };
+  const before = await state();
+
+  await runMigrations(process.env.DATABASE_URL!);
+
+  expect(await state()).toEqual({
+    ...before,
+    '"user"': before['"user"'].map((row) => ({ ...row, demo: false })),
+  });
+  // R112: the mark of a database of the demo comes empty, and holds one row at most
+  const count = async (table: string) =>
+    (await pool.query(`select count(*)::int as n from ${table}`)).rows[0].n;
+  expect(await count("demo_state")).toBe(0);
+  await pool.query("insert into demo_state (prepared_at) values (now())");
+  const second = [
+    "insert into demo_state (prepared_at) values (now())",
+    "insert into demo_state (id, prepared_at) values (false, now())",
+  ];
+  for (const insert of second) await expect(pool.query(insert)).rejects.toThrow(/demo_state/);
+  // R106: a customer is never a user of the demo
+  await expect(pool.query(`update "user" set demo = true where role = 'customer'`)).rejects.toThrow(
+    "user_demo_check",
+  );
+  await pool.query(`update "user" set demo = true where role = 'admin'`);
+  // R111: the limit keeps a derived value, never an address
+  await expect(
+    pool.query(`insert into visitor_usage values ('203.0.113.9', 'code', '2027-01-05', 1)`),
+  ).rejects.toThrow("visitor_usage_visitor_check");
   await rebuildDatabase(process.env.DATABASE_URL!);
 });
