@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireViewer } from "@/app/_auth/require-viewer";
+import { staffRoles } from "@/server/auth/roles";
 import { StaffHeader } from "@/components/StaffHeader";
 import { locales, rootLocale } from "@/i18n/locales";
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: appointment.notFoundMetaTitle };
 
 // R75: one screen for malformed, unknown and of another barber
 export default async function AgendaItemNotFound() {
-  const { role } = await requireViewer("/equipe/agenda/[id]"); // the same check of the page
+  const { role } = await requireViewer("/equipe/agenda/[id]", staffRoles, "visitor"); // the same check of the page
   return (
     <>
       <StaffHeader role={role} current="agenda" />

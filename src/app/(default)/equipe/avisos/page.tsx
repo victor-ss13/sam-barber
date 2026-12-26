@@ -33,7 +33,7 @@ const url = (failedOnly: boolean, antes?: string) => {
 };
 
 export default async function NoticesPage({ searchParams }: Props) {
-  const viewer = await requireViewer(path, adminOnly);
+  const viewer = await requireViewer(path, adminOnly, "visitor");
   const { filtro, antes } = await searchParams;
   const failedOnly = filtro === "falha";
   const result = await listNotices(getDb(), viewer, { failedOnly, after: antes });

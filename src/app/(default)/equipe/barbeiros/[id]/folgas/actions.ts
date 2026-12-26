@@ -86,7 +86,7 @@ export async function previewTimeOffAction(
   values: unknown,
 ): Promise<TimeOffAnswer> {
   const now = new Date();
-  const viewer = await requireViewer(route, adminOnly);
+  const viewer = await requireViewer(route, adminOnly, "visitor");
   const result = await previewTimeOff(getDb(), viewer, barberId, inputOf(values), now);
   if (result.status === "invalid") {
     return { status: "invalid", errors: messages(result.errors, now) };
@@ -103,7 +103,7 @@ export async function createTimeOffAction(
   seen: unknown,
 ): Promise<TimeOffAnswer> {
   const now = new Date(); // R86: before the checks, which also take time
-  const viewer = await requireViewer(route, adminOnly);
+  const viewer = await requireViewer(route, adminOnly, "visitor");
   const result = await createTimeOff(getDb(), viewer, barberId, inputOf(values), seen, now);
   if (result.status === "invalid") {
     return { status: "invalid", errors: messages(result.errors, now) };
@@ -121,7 +121,7 @@ export async function createTimeOffAction(
 
 export async function removeTimeOffAction(barberId: string, id: string) {
   const now = new Date();
-  const viewer = await requireViewer("/equipe/barbeiros/[id]", adminOnly);
+  const viewer = await requireViewer("/equipe/barbeiros/[id]", adminOnly, "visitor");
   const { status } = await removeTimeOff(getDb(), viewer, barberId, id, now);
   refresh();
   return { status: status === "not_allowed" ? ("not_found" as const) : status };

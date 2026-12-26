@@ -14,7 +14,7 @@ const text = dict.barbers;
 export const metadata: Metadata = { title: text.metaTitle };
 
 export default async function BarbersPage() {
-  await requireRole(["admin"], "/equipe/barbeiros");
+  const { demo } = await requireRole(["admin"], "/equipe/barbeiros", { visitor: true });
   const barbers = await listBarbers(getDb());
 
   return (
@@ -22,9 +22,13 @@ export default async function BarbersPage() {
       <StaffHeader role="admin" current="barbers" />
       <main id="main" className="container page">
         <h1 className="page-title">{text.title}</h1>
-        <Link href="/equipe/barbeiros/novo" className="button">
-          {text.newButton}
-        </Link>
+        {demo ? (
+          <p>{dict.staff.readOnly}</p>
+        ) : (
+          <Link href="/equipe/barbeiros/novo" className="button">
+            {text.newButton}
+          </Link>
+        )}
 
         {barbers.length === 0 ? (
           <div className={styles.empty}>
@@ -49,7 +53,7 @@ export default async function BarbersPage() {
                 </div>
                 <ActiveStatus active={item.active} labels={text} />
                 <Link href={`/equipe/barbeiros/${item.id}`} className="link-tap">
-                  {text.edit}
+                  {demo ? dict.staff.view : text.edit}
                   <span className="sr-only"> {item.name}</span>
                 </Link>
               </li>

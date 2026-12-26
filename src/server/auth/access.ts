@@ -9,7 +9,7 @@ export type Access =
   // "demoEnded": it was a visitor of the demo, whose access is over
   | { status: "anonymous"; demoEnded?: true }
   | { status: "forbidden" }
-  | { status: "password_change_required"; role: Role; userId: string }
+  | { status: "password_change_required"; role: Role; userId: string; demo?: true }
   | { status: "granted"; role: Role; userId: string; demo?: true };
 
 // The internal area only (admin and barber). The order of the checks matters

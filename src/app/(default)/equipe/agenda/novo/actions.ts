@@ -3,6 +3,7 @@
 // A public POST endpoint. Who books comes from the session. The barber sent by the browser only
 // counts for the admin, and src/server/booking/staff-booking.ts is what decides that.
 import { requireViewer } from "@/app/_auth/require-viewer";
+import { staffRoles } from "@/server/auth/roles";
 import { locales, rootLocale } from "@/i18n/locales";
 import { bookByStaff } from "@/server/booking/staff-booking";
 import { getDb } from "@/server/db/client";
@@ -14,7 +15,7 @@ const text = locales[rootLocale].dict.agenda.booking;
 
 export async function staffBookAction(formData: FormData): Promise<StaffBookingAnswer> {
   const now = new Date(); // before the checks, which also take time
-  const viewer = await requireViewer("/equipe/agenda/novo");
+  const viewer = await requireViewer("/equipe/agenda/novo", staffRoles, "visitor");
   const input = readBooking(formData);
   const result = await bookByStaff(getDb(), viewer, input, now);
 

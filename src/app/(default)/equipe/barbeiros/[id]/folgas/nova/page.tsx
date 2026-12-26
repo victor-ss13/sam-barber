@@ -16,12 +16,12 @@ const text = dict.timeOff.form;
 const route = "/equipe/barbeiros/[id]/folgas/nova";
 
 export async function generateMetadata(): Promise<Metadata> {
-  await requireRole(["admin"], route);
+  await requireRole(["admin"], route, { visitor: true });
   return { title: text.metaTitle };
 }
 
 export default async function NewTimeOffPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireRole(["admin"], route);
+  await requireRole(["admin"], route, { visitor: true });
   const item = await findBarber(getDb(), (await params).id);
   if (!item) notFound();
   const barberHref = `/equipe/barbeiros/${item.id}`;

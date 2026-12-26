@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireViewer } from "@/app/_auth/require-viewer";
+import { staffRoles } from "@/server/auth/roles";
 import { Agenda } from "@/components/Agenda";
 import styles from "@/components/Agenda.module.scss";
 import { RefreshOnReturn } from "@/components/RefreshOnReturn";
@@ -24,13 +25,13 @@ type Param = string | string[] | undefined;
 type Props = { searchParams: Promise<{ dia?: Param; barbeiro?: Param }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { role } = await requireViewer("/equipe");
+  const { role } = await requireViewer("/equipe", staffRoles, "visitor");
   const { date } = agendaDay((await searchParams).dia, new Date());
   return { title: text.metaTitle(text.titles[role], booking.longDate(weekdayOf(date), date)) };
 }
 
 export default async function AgendaPage({ searchParams }: Props) {
-  const viewer = await requireViewer("/equipe");
+  const viewer = await requireViewer("/equipe", staffRoles, "visitor");
   const params = await searchParams;
   const now = new Date();
   const { date, invalid } = agendaDay(params.dia, now);

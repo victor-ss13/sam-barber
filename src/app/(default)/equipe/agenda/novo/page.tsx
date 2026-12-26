@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireViewer } from "@/app/_auth/require-viewer";
+import { staffRoles } from "@/server/auth/roles";
 import styles from "@/components/Booking.module.scss";
 import { BookingForm } from "@/components/BookingForm";
 import { BookingNotice } from "@/components/BookingMemory";
@@ -34,7 +35,7 @@ type Props = {
 };
 
 async function readRequest(searchParams: Props["searchParams"]) {
-  const viewer = await requireViewer(path);
+  const viewer = await requireViewer(path, staffRoles, "visitor");
   const params = await searchParams;
   const choices: Choices = {
     serviceId: readChoice(params.servico),

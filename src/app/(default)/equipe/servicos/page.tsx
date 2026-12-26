@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: text.metaTitle };
 
 export default async function ServicesPage() {
   // Before reading anything: a page is its own door, not only the menu that links to it
-  await requireRole(["admin"], "/equipe/servicos");
+  const { demo } = await requireRole(["admin"], "/equipe/servicos", { visitor: true });
   const services = await listServices(getDb());
 
   return (
@@ -24,9 +24,13 @@ export default async function ServicesPage() {
       <StaffHeader role="admin" current="services" />
       <main id="main" className="container page">
         <h1 className="page-title">{text.title}</h1>
-        <Link href="/equipe/servicos/novo" className="button">
-          {text.newButton}
-        </Link>
+        {demo ? (
+          <p>{dict.staff.readOnly}</p>
+        ) : (
+          <Link href="/equipe/servicos/novo" className="button">
+            {text.newButton}
+          </Link>
+        )}
 
         {services.length === 0 ? (
           <div className={styles.empty}>
@@ -45,7 +49,7 @@ export default async function ServicesPage() {
                 </div>
                 <ActiveStatus active={item.active} labels={text} />
                 <Link href={`/equipe/servicos/${item.id}`} className="link-tap">
-                  {text.edit}
+                  {demo ? dict.staff.view : text.edit}
                   <span className="sr-only"> {item.name}</span>
                 </Link>
               </li>

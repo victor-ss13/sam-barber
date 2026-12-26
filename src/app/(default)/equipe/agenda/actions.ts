@@ -5,6 +5,7 @@
 import { refresh } from "next/cache";
 import { requireViewer } from "@/app/_auth/require-viewer";
 import { locales, rootLocale } from "@/i18n/locales";
+import { staffRoles } from "@/server/auth/roles";
 import { wallClock, weekdayOf } from "@/server/booking/calendar";
 import {
   cancelByShop,
@@ -28,7 +29,7 @@ export type CancelAnswer =
 // again, in the same response, and forget the pages kept for the "back" button
 export async function completeAction(id: string): Promise<ActionAnswer> {
   const now = new Date(); // R79: before the checks, which also take time
-  const viewer = await requireViewer(route);
+  const viewer = await requireViewer(route, staffRoles, "visitor");
   const { status } = await completeAppointment(getDb(), viewer, id, now);
   refresh();
   return { status };
@@ -36,7 +37,7 @@ export async function completeAction(id: string): Promise<ActionAnswer> {
 
 export async function noShowAction(id: string): Promise<ActionAnswer> {
   const now = new Date();
-  const viewer = await requireViewer(route);
+  const viewer = await requireViewer(route, staffRoles, "visitor");
   const { status } = await recordNoShow(getDb(), viewer, id, now);
   refresh();
   return { status };
@@ -47,7 +48,7 @@ export async function correctAction(
   id: string,
   to: "completed" | "no_show",
 ): Promise<ActionAnswer> {
-  const viewer = await requireViewer(route, adminOnly); // R35
+  const viewer = await requireViewer(route, adminOnly, "visitor"); // R35
   const { status } = await correctResult(getDb(), viewer, id, to);
   refresh();
   // The role was checked above, and once more there
@@ -55,7 +56,7 @@ export async function correctAction(
 }
 
 export async function cancelAction(id: string, reason: string): Promise<CancelAnswer> {
-  const viewer = await requireViewer(route);
+  const viewer = await requireViewer(route, staffRoles, "visitor");
   const result = await cancelByShop(getDb(), viewer, id, reason);
   // An invalid reason changed nothing: the form stays as it is, with the text
   if (result.status === "invalid") return result;
