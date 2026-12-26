@@ -4,6 +4,9 @@ import { defineConfig } from "vitest/config";
 import { safeTestDatabaseUrl } from "./tests/test-database";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
+// The tests turn the demo on by themselves: the switch of the .env of the computer does not count
+delete process.env.DEMO_MODE;
+delete process.env.CRON_SECRET;
 
 // Throws before any test when the address is not a disposable database
 const testDatabaseUrl = safeTestDatabaseUrl(process.env);
