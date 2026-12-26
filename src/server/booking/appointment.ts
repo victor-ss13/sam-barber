@@ -1,5 +1,5 @@
-// Reading one appointment by the code of its link. No personal data comes out of here.
-import { eq } from "drizzle-orm";
+// Reading one appointment as its customer sees it. No personal data comes out of here.
+import { eq, type SQL } from "drizzle-orm";
 import { appointment, barber, notification, type AppointmentStatus } from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
 import { cancelDeadline, isShortNotice, wallClock } from "./calendar";
@@ -19,7 +19,7 @@ export type PublicAppointment = {
 };
 
 // "identity" is what tells a repeated submission from another one (R64). It stays in the server
-export async function readByHash(db: Reader, hash: string) {
+async function readOne(db: Reader, which: SQL) {
   const rows = await db
     .select({
       identity: {
@@ -39,7 +39,7 @@ export async function readByHash(db: Reader, hash: string) {
     .from(appointment)
     .innerJoin(barber, eq(barber.id, appointment.barberId))
     .leftJoin(notification, eq(notification.appointmentId, appointment.id))
-    .where(eq(appointment.cancelTokenHash, hash));
+    .where(which);
   if (!rows.length) return null;
 
   const [{ identity, endsAt, status, serviceName, priceCents, barberName }] = rows;
@@ -58,6 +58,11 @@ export async function readByHash(db: Reader, hash: string) {
   };
   return { identity, view };
 }
+export const readByHash = (db: Reader, hash: string) =>
+  readOne(db, eq(appointment.cancelTokenHash, hash));
+// Only for an id that this server just wrote or found: it is not a proof, as the code is
+export const readById = async (db: Reader, id: string) =>
+  (await readOne(db, eq(appointment.id, id)))?.view ?? null;
 
 // R6 and R21: what the page says about canceling. null when there is nothing left to cancel.
 // "today" is for the words: a deadline of another day has to say which one

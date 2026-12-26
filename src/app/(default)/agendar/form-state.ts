@@ -2,14 +2,12 @@
 // are functions cannot be sent to the browser
 export type CustomerField = "firstName" | "lastName" | "phone" | "email";
 
-export type BookingAnswer =
-  | {
-      status: "booked";
-      summary: string;
-      cancelText: string | null; // null with less than 2 hours (R20)
-      messages: { title: string; text: string }[]; // simulated (R32)
-      nextCode: string; // for another booking from the same page
-    }
+type Booked = {
+  status: "booked";
+  summary: string;
+  messages: { title: string; text: string }[]; // simulated (R32)
+};
+export type BookingRefusal =
   | { status: "invalid"; errors: Partial<Record<CustomerField, string>> }
   // Another step has to be chosen again. What was typed stays in the memory of the page
   | { status: "choose_again"; step: 1 | 2 | 3; message: string }
@@ -21,3 +19,12 @@ export type BookingAnswer =
       shortNotice?: true;
       code?: string;
     };
+
+export type BookingAnswer =
+  | BookingRefusal
+  | (Booked & {
+      cancelText: string | null; // null with less than 2 hours (R20)
+      nextCode: string; // for another booking from the same page
+    });
+// R83: no code here, and nothing to say about it
+export type StaffBookingAnswer = BookingRefusal | (Booked & { agendaHref: string });

@@ -320,6 +320,23 @@ export const pt = {
         control_chars: "O motivo tem um caractere que não é aceito. Digite de novo.",
       },
     },
+    // The words that change when the staff books. The others are the ones of "booking"
+    booking: {
+      lost: {
+        service:
+          "O serviço escolhido não está mais disponível. Escolha outro. Os dados do cliente continuam salvos.",
+        barber:
+          "O barbeiro escolhido não está mais disponível. Escolha outro. Os dados do cliente continuam salvos.",
+        time: "Esse horário não está mais disponível. Escolha outro. Os dados do cliente continuam salvos.",
+        timeTaken:
+          "Esse horário acabou de ser reservado. Escolha outro. Os dados do cliente continuam salvos.",
+      },
+      serviceChanged: (price: string, duration: string) =>
+        `O serviço mudou enquanto você preenchia: agora custa ${price} e dura ${duration}. Nada foi marcado. Se o cliente estiver de acordo, confirme de novo.`,
+      shortNoticeNow:
+        "Agora faltam menos de 2 horas para este horário. Nada foi marcado. Leia o aviso antes do botão, avise o cliente e confirme de novo.",
+      noHours: "Seu expediente ainda não foi cadastrado. Fale com o admin.",
+    },
   },
   services: {
     metaTitle: "Serviços: SAM Barber",
