@@ -8,7 +8,8 @@
     font-weight: 500;
   }
 
-  input {
+  input,
+  textarea {
     min-height: var(--space-48);
     padding-inline: var(--space-12);
     border: var(--hairline) solid var(--color-line-strong);
@@ -18,7 +19,12 @@
     font: inherit;
   }
 
-  input[aria-invalid="true"] {
+  textarea {
+    padding-block: var(--space-12);
+    resize: vertical;
+  }
+
+  [aria-invalid="true"] {
     border-color: var(--color-error);
     border-left-width: var(--rule-accent);
   }

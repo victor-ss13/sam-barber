@@ -2,6 +2,9 @@
 import { randomUUID } from "node:crypto";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, beforeEach, describe, expect, test, vi } from "vitest";
+import CancelPage, {
+  generateMetadata as cancelMetadata,
+} from "@/app/(default)/equipe/agenda/[id]/cancelar/page";
 import DetailsPage, {
   generateMetadata as detailsMetadata,
 } from "@/app/(default)/equipe/agenda/[id]/page";
@@ -17,6 +20,7 @@ vi.mock("next/headers", () => ({ headers: async () => request.headers }));
 vi.mock("next/cache", () => ({ refresh: () => {} }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({}),
+  RedirectType: { replace: "replace" },
   redirect: (path: string) => {
     throw new Error(`redirect ${path}`);
   },
@@ -243,6 +247,66 @@ describe("the buttons of the details, by the state and the clock of the server",
       "Você pode marcar o resultado a partir de terça, 5 de janeiro, às 10:15.",
       cancel,
     ]);
+  });
+});
+
+describe("R10 and R78: the page of the cancellation, and where the reason appears", () => {
+  const cancelPage = async (id: string, query?: Query) =>
+    renderToStaticMarkup(await CancelPage(props(id, query)));
+
+  test("has the form while it is scheduled, and goes back to the same list", async () => {
+    const id = await insert(own);
+    as("admin");
+    const html = await cancelPage(id, { barbeiro: other });
+    expect(html).toContain(
+      "Corte, terça, 5 de janeiro, às 10:15. O cliente será avisado do cancelamento, mas não do motivo.",
+    );
+    expect(html).toContain(`href="/equipe/agenda/${id}?barbeiro=${other}"`);
+    expect(await cancelMetadata(props(id))).toEqual({
+      title: "Cancelar agendamento: SAM Barber",
+    });
+    // The browser would count in another way, and a named field could reach the address
+    const field = /<textarea[^>]*>/.exec(html)![0];
+    expect(/maxlength|name=/i.test(field)).toBe(false);
+    expect(field).toContain('autoComplete="off"');
+    expect(personal.test(html)).toBe(false);
+  });
+
+  test("goes to the details in every other state", async () => {
+    const id = await insert(own);
+    as("admin");
+    for (const status of ["completed", "no_show", "canceled_by_customer", "canceled_by_shop"]) {
+      await setStatus(status);
+      await expect(cancelPage(id, { barbeiro: other })).rejects.toThrow(
+        `redirect /equipe/agenda/${id}?barbeiro=${other}`,
+      );
+      await expect(cancelPage(id, { barbeiro: "x" })).rejects.toThrow(/agenda\/[0-9a-f-]{36}$/);
+    }
+  });
+
+  test("R75: of another barber is the same as unknown", async () => {
+    const theirs = await insert(other);
+    as("barber");
+    for (const id of [theirs, randomUUID(), "x"]) {
+      await expect(cancelPage(id)).rejects.toThrow("not-found");
+      expect(await cancelMetadata(props(id))).toEqual({
+        title: "Agendamento não encontrado: SAM Barber",
+      });
+    }
+  });
+
+  test("the reason is only in the details, as text", async () => {
+    const id = await insert(own);
+    await sql("update appointment set status = 'canceled_by_shop', cancel_reason = $1", [
+      "Zyxmotivo <b>um</b>\nlinha dois",
+    ]);
+    for (const role of ["admin", "barber"] as const) {
+      as(role);
+      expect((await details(id)).includes("Zyxmotivo &lt;b&gt;um&lt;/b&gt;\nlinha dois")).toBe(
+        true,
+      );
+      expect((await agenda()).includes("Zyxmotivo")).toBe(false);
+    }
   });
 });
 

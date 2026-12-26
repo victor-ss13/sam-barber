@@ -300,6 +300,26 @@ export const pt = {
         "A resposta não chegou, e não sabemos se o resultado foi gravado. Confira a internet e tente de novo: repetir o pedido não causa problema.",
       noScript: "Para mudar o agendamento, ative o JavaScript no navegador.",
     },
+    cancel: {
+      metaTitle: "Cancelar agendamento: SAM Barber",
+      title: "Cancelar agendamento",
+      text: (service: string, day: string, time: string) =>
+        `${service}, ${lowerFirst(day)}, às ${time}. O cliente será avisado do cancelamento, mas não do motivo.`,
+      reason: "Motivo",
+      reasonHint: "Só a equipe vê. Não escreva dados pessoais.",
+      submit: "Cancelar agendamento",
+      pending: "Cancelando agendamento",
+      back: "Voltar",
+      done: "Agendamento cancelado.",
+      unknown:
+        "A resposta não chegou, e não sabemos se o agendamento foi cancelado. Confira a internet e tente de novo: repetir o pedido não causa problema.",
+      noScript: "Para cancelar, ative o JavaScript no navegador.",
+      errors: {
+        required: "Digite o motivo do cancelamento.",
+        too_long: "O motivo pode ter no máximo 500 caracteres.",
+        control_chars: "O motivo tem um caractere que não é aceito. Digite de novo.",
+      },
+    },
   },
   services: {
     metaTitle: "Serviços: SAM Barber",
