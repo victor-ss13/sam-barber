@@ -212,7 +212,8 @@ test("the working hours are read once, not once a day", async () => {
   const query = vi.spyOn(getPool(), "query");
   try {
     await found(serviceId, barberId);
-    expect(query).toHaveBeenCalledTimes(3); // the service; the barber with the hours; what is taken
+    // the service; the barber with the hours; what is taken; the time off (R90)
+    expect(query).toHaveBeenCalledTimes(4);
   } finally {
     query.mockRestore();
   }

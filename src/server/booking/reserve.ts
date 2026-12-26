@@ -18,6 +18,7 @@ import { freeTimes } from "./free-times";
 import {
   findBarberHours,
   findBusyTimes,
+  findTimeOff,
   instantOf,
   type Database,
   type OfferedService,
@@ -116,8 +117,10 @@ export async function reserve<Extra = never>(
       if (!hours) return { status: "barber_unavailable" };
       const { durationMinutes, priceCents } = offered;
       const day = { periods: hours.periodsOf(weekdayOf(date)), durationMinutes, date, now };
-      if (!freeTimes({ ...day, busy: [] }).includes(time)) return { status: "time_unavailable" };
-      const busy = (await findBusyTimes(tx, barberId, now))(date);
+      // R90: a time off is "not available", and not "just taken": the customer does not learn of it
+      const off = (await findTimeOff(tx, barberId, now))(date);
+      if (!freeTimes({ ...day, busy: off }).includes(time)) return { status: "time_unavailable" };
+      const busy = [...off, ...(await findBusyTimes(tx, barberId, now))(date)];
       if (!freeTimes({ ...day, busy }).includes(time)) return { status: "time_taken" };
 
       // R63

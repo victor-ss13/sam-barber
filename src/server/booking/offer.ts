@@ -2,7 +2,7 @@
 // Anyone can call these: every query names its columns, so that e-mail, user_id and access state
 // never leave the database. That is why listBarbers, of the internal area, is not reused.
 import { and, asc, eq, gt, notInArray, sql } from "drizzle-orm";
-import { appointment, barber, service, workingHours } from "../db/business-schema";
+import { appointment, barber, service, timeOff, workingHours } from "../db/business-schema";
 import type { getDb } from "../db/client";
 import { isId } from "../input";
 import type { Period, Weekday } from "../staff/schedule";
@@ -128,6 +128,27 @@ export async function findBusyTimes(db: Reader, barberId: string, now: Date) {
     taken.filter((item) => item.date === date).map((item) => item.period);
 }
 
+// R90: the time off from now on, cut into the part of each day. It may cross midnight, so it does
+// not fit in findBusyTimes()
+export async function findTimeOff(db: Reader, barberId: string, now: Date) {
+  const rows = await db
+    .select({ startsAt: timeOff.startsAt, endsAt: timeOff.endsAt })
+    .from(timeOff)
+    .where(and(eq(timeOff.barberId, barberId), gt(timeOff.endsAt, now)));
+  const periods = rows.map(({ startsAt, endsAt }) => ({
+    from: wallClock(startsAt),
+    to: wallClock(endsAt),
+  }));
+  // "24:00" is the end of the day for the arithmetic of freeTimes()
+  return (date: string): Period[] =>
+    periods
+      .filter(({ from, to }) => from.date <= date && date <= to.date)
+      .map(({ from, to }) => ({
+        start: from.date === date ? from.time : "00:00",
+        end: to.date === date ? to.time : "24:00",
+      }));
+}
+
 // R29: Postgres turns the date and the time on the wall into an instant, with the rules of the
 // zone. Only for texts already checked by isDate and isSlotTime.
 export async function instantOf(db: Reader, date: string, time: string): Promise<Date> {
@@ -141,10 +162,12 @@ export async function findFreeTimes(
   db: Database,
   { serviceId, barberId, now }: { serviceId: string; barberId: string; now: Date },
 ): Promise<FreeTimesResult> {
-  const [offeredService, hours, busyOn] = await Promise.all([
+  const none = () => [];
+  const [offeredService, hours, busyOn, timeOffOn] = await Promise.all([
     findOfferedService(db, serviceId),
     findBarberHours(db, barberId),
-    isId(barberId) ? findBusyTimes(db, barberId, now) : () => [],
+    isId(barberId) ? findBusyTimes(db, barberId, now) : none,
+    isId(barberId) ? findTimeOff(db, barberId, now) : none,
   ]);
   if (!offeredService) return { status: "service_unavailable" };
   if (!hours) return { status: "barber_unavailable" };
@@ -157,7 +180,7 @@ export async function findFreeTimes(
       date,
       times: freeTimes({
         periods: hours.periodsOf(weekdayOf(date)),
-        busy: busyOn(date),
+        busy: [...busyOn(date), ...timeOffOn(date)],
         durationMinutes: offeredService.durationMinutes,
         date,
         now,
