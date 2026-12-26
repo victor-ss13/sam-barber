@@ -286,7 +286,7 @@ export const cases: {
       await together<{ status: string }>(
         [
           later(() => createAccount(pool, token, creation, now)),
-          ...Array.from({ length: size - 1 }, (__, n) => later(off)),
+          ...Array.from({ length: size - 1 }, () => later(off)),
         ],
         round,
       );
