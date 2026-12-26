@@ -1,5 +1,6 @@
 "use client";
 
+import { unstable_rethrow } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import type { CancelAnswer } from "@/app/(default)/agendamento/actions";
 import type { AppointmentView } from "@/app/(default)/agendamento/view";
@@ -54,7 +55,9 @@ export function AppointmentDetails({ initial, cancel, labels }: AppointmentDetai
         if (answer.status === "not_found") return window.location.reload();
         dialog.current?.close();
         setAnswer(answer);
-      } catch {
+      } catch (error) {
+        // The entrance, when the access of the customer ended: an answer, not a lost one
+        unstable_rethrow(error);
         setLostAnswers((count) => count + 1);
       } finally {
         sending.current = false;
