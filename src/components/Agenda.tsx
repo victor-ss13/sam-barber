@@ -18,8 +18,10 @@ import headerStyles from "./StaffHeader.module.scss";
 
 const { appointment, agenda: text } = locales[rootLocale].dict;
 
-// Beyond this the columns do not fit in the container, and the agenda gets its own scroll
-const columnsThatFit = 4;
+// The agenda gets its own scroll when the columns do not fit: never up to 3, always from 5 on, and
+// with 4 it depends on the space
+const scrollOf = (columns: number) =>
+  columns > 4 ? styles.scroller : columns === 4 ? styles.scrollerIfNarrow : undefined;
 
 const vars = (values: Record<`--${string}`, number>) => values as CSSProperties;
 // "Agora, 16:08" would cut "16:00" in half: the hour is written right below its own line
@@ -52,7 +54,7 @@ export function Agenda({ role, barbers, chosen, date, now }: Props) {
     .sort((a, b) => a.item.startsAt.getTime() - b.item.startsAt.getTime());
 
   return (
-    <>
+    <div className={styles.frame}>
       {isAdmin ? (
         <nav aria-label={text.barbersLabel} className={`${headerStyles.tabs} ${styles.choice}`}>
           {barbers.map(({ id, name }) => (
@@ -69,7 +71,7 @@ export function Agenda({ role, barbers, chosen, date, now }: Props) {
         </nav>
       ) : null}
 
-      <div className={barbers.length > columnsThatFit ? styles.scroller : undefined}>
+      <div className={scrollOf(barbers.length)}>
         <div
           className={`${styles.board} ${isAdmin ? styles.named : ""}`}
           style={vars({
@@ -139,7 +141,7 @@ export function Agenda({ role, barbers, chosen, date, now }: Props) {
           </ol>
         </section>
       ) : null}
-    </>
+    </div>
   );
 }
 

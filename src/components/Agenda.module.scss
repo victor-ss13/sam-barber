@@ -186,6 +186,19 @@
     overflow: auto;
   }
 
+  // Four columns fit in most screens, and then only the page scrolls, as with three. The limit is
+  // the min-width of .board, and depends on the space and on the font, not on the window
+  .frame {
+    container-type: inline-size;
+  }
+
+  @container (width < calc(62.5rem + 32px)) {
+    .scrollerIfNarrow {
+      max-height: calc(100dvh - var(--space-32));
+      overflow: auto;
+    }
+  }
+
   .board {
     // In rem, so that the blocks grow with the font of the browser: 192px at the default size
     --hour: 12rem;
