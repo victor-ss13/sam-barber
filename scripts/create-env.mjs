@@ -14,6 +14,8 @@ const values = {
   BETTER_AUTH_URL: "http://localhost:3000",
   ADMIN_EMAIL: "admin@sambarber.test",
   ADMIN_PASSWORD: secret(18),
+  DEMO_MODE: "on",
+  CRON_SECRET: secret(48),
 };
 
 const content = Object.entries(values)

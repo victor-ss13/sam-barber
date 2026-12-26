@@ -21,6 +21,24 @@ describe("environment variables", () => {
   });
 });
 
+describe("R105: the switch of the demo", () => {
+  test('R105: absent is off and "on" is on', () => {
+    expect(parseEnv(valid).DEMO_MODE).toBeUndefined();
+    expect(parseEnv({ ...valid, DEMO_MODE: "on" }).DEMO_MODE).toBe("on");
+  });
+
+  test.each(["off", "true", "ON", "1", ""])('R105: "%s" is a configuration error', (value) => {
+    expect(() => parseEnv({ ...valid, DEMO_MODE: value })).toThrow(/: DEMO_MODE$/);
+  });
+
+  test("CRON_SECRET is optional, and has 32 characters or more when it is there", () => {
+    expect(parseEnv(valid).CRON_SECRET).toBeUndefined();
+    expect(parseEnv({ ...valid, CRON_SECRET: "c".repeat(32) }).CRON_SECRET).toHaveLength(32);
+    const short = () => parseEnv({ ...valid, CRON_SECRET: "c".repeat(31) });
+    expect(short).toThrow(/: CRON_SECRET$/);
+  });
+});
+
 describe("the tests refuse to run", () => {
   const app = "postgresql://user:pass@localhost:5432/app";
 
