@@ -97,6 +97,10 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R78.** O motivo do cancelamento tem de 1 a 500 caracteres. Ele aparece no detalhe do agendamento, só para o admin e para o barbeiro daquela agenda.
 - **R79.** Conclusão e falta podem ser marcadas a partir do instante de início, conferido pelo relógio do sistema quando o pedido chega.
 - **R80.** Repetir a mesma ação não muda nada nem gera outro aviso, e vale o primeiro motivo. Se o estado mudou em outra tela, o sistema não aplica a ação: mostra o estado atual.
+- **R81.** A equipe agenda nos mesmos horários que o site oferece ao cliente, e com os mesmos dados obrigatórios. O barbeiro agenda só para si; o admin, para qualquer barbeiro ativo.
+- **R82.** O limite de R28 não vale para a equipe, e o que ela agenda não conta para o limite do cliente.
+- **R83.** O link de um agendamento feito pela equipe vai só na mensagem ao cliente. A equipe não o vê, porque cancelar por ele não registraria motivo nem quem cancelou.
+- **R84.** A tela "Avisos" é só do admin. Ela lista os avisos do mais novo para o mais antigo, com um filtro para ver só os que falharam. Não mostra o link, o motivo nem dado completo do cliente.
 
 ### Acesso do cliente
 
