@@ -126,7 +126,7 @@ export function TimeOffForm({ preview, create, hint, limits, labels }: TimeOffFo
         <ErrorMessage>{pending ? undefined : problem?.text}</ErrorMessage>
       </div>
 
-      {/* method="post" and fields without a name: without JavaScript nothing goes anywhere */}
+      {/* method="post": without JavaScript nothing goes into the address */}
       <form ref={form} method="post" onSubmit={submit} noValidate hidden={!!checked}>
         <fieldset className={shiftStyles.days}>
           <legend>{labels.kind}</legend>

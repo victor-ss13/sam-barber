@@ -101,9 +101,10 @@ export function TimeOffList({ items, remove, labels }: TimeOffListProps) {
                   </p>
                   <ErrorMessage>{lost && !pending ? labels.unknown : undefined}</ErrorMessage>
                   <div className={styles.actions}>
+                    {/* Both with a border: the filled button of this page is the one of the hours */}
                     <button
                       type="button"
-                      className="button"
+                      className="button button-outline"
                       aria-disabled={pending}
                       onClick={() => confirm(item.id)}
                     >
