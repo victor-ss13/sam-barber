@@ -308,6 +308,24 @@ describe("R109: the cleaning", () => {
     },
   );
 
+  // The last insert of the example fails: what was erased before has to come back
+  test("R109: a failure while the example is written keeps what there was", async () => {
+    await fill();
+    const before = await snapshot();
+    await sql(`create function refuse_time_off() returns trigger language plpgsql as
+      'begin raise exception ''refused by the test''; end'`);
+    await sql(`create trigger refuse_time_off before insert on time_off
+      for each row execute function refuse_time_off()`);
+
+    try {
+      await expect(resetDemo(db, now)).rejects.toThrow("Database failure");
+    } finally {
+      await sql("drop trigger refuse_time_off on time_off");
+      await sql("drop function refuse_time_off");
+    }
+    expect((await snapshot()) === before).toBe(true);
+  });
+
   test("R109: waits for whoever is writing, and gives up after some tries", async () => {
     await mark();
     const other = await getPool().connect();
