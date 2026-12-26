@@ -30,6 +30,12 @@ export function getEnv(): Env {
 }
 
 // Read at each call: a test turns the mode on and off
+// Read at each call, as the switch below
+export const cronSecret = () => {
+  getEnv();
+  return process.env.CRON_SECRET;
+};
+
 export const isDemoMode = () => {
   getEnv(); // refuses an invalid value, as the other variables
   return process.env.DEMO_MODE === "on";

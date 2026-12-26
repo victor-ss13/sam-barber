@@ -8,6 +8,7 @@ type LogEntry = {
   result: string;
   errorName?: string;
   errorCode?: string;
+  durationMs?: number;
 };
 
 export function log(level: LogLevel, { requestId, route, result, ...rest }: LogEntry) {
