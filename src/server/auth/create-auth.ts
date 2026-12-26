@@ -2,7 +2,8 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { describeError, log } from "../log";
-import { isBlockedBarber } from "./barber-gate";
+import { isBlockedBarber, userState } from "./barber-gate";
+import { demoEntry, demoEntryPath } from "./demo-entry";
 import { minPasswordLength, passwordHooks } from "./password-rules";
 
 type AuthConfig<TSchema extends Record<string, unknown>> = {
@@ -17,7 +18,9 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
     baseURL: config.baseURL,
     // The adapter reads the tables from the schema given to drizzle()
     database: drizzleAdapter(config.db, { provider: "pg" }),
-    advanced: { database: { generateId: "uuid" } },
+    // The check of the origin is the default, except under a test runner: stated, so that the
+    // tests prove what runs in production
+    advanced: { database: { generateId: "uuid" }, disableOriginCheck: false },
     // Nobody signs up as staff: accounts are created by db:create-admin
     // The minimum applies to new passwords. Sign-in does not check it: older ones still work
     emailAndPassword: { enabled: true, disableSignUp: true, minPasswordLength },
@@ -27,8 +30,11 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
         create: {
           // R55: a deactivated barber does not get in. The answer is the same 401 of a
           // wrong password
-          before: async (session) => {
+          before: async (session, context) => {
             if (await isBlockedBarber(config.db, session.userId)) return false;
+            // R106: a user of the demo only gets in by the demo, whatever credential it had
+            const state = await userState(config.db, session.userId);
+            if (state?.demo && context?.path !== demoEntryPath) return false;
             // R111: the session does not keep where it came from. The limit of attempts reads
             // the address from the request, so it is not affected
             return { data: { ipAddress: null, userAgent: null } };
@@ -49,6 +55,7 @@ export function createAuth<TSchema extends Record<string, unknown>>(config: Auth
     // In the database because instances do not share memory. On in development too
     rateLimit: { enabled: true, storage: "database" },
     telemetry: { enabled: false },
+    plugins: [demoEntry(config.db)],
     logger: {
       // The library's messages and arguments may carry query parameters: they are dropped
       log: (level, _message, ...args) => {

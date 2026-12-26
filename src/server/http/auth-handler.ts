@@ -8,6 +8,7 @@ const publicPaths = new Set([
   "/api/auth/sign-in/email",
   "/api/auth/sign-out",
   "/api/auth/change-password",
+  "/api/auth/sign-in/demo", // R31: answers 404 while the demo is off
 ]);
 
 // Reasons that the password screen needs to tell apart. Nothing else of the body goes out
