@@ -239,7 +239,7 @@ export const pt = {
   staff: {
     viewingAs: { admin: "Vendo como admin", barber: "Vendo como barbeiro" },
     menuLabel: "Menu",
-    menu: { agenda: "Agenda", services: "Serviços", barbers: "Barbeiros" },
+    menu: { agenda: "Agenda", services: "Serviços", barbers: "Barbeiros", notices: "Avisos" },
     signOut: "Sair",
     signOutFailed: "Não foi possível sair. Tente de novo.",
     changePassword: "Trocar senha",
@@ -336,7 +336,49 @@ export const pt = {
       shortNoticeNow:
         "Agora faltam menos de 2 horas para este horário. Nada foi marcado. Leia o aviso antes do botão, avise o cliente e confirme de novo.",
       noHours: "Seu expediente ainda não foi cadastrado. Fale com o admin.",
+      metaTitle: (title: string) => `${title}: SAM Barber`,
+      titles: {
+        1: "Novo agendamento: serviço",
+        2: "Novo agendamento: barbeiro",
+        3: "Novo agendamento: horário",
+        4: "Novo agendamento: cliente",
+      },
+      shortNotice:
+        "Este horário começa em menos de 2 horas. O cliente não poderá cancelar pelo link.",
+      noServices: {
+        admin: "Nenhum serviço ativo. Cadastre ou reative um em “Serviços”.",
+        barber: "Nenhum serviço ativo. Fale com o admin.",
+      },
+      noBarbers: "Nenhum barbeiro ativo com expediente. Cadastre o expediente em “Barbeiros”.",
+      noOwnTimes: "Você não tem horário livre para este serviço nos próximos 30 dias.",
+      otherService: "Escolher outro serviço",
+      confirmation: {
+        metaTitle: "Agendamento marcado: SAM Barber",
+        title: "Agendamento marcado",
+        linkNote: "O link vai só na mensagem do cliente.",
+        openAgenda: "Ver na agenda",
+        another: "Novo agendamento",
+      },
     },
+    newBooking: "Novo agendamento",
+  },
+  notices: {
+    metaTitle: "Avisos: SAM Barber",
+    title: "Avisos",
+    simulatedNote: "Nesta demonstração, os avisos são simulados. Nada é enviado.",
+    tabsLabel: "Filtro",
+    all: "Todos",
+    failed: "Com falha",
+    older: "Mais antigos",
+    newest: "Voltar aos mais novos",
+    empty: "Nenhum aviso ainda.",
+    emptyFailed: "Nenhum aviso com falha.",
+    noOlder: "Nenhum aviso mais antigo.",
+    kinds: { booked: "Agendamento marcado", canceled: "Agendamento cancelado" },
+    channels: { whatsapp: "WhatsApp", email: "E-mail" },
+    statuses: { simulated: "Simulado", sent: "Enviado", failed: "Falhou" },
+    appointment: (service: string, barber: string, day: string, time: string) =>
+      `${service} com ${barber}, ${lowerFirst(day)}, às ${time}`,
   },
   services: {
     metaTitle: "Serviços: SAM Barber",
