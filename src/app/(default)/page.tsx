@@ -152,8 +152,10 @@ export default async function Home() {
           <SeenOnce>
             <div className="container">
               <BarberPole variant="large" />
-              <p className={styles.wordmark}>{site.name}</p>
-              <div id="book-last">{book}</div>
+              <div className={styles.closingCopy}>
+                <p className={styles.wordmark}>{site.name}</p>
+                <div id="book-last">{book}</div>
+              </div>
             </div>
           </SeenOnce>
         </section>
