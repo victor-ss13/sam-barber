@@ -700,14 +700,16 @@ describe("R44: the account is not a user", () => {
   test("R44: an account with the e-mail of the staff gains nothing", async () => {
     const staff = await createUser("admin");
     const users = async () => (await sql('select count(*)::int as n from "user"')).rows[0].n;
+    const sessions = async () => (await sql('select count(*)::int as n from "session"')).rows[0].n;
     const before = await users();
+    const opened = await sessions();
     await sql("update \"user\" set email = 'chefe@example.com' where id = $1", [staff.id]);
     const token = await newAccount(mine);
     expect(await confirm(token, "chefe@example.com")).toEqual({ status: "confirmed" });
     expect(await users()).toBe(before);
     const entered = await enterByEmail("chefe@example.com");
     expect(entered).toMatchObject({ status: "entered" });
-    expect((await sql('select count(*)::int as n from "session"')).rows[0].n).toBe(0);
+    expect(await sessions()).toBe(opened);
   });
 });
 
