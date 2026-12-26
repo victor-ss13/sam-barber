@@ -12,11 +12,29 @@ export function placeOf({ startsAt, endsAt }: Pick<AgendaItem, "startsAt" | "end
   return { from, size: (endsAt.getTime() - startsAt.getTime()) / 60_000 };
 }
 
+export const isAllDay = ({ start, end }: { start: string; end: string }) =>
+  start === "00:00" && end === "24:00";
+
+// A time off on the scale of the day, in minutes. A whole day fills what the scale has, so that
+// it does not stretch it to 24 hours
+export function placeOfTimeOff(
+  { start, end }: { start: string; end: string },
+  scale: { firstHour: number; lastHour: number } | null,
+) {
+  const from = Math.max(minutesOf(start), (scale?.firstHour ?? 0) * 60);
+  const to = Math.min(minutesOf(end), (scale?.lastHour ?? 24) * 60);
+  return { from, size: Math.max(to - from, 0) };
+}
+
 // From the full hour before the first working hours or appointment to the full hour after the
 // last one. null when nobody works and nothing is booked
-export function agendaScale(barbers: Pick<AgendaBarber, "periods" | "appointments">[]) {
-  const spans = barbers.flatMap(({ periods, appointments }) => [
-    ...periods.map(({ start, end }) => [minutesOf(start), minutesOf(end)]),
+type Scaled = Pick<AgendaBarber, "periods" | "appointments"> & Partial<AgendaBarber>;
+export function agendaScale(barbers: Scaled[]) {
+  const spans = barbers.flatMap(({ periods, appointments, timeOff = [] }) => [
+    ...[...periods, ...timeOff.filter((off) => !isAllDay(off))].map(({ start, end }) => [
+      minutesOf(start),
+      minutesOf(end),
+    ]),
     ...appointments.map(placeOf).map(({ from, size }) => [from, from + size]),
   ]);
   if (!spans.length) return null;

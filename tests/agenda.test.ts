@@ -132,7 +132,7 @@ describe("R12: whose agenda", () => {
     await readAgenda(watched, as(a), { date: day, now });
     await findAgendaItem(watched, as(a), other, now);
     const text = inspect(answered, { depth: null });
-    expect(answered).toHaveLength(3);
+    expect(answered).toHaveLength(4); // the last one is the time off (R92)
     expect(text.includes(mine)).toBe(true);
     expect([other, b, "Beto"].filter((value) => text.includes(value))).toEqual([]);
     expect(leaks(answered)).toEqual([]);
@@ -424,10 +424,10 @@ test("the number of queries is the same with 1 and with 10 barbers", async () =>
   };
   await insert({ barberId: a });
   await sql("update barber set active = false where id = $1", [b]);
-  expect(await read()).toEqual([1, 2]);
+  expect(await read()).toEqual([1, 3]); // the third one reads the time off (R92)
   await sql("update barber set active = true where id = $1", [b]);
   for (let n = 3; n <= 10; n++) await insert({ barberId: await newBarber(`Barbeiro ${n}`) });
-  expect(await read()).toEqual([10, 2]);
+  expect(await read()).toEqual([10, 3]);
 });
 
 test("no log and no error has personal data", async () => {

@@ -148,6 +148,17 @@
   background: var(--color-surface);
 }
 
+// R92: not an appointment, so it is not a link. The dashed line says so without a color
+.timeOff {
+  margin: 0;
+  padding: var(--space-12);
+  border: var(--hairline) dashed var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
 .nowItem {
   padding-block: var(--space-8);
   border-top: var(--rule-selected) solid var(--color-text);
@@ -305,6 +316,13 @@
 
     .time {
       font-size: inherit;
+    }
+
+    // Fills its hours, below the blocks of the appointments
+    .timeOff {
+      height: 100%;
+      padding-block: var(--space-4);
+      overflow: hidden;
     }
 
     .empty {

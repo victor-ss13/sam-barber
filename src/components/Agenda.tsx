@@ -6,8 +6,10 @@ import {
   agendaHref,
   agendaScale,
   detailsHref,
+  isAllDay,
   nowOn,
   placeOf,
+  placeOfTimeOff,
 } from "@/app/(default)/equipe/agenda-view";
 import { AppointmentStatus } from "@/components/AppointmentStatus";
 import { locales, rootLocale } from "@/i18n/locales";
@@ -24,6 +26,9 @@ const scrollOf = (columns: number) =>
   columns > 4 ? styles.scroller : columns === 4 ? styles.scrollerIfNarrow : undefined;
 
 const vars = (values: Record<`--${string}`, number>) => values as CSSProperties;
+const offText = (off: AgendaBarber["timeOff"][number]) =>
+  isAllDay(off) ? text.timeOffAllDay : text.timeOffPart(off.start, off.end);
+
 // "Agora, 16:08" would cut "16:00" in half: the hour is written right below its own line
 const coveredByNow = (hour: number, now: number) => now > hour - 5 && now < hour + 12;
 const clock = (hour: number) => `${String(hour).padStart(2, "0")}:00`;
@@ -117,11 +122,22 @@ export function Agenda({ role, barbers, chosen, date, now }: Props) {
               aria-labelledby={isAdmin ? `barber-${barber.id}` : undefined}
             >
               {isAdmin ? <h3 id={`barber-${barber.id}`}>{barber.name}</h3> : null}
-              {barber.appointments.length ? (
-                <DayList barber={barber} chosen={chosen} now={now} today={today?.time} />
+              {barber.appointments.length || barber.timeOff.some((off) => !isAllDay(off)) ? (
+                <DayList
+                  barber={barber}
+                  scale={scale}
+                  chosen={chosen}
+                  now={now}
+                  today={today?.time}
+                />
               ) : (
+                // A whole day off takes the place of the message of an empty day
                 <p className={styles.empty}>
-                  {barber.periods.length ? text.empty : text.notWorking}
+                  {barber.timeOff.length
+                    ? text.timeOffAllDay
+                    : barber.periods.length
+                      ? text.empty
+                      : text.notWorking}
                 </p>
               )}
             </section>
@@ -147,16 +163,18 @@ export function Agenda({ role, barbers, chosen, date, now }: Props) {
 
 function DayList({
   barber,
+  scale,
   chosen,
   now,
   today,
 }: {
   barber: AgendaBarber;
+  scale: ReturnType<typeof agendaScale>;
   chosen?: string;
   now: Date;
   today?: string;
 }) {
-  const { appointments } = barber;
+  const { appointments, timeOff } = barber;
   // "Now" goes after the last one that already started
   const started = appointments.filter((item) => item.startsAt.getTime() <= now.getTime()).length;
   const nowItem = today ? (
@@ -165,18 +183,30 @@ function DayList({
     </li>
   ) : null;
 
+  // The time off and the appointments in the order of the clock
+  const entries = [
+    ...timeOff.map((off) => {
+      const { from, size } = placeOfTimeOff(off, scale);
+      const content = <p className={styles.timeOff}>{offText(off)}</p>;
+      return { key: off.start, from, size, content };
+    }),
+    ...appointments.map((item) => {
+      const { from, size } = placeOf(item);
+      const content = <Block item={item} chosen={chosen} oneLine={size < 30} />;
+      return { key: item.id, from, size, content };
+    }),
+  ].sort((a, b) => a.from - b.from);
+  const lastStarted = started ? appointments[started - 1].id : null;
+
   return (
     <ol>
       {started === 0 ? nowItem : null}
-      {appointments.map((item, index) => {
-        const { from, size } = placeOf(item);
-        return [
-          <li key={item.id} style={vars({ "--from": from, "--size": size })}>
-            <Block item={item} chosen={chosen} oneLine={size < 30} />
-          </li>,
-          index === started - 1 ? nowItem : null,
-        ];
-      })}
+      {entries.map(({ key, from, size, content }) => [
+        <li key={key} style={vars({ "--from": from, "--size": size })}>
+          {content}
+        </li>,
+        key === lastStarted ? nowItem : null,
+      ])}
     </ol>
   );
 }

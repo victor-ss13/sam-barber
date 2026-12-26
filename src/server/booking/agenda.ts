@@ -3,11 +3,17 @@
 // barber never leaves the database.
 import { and, asc, eq, exists, or, sql } from "drizzle-orm";
 import type { Viewer } from "../auth/viewer";
-import { appointment, barber, workingHours, type AppointmentStatus } from "../db/business-schema";
+import {
+  appointment,
+  barber,
+  timeOff,
+  workingHours,
+  type AppointmentStatus,
+} from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
 import { isId } from "../input";
 import type { Period } from "../staff/schedule";
-import { timeZone, weekdayOf } from "./calendar";
+import { timeZone, wallClock, weekdayOf } from "./calendar";
 import { maskName, maskPhone, type MaskedName, type MaskedPhone } from "./mask";
 import { byName, type Database } from "./offer";
 
@@ -27,6 +33,7 @@ export type AgendaBarber = {
   periods: Period[]; // working hours of that weekday
   appointments: AgendaItem[]; // in the order of the clock
   canceled: AgendaItem[]; // R74
+  timeOff: Period[]; // R92: the part of each time off that is in this day, up to "24:00"
 };
 export type AgendaDetails = AgendaItem & {
   barberId: string;
@@ -47,6 +54,11 @@ export const visibleTo = (viewer: Viewer) =>
 const startsOn = (date: string) => sql`(
   ${appointment.startsAt} >= (${date}::date)::timestamp at time zone ${timeZone}
   and ${appointment.startsAt} < (${date}::date + 1)::timestamp at time zone ${timeZone}
+)`;
+
+const overlapsDay = (date: string) => sql`(
+  ${timeOff.startsAt} < (${date}::date + 1)::timestamp at time zone ${timeZone}
+  and ${timeOff.endsAt} > (${date}::date)::timestamp at time zone ${timeZone}
 )`;
 
 // The hash of the link and the e-mail are not here, so they are not even read
@@ -74,7 +86,7 @@ const toItem = ({ firstName, lastName, ...row }: ItemRow, now: Date): AgendaItem
 const isCanceled = ({ status }: AgendaItem) =>
   status === "canceled_by_customer" || status === "canceled_by_shop";
 
-// "date" was already checked by agendaDay(). Two queries, whatever the number of barbers
+// "date" was already checked by agendaDay(). Three queries, whatever the number of barbers
 export async function readAgenda(
   db: Database,
   viewer: Viewer,
@@ -118,9 +130,24 @@ export async function readAgenda(
       )
       .orderBy(asc(workingHours.position));
 
+    // R92: the barber sees their own. The same filter of the appointments
+    const offs = await db
+      .select({ barberId: timeOff.barberId, startsAt: timeOff.startsAt, endsAt: timeOff.endsAt })
+      .from(timeOff)
+      .innerJoin(barber, eq(barber.id, timeOff.barberId))
+      .where(and(visibleTo(viewer), overlapsDay(date)))
+      .orderBy(asc(timeOff.startsAt));
+
     const barbers = new Map<string, AgendaBarber>();
     for (const { id, name, start, end } of hours) {
-      const found = barbers.get(id) ?? { id, name, periods: [], appointments: [], canceled: [] };
+      const found: AgendaBarber = barbers.get(id) ?? {
+        id,
+        name,
+        periods: [],
+        appointments: [],
+        canceled: [],
+        timeOff: [],
+      };
       // Postgres answers "09:00:00"
       if (start && end) found.periods.push({ start: start.slice(0, 5), end: end.slice(0, 5) });
       barbers.set(id, found);
@@ -128,6 +155,13 @@ export async function readAgenda(
     for (const { barberId, ...row } of rows) {
       const item = toItem(row, now);
       barbers.get(barberId)?.[isCanceled(item) ? "canceled" : "appointments"].push(item);
+    }
+    for (const { barberId, startsAt, endsAt } of offs) {
+      const [from, to] = [wallClock(startsAt), wallClock(endsAt)];
+      barbers.get(barberId)?.timeOff.push({
+        start: from.date < date ? "00:00" : from.time,
+        end: to.date > date ? "24:00" : to.time,
+      });
     }
     return [...barbers.values()].sort(byName);
   } catch (error) {
