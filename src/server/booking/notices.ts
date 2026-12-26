@@ -32,8 +32,13 @@ const micros = sql<string>`(extract(epoch from ${notification.createdAt}) * 1000
 
 // The WhatsApp and the e-mail of one booking have the same instant, so the id decides between them,
 // here and in the order. "after" comes from the address bar: anything malformed is the first page
+const readCursor = (after: unknown) =>
+  typeof after === "string" ? cursorFormat.exec(after) : null;
+// For the screen: a page that is not the first one says other words when it is empty
+export const isNoticeCursor = (after: unknown) => readCursor(after) !== null;
+
 function olderThan(after: unknown) {
-  const cursor = typeof after === "string" ? cursorFormat.exec(after) : null;
+  const cursor = readCursor(after);
   if (!cursor) return undefined;
   const instant = sql`timestamptz 'epoch' + ${cursor[1]}::bigint * interval '1 microsecond'`;
   return sql`(${notification.createdAt}, ${notification.id}) < (${instant}, ${cursor[2]}::uuid)`;

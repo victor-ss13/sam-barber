@@ -72,3 +72,13 @@
   padding-top: var(--space-24);
   border-top: var(--hairline) solid var(--color-line);
 }
+
+// A whole row that opens something, as in the list of notices
+.linkRow {
+  @extend .row;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-surface);
+  }
+}

@@ -10,6 +10,7 @@ const menu = [
   { key: "agenda", href: "/equipe" },
   { key: "services", href: "/equipe/servicos" },
   { key: "barbers", href: "/equipe/barbeiros" },
+  { key: "notices", href: "/equipe/avisos" },
 ] as const;
 
 type Props = {
