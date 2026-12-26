@@ -384,4 +384,9 @@
   dl .awaiting {
     padding-inline: var(--space-12);
   }
+
+  // The line breaks that the person typed. A long word breaks too, as every value of the list
+  .reason {
+    white-space: pre-wrap;
+  }
 }

@@ -9,11 +9,12 @@ import { agendaScale, nowOn, placeOf } from "@/app/(default)/equipe/agenda-view"
 import AgendaPage, { generateMetadata as agendaMetadata } from "@/app/(default)/equipe/page";
 import { hashLinkCode, newLinkCode } from "@/server/booking/link-code";
 import { getPool } from "@/server/db/client";
-import { newBarber, newService, now, phone, sql, wipe } from "./booking-helpers";
+import { newBarber, newService, now, phone, setStatus, sql, wipe } from "./booking-helpers";
 import { createUser, signIn } from "./helpers";
 
 const request = vi.hoisted(() => ({ headers: new Headers() }));
 vi.mock("next/headers", () => ({ headers: async () => request.headers }));
+vi.mock("next/cache", () => ({ refresh: () => {} }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({}),
   redirect: (path: string) => {
@@ -199,6 +200,50 @@ test("R73: the line of now goes between what started and what did not", async ()
   const list = /<ol>.*?<\/ol>/.exec(await agenda({}))![0].replace(/<[^>]*>/g, " ");
   expect(list).toMatch(/11:00.*Aguardando.*11:45.*Agendado.*Agora, 12:00.*15:00.*Agendado/);
   expect(await agenda({ dia: day })).not.toContain("Agora, ");
+});
+
+describe("the buttons of the details, by the state and the clock of the server", () => {
+  const start = new Date("2027-01-05T13:15:00Z"); // 10:15 in São Paulo
+  const before = new Date(start.getTime() - 1);
+  // The buttons, the filled ones marked, and the texts between the data and them
+  async function below(id: string) {
+    const html = (await details(id)).split("</dl>")[1];
+    const buttons = [...html.matchAll(/<(?:button|a)[^>]*class="([^"]*)"[^>]*>([^<]*)</g)].map(
+      ([, names, label]) => (names === "button" ? `[${label}]` : label),
+    );
+    const notes = [...html.matchAll(/<p>([^<]*)<\/p>/g)].map(([, note]) => note);
+    return [...notes.filter((note) => !note.includes("JavaScript")), ...buttons];
+  }
+  const later = "Você pode marcar o resultado a partir das 10:15.";
+  const cancel = "Cancelar agendamento";
+  const now3 = ["[Marcar como concluído]", "Registrar falta", cancel];
+  const ask = "Se foi engano, peça ao admin para corrigir.";
+
+  test.each([
+    ["scheduled", before, [later, cancel], [later, cancel]],
+    ["scheduled", start, now3, now3],
+    ["completed", start, ["Corrigir para falta"], [ask]],
+    ["no_show", start, ["Corrigir para concluído"], [ask]],
+    ["canceled_by_customer", start, [], []],
+    ["canceled_by_shop", start, [], []],
+  ] as const)("%s at %s", async (status, time, admin, barber) => {
+    const id = await insert(own);
+    await setStatus(status);
+    vi.setSystemTime(time);
+    as("admin");
+    expect(await below(id)).toEqual(admin);
+    as("barber");
+    expect(await below(id)).toEqual(barber);
+  });
+
+  test("another day is said with the day", async () => {
+    const id = await insert(own);
+    as("barber");
+    expect(await below(id)).toEqual([
+      "Você pode marcar o resultado a partir de terça, 5 de janeiro, às 10:15.",
+      cancel,
+    ]);
+  });
 });
 
 describe("the time scale", () => {

@@ -43,5 +43,9 @@ export function agendaHref(date: string | null, barberId?: string) {
   if (barberId) query.set("barbeiro", barberId);
   return query.size ? `/equipe?${query}` : "/equipe";
 }
+const withBarber = (path: string, barberId?: string) =>
+  barberId ? `${path}?barbeiro=${barberId}` : path;
 export const detailsHref = (id: string, barberId?: string) =>
-  `/equipe/agenda/${id}${barberId ? `?barbeiro=${barberId}` : ""}`;
+  withBarber(`/equipe/agenda/${id}`, barberId);
+export const cancelHref = (id: string, barberId?: string) =>
+  withBarber(`/equipe/agenda/${id}/cancelar`, barberId);

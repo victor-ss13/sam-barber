@@ -2,6 +2,7 @@
 
 // Public POST endpoints. Who acts comes from the session, never from the arguments, and
 // src/server/booking/change-status.ts treats the id, the reason and the result as untrusted.
+import { refresh } from "next/cache";
 import { requireViewer } from "@/app/_auth/require-viewer";
 import { locales, rootLocale } from "@/i18n/locales";
 import { wallClock, weekdayOf } from "@/server/booking/calendar";
@@ -23,10 +24,13 @@ export type CancelAnswer =
   | { status: "invalid"; error: ReasonError }
   | { status: "done"; messages: { channel: "whatsapp" | "email"; text: string }[] };
 
+// The answers say what happened, never the state: refresh() makes the page read the appointment
+// again, in the same response, and forget the pages kept for the "back" button
 export async function completeAction(id: string): Promise<ActionAnswer> {
   const now = new Date(); // R79: before the checks, which also take time
   const viewer = await requireViewer(route);
   const { status } = await completeAppointment(getDb(), viewer, id, now);
+  refresh();
   return { status };
 }
 
@@ -34,6 +38,7 @@ export async function noShowAction(id: string): Promise<ActionAnswer> {
   const now = new Date();
   const viewer = await requireViewer(route);
   const { status } = await recordNoShow(getDb(), viewer, id, now);
+  refresh();
   return { status };
 }
 
@@ -44,6 +49,7 @@ export async function correctAction(
 ): Promise<ActionAnswer> {
   const viewer = await requireViewer(route, adminOnly); // R35
   const { status } = await correctResult(getDb(), viewer, id, to);
+  refresh();
   // The role was checked above, and once more there
   return { status: status === "not_allowed" ? "not_found" : status };
 }
@@ -51,6 +57,9 @@ export async function correctAction(
 export async function cancelAction(id: string, reason: string): Promise<CancelAnswer> {
   const viewer = await requireViewer(route);
   const result = await cancelByShop(getDb(), viewer, id, reason);
+  // An invalid reason changed nothing: the form stays as it is, with the text
+  if (result.status === "invalid") return result;
+  refresh(); // the page of the form sees that it is not scheduled anymore, and goes to the details
   if (result.status !== "done") return result;
 
   // R32: the message that the customer would get

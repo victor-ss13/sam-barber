@@ -126,6 +126,28 @@ async function change<Extra = never>(
 const channelsOf = ({ hasEmail }: Locked): CancelNotice["channels"] =>
   hasEmail ? ["whatsapp", "email"] : ["whatsapp"]; // R14
 
+const hasStarted = (startsAt: Date, now: Date) => now.getTime() >= startsAt.getTime(); // R79
+
+// What the screen offers to each person. It is not the protection: every operation below checks
+// again, with the row locked
+export type StaffOptions =
+  | "result_later" // only cancel, until the start
+  | "result_now" // complete, no-show or cancel
+  | "correct" // R35
+  | "ask_admin"
+  | "none";
+export function staffOptions(
+  role: Viewer["role"],
+  { status, startsAt }: { status: AppointmentStatus; startsAt: Date },
+  now: Date,
+): StaffOptions {
+  if (status === "scheduled") return hasStarted(startsAt, now) ? "result_now" : "result_later";
+  if (status === "completed" || status === "no_show") {
+    return role === "admin" ? "correct" : "ask_admin";
+  }
+  return "none";
+}
+
 // R9, R10, R16, R17 and R77: no deadline, so it does not look at the clock
 export async function cancelByShop(
   db: Database,
@@ -177,8 +199,7 @@ async function setResult(
     // Not from the other result: that is a correction, only for the admin (R35)
     from: ["scheduled"],
     to,
-    refuse: ({ startsAt }) =>
-      now.getTime() < startsAt.getTime() ? { status: "too_early" as const } : null,
+    refuse: ({ startsAt }) => (hasStarted(startsAt, now) ? null : { status: "too_early" as const }),
   });
   return result.status === "done" ? { status: "done" } : result;
 }

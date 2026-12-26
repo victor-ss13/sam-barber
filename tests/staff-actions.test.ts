@@ -27,8 +27,11 @@ import {
 import { createUser, signIn } from "./helpers";
 
 const incoming = vi.hoisted(() => ({ headers: new Headers() }));
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/cache", () => ({ refresh }));
 vi.mock("next/headers", () => ({ headers: async () => incoming.headers }));
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({}),
   redirect: (path: string) => {
     throw new Error(`redirect ${path}`);
   },
@@ -234,4 +237,21 @@ test("R13, R18 and R32: the simulated message, without the reason and without th
   const seen = JSON.stringify(answer) + page;
   const personal = [reason, "Segundonome", "Zyxsobrenome", "8642", "zyxcorreio", code];
   expect(personal.filter((part) => seen.includes(part))).toEqual([]);
+});
+
+test("the page is read again after every answer, except an invalid reason", async () => {
+  await signedIn("admin");
+  const { id } = await booked(await newBarber());
+  const reads = async (send: () => Promise<{ status: string }>) => {
+    refresh.mockClear();
+    return [(await send()).status, refresh.mock.calls.length];
+  };
+  expect(await reads(() => cancelAction(id, " "))).toEqual(["invalid", 0]);
+  expect(await reads(() => completeAction(id))).toEqual(["too_early", 1]);
+  expect(await reads(() => correctAction(id, "no_show"))).toEqual(["state_changed", 1]);
+  expect(await reads(() => noShowAction(randomUUID()))).toEqual(["not_found", 1]);
+  expect(await reads(() => cancelAction(randomUUID(), reason))).toEqual(["not_found", 1]);
+  expect(await reads(() => cancelAction(id, reason))).toEqual(["done", 1]);
+  expect(await reads(() => cancelAction(id, reason))).toEqual(["done", 1]);
+  expect(await reads(() => completeAction(id))).toEqual(["state_changed", 1]);
 });

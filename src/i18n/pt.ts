@@ -281,6 +281,24 @@ export const pt = {
       barber: "Barbeiro",
       status: "Estado",
       notFoundText: "Ele não existe ou não está na sua agenda.",
+      reason: "Motivo do cancelamento",
+      // The day only when it is not today
+      resultFrom: (time: string, day: string | null) =>
+        `Você pode marcar o resultado a partir ${day ? `de ${lowerFirst(day)}, às` : "das"} ${time}.`,
+      askAdmin: "Se foi engano, peça ao admin para corrigir.",
+      complete: "Marcar como concluído",
+      noShow: "Registrar falta",
+      cancel: "Cancelar agendamento",
+      correctTo: { completed: "Corrigir para concluído", no_show: "Corrigir para falta" },
+      completed: "Marcado como concluído.",
+      noShowRecorded: "Falta registrada.",
+      corrected: "Resultado corrigido.",
+      changed: "Este agendamento mudou em outra tela. Veja o estado atual.",
+      tooEarly: "Ainda não é hora de marcar o resultado. Nada mudou.",
+      pending: "Gravando…",
+      unknown:
+        "A resposta não chegou, e não sabemos se o resultado foi gravado. Confira a internet e tente de novo: repetir o pedido não causa problema.",
+      noScript: "Para mudar o agendamento, ative o JavaScript no navegador.",
     },
   },
   services: {
