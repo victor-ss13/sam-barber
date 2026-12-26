@@ -451,11 +451,21 @@ describe("races: no overlap and no deadlock", () => {
     const outcomes = new Set<string>();
     await rounds(30, async (race, round) => {
       await setBarberActive(db, ana.barberId, true, now);
-      await inTurns<{ status: string }>(round, [
-        () => bookByStaff(race, admin, ask(), now),
-        () => bookByStaff(race, ana, ask({ time: "14:00" }), now),
-        () => setBarberActive(race, ana.barberId, false, now),
-      ]);
+      // In the even rounds the bookings leave first. In the odd ones the deactivation leaves a
+      // little before them: at the same instant it wins about one round in four, and a whole run
+      // could pass without it winning
+      const headStart = () => new Promise((done) => setTimeout(done, 10));
+      const staff = (viewer: Viewer, input: Parameters<typeof bookByStaff>[2]) => () =>
+        round % 2
+          ? headStart().then(() => bookByStaff(race, viewer, input, now))
+          : bookByStaff(race, viewer, input, now);
+      await Promise.all(
+        [
+          staff(admin, ask()),
+          staff(ana, ask({ time: "14:00" })),
+          () => setBarberActive(race, ana.barberId, false, now),
+        ].map((task) => task()),
+      );
       const { rows } = await sql("select active from barber where id = $1", [ana.barberId]);
       expect(rows[0].active || (await counts()).appointments === 0).toBe(true);
       outcomes.add(String(rows[0].active));
