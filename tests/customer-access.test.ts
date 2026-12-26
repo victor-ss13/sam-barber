@@ -19,6 +19,9 @@ import { getPool } from "@/server/db/client";
 import { db, newBarber, newService, now, racePool, request, sql, wipe } from "./booking-helpers";
 import { createUser } from "./helpers";
 
+// R105: codes are only asked for with the demo on
+process.env.DEMO_MODE = "on";
+
 const secret = "test-only-secret-with-more-than-32-characters";
 const mine = "11900001111";
 const theirs = "11900002222";

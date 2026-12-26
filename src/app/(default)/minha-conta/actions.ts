@@ -4,6 +4,7 @@
 // input is checked again by src/server/customer/
 import { redirect, RedirectType } from "next/navigation";
 import { accessEnded, forgetAccessToken, readAccessToken } from "@/app/_auth/customer-access";
+import { readVisit } from "@/app/_auth/visit";
 import { locales, rootLocale } from "@/i18n/locales";
 import { deleteAccount, updateName } from "@/server/customer/account";
 import { secondsBetweenCodes } from "@/server/customer/codes";
@@ -40,13 +41,20 @@ export async function updateNameAction(input: {
 }
 
 export type EmailCodeAnswer =
-  | { status: "invalid" | "too_many"; error: string }
+  | { status: "invalid" | "too_many" | "unavailable"; error: string }
   | { status: "wait"; error: string; seconds: number }
   | { status: "sent"; message: string; seconds: number };
 
 export async function requestEmailChangeAction(email: unknown): Promise<EmailCodeAnswer> {
   const token = await readAccessToken();
-  const result = await requestEmailChange(getDb(), secret(), token, email, new Date());
+  const result = await requestEmailChange(
+    getDb(),
+    secret(),
+    token,
+    email,
+    new Date(),
+    await readVisit(),
+  );
   if (result.status === "no_access") accessEnded();
   if (result.status === "invalid") {
     return { status: "invalid", error: entry.emailErrors[result.error] };
@@ -65,7 +73,7 @@ export async function confirmEmailAction(email: unknown, code: unknown) {
 }
 
 export type PhoneCodeAnswer =
-  | { status: "invalid" | "too_many" | "refused"; error: string }
+  | { status: "invalid" | "too_many" | "refused" | "unavailable"; error: string }
   | { status: "wait"; error: string; seconds: number }
   | { status: "sent"; newMessage: string; proofMessage: string; seconds: number };
 
@@ -75,7 +83,14 @@ export async function requestPhoneChangeAction(
 ): Promise<PhoneCodeAnswer> {
   const token = await readAccessToken();
   const input = { phone, proof };
-  const result = await requestPhoneChange(getDb(), secret(), token, input, new Date());
+  const result = await requestPhoneChange(
+    getDb(),
+    secret(),
+    token,
+    input,
+    new Date(),
+    await readVisit(),
+  );
   switch (result.status) {
     case "no_access":
       accessEnded();

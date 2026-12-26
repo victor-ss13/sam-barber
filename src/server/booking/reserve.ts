@@ -11,6 +11,7 @@ import {
   service,
 } from "../db/business-schema";
 import { databaseRefusal, withoutDetails } from "../db/errors";
+import { countVisit, type Visit } from "../demo/limit";
 import { isId } from "../input";
 import { readById, type PublicAppointment } from "./appointment";
 import { isDate, isShortNotice, isSlotTime, weekdayOf } from "./calendar";
@@ -44,6 +45,7 @@ export type ReservationRefusal =
   | { status: "barber_unavailable" }
   | { status: "time_unavailable" } // out of the working hours, of the period or already started
   | { status: "time_taken" }
+  | { status: "visitor_limit" } // R108
   | { status: "service_changed"; service: OfferedService }
   | { status: "short_notice" };
 // The one who was connected when the form was shown is not anymore (R100)
@@ -58,6 +60,8 @@ type Way<Extra> = {
   creator: { actor: "customer" } | { actor: Viewer["role"]; userId: string };
   // R64: the answer of a submission that was already made, or null. The barber is locked
   findRepeated: (tx: Reader, asked: Asked) => Promise<Booked | Extra | null>;
+  // R108: given when this booking counts for the visitor of the demo
+  visit?: { from: Visit; kind: "booking" | "staff_booking" };
   // The last check before writing, with the phone locked
   refuse?: (tx: Reader, customer: Customer) => Promise<Extra | null>;
   // Another booking took this same hash at the same instant
@@ -68,7 +72,7 @@ export async function reserve<Extra = never>(
   db: Database,
   { serviceId, barberId, date, time, seen, ...input }: Reservation,
   now: Date,
-  { cancelTokenHash, creator, findRepeated, refuse, hashTaken }: Way<Extra>,
+  { cancelTokenHash, creator, findRepeated, visit, refuse, hashTaken }: Way<Extra>,
 ): Promise<Booked | ReservationRefusal | Extra> {
   // The checks that need no database come before any lock
   if (!isId(serviceId)) return { status: "service_unavailable" };
@@ -144,6 +148,10 @@ export async function reserve<Extra = never>(
         .from(customerAccount)
         .where(eq(customerAccount.phone, customer.phone))
         .for("share");
+      // Last, after everything that may refuse: what is not booked does not count
+      if (visit && !(await countVisit(tx, visit.from, visit.kind, now))) {
+        return { status: "visitor_limit" };
+      }
 
       // All or nothing: a failure in any insert undoes the ones before it
       const [{ id }] = await tx

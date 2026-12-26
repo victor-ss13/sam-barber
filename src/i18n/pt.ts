@@ -106,6 +106,9 @@ export const pt = {
       wait: (n: number) =>
         `Aguarde ${n} ${n === 1 ? "segundo" : "segundos"} para pedir outro código.`,
       tooMany: "Você pediu códigos demais. Tente de novo mais tarde.",
+      visitorLimit:
+        "Você chegou ao limite de códigos de hoje nesta demonstração. Amanhã ele recomeça.",
+      unavailable: "A entrada por código não está disponível no momento.",
       ended: "Seu acesso terminou. Peça outro código.",
       unknown: "A resposta não chegou. Confira a internet e tente de novo.",
       noScript: "Para ver seus horários, ative o JavaScript no navegador.",
@@ -317,6 +320,8 @@ export const pt = {
         not_example: "Use um e-mail de exemplo, terminado em @example.com, ou deixe em branco.",
       },
     },
+    visitorLimit:
+      "Você chegou ao limite de agendamentos de hoje nesta demonstração. Amanhã ele recomeça.",
     tooMany: (phone: string) =>
       `Este celular já tem 2 agendamentos futuros, o limite para cada número. Nesta demonstração, você pode usar outro celular de exemplo, como ${phone}.`,
     lost: {

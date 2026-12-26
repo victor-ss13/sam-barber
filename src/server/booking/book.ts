@@ -1,6 +1,7 @@
 // The booking by the customer (R28, R64, R65, R82, R100). The rest of it is in reserve.ts.
 import { and, count, eq, exists, gt, isNull, sql } from "drizzle-orm";
 import { findAccess } from "../customer/access";
+import type { Visit } from "../demo/limit";
 import { appointment, appointmentEvent } from "../db/business-schema";
 import { readByHash } from "./appointment";
 import type { Customer } from "./customer";
@@ -31,7 +32,12 @@ export type BookingResult = Booked | ReservationRefusal | TooMany | NewCode | Di
 
 const anotherCode = (): NewCode => ({ status: "new_code", code: newLinkCode() });
 
-export async function book(db: Database, input: BookingInput, now: Date): Promise<BookingResult> {
+export async function book(
+  db: Database,
+  input: BookingInput,
+  now: Date,
+  visit?: Visit,
+): Promise<BookingResult> {
   if (!isLinkCode(input.code)) return anotherCode();
   const cancelTokenHash = hashLinkCode(input.code);
   const token = input.accessToken;
@@ -46,6 +52,7 @@ export async function book(db: Database, input: BookingInput, now: Date): Promis
   return reserve<TooMany | NewCode | Disconnected>(db, asked, now, {
     cancelTokenHash,
     creator: { actor: "customer" },
+    visit: visit && { from: visit, kind: "booking" },
     findRepeated: (tx, repeated) => findRepeated(tx, cancelTokenHash, repeated),
     refuse: async (tx, customer) => {
       if (account) {

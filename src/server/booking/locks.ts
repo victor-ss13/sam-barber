@@ -5,6 +5,7 @@
 //   3. phones, ascending   (booking, account)
 //   4. account row         (booking, account)
 //   5. appointment rows, by ascending id
+//   6. the row of the visitor of the demo (demo/limit.ts): always the last one
 // The locks of the codes (src/server/customer/codes.ts) come before all of these.
 import { sql } from "drizzle-orm";
 import type { Reader } from "./offer";

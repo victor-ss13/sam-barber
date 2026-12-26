@@ -98,4 +98,5 @@ export async function wipe() {
   await sql("delete from working_hours");
   await sql("delete from barber");
   await sql("delete from service");
+  await sql("delete from visitor_usage");
 }

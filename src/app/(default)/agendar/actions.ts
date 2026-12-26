@@ -3,6 +3,7 @@
 // A public POST endpoint. It only translates between the screen and src/server/booking/, where
 // everything is checked again (R62).
 import { readAccessToken } from "@/app/_auth/customer-access";
+import { readVisit } from "@/app/_auth/visit";
 import { locales, rootLocale } from "@/i18n/locales";
 import { book } from "@/server/booking/book";
 import { formatPhone, randomExamplePhone } from "@/server/booking/customer";
@@ -20,7 +21,8 @@ export async function bookAction(formData: FormData): Promise<BookingAnswer> {
   // The form of who is connected has no phone: it is the one of the account (R100)
   const connected = formData.get("conectado") === "1";
   const accessToken = await readAccessToken();
-  const result = await book(getDb(), { ...input, accessToken, connected }, now);
+  const visit = await readVisit();
+  const result = await book(getDb(), { ...input, accessToken, connected }, now, visit);
 
   switch (result.status) {
     case "booked":

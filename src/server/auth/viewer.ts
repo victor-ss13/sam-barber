@@ -3,8 +3,10 @@ import { userState } from "./barber-gate";
 
 // Who is looking at the agenda, or changing it. Reads and changes of appointments ask for this and
 // filter by it (R12, R15). The user is for the record of who did it
-export type Viewer =
-  { role: "admin"; userId: string } | { role: "barber"; userId: string; barberId: string };
+// demo: the visitor of the public demo (R106), only known for the signed-in request
+export type Viewer = { userId: string; demo?: true } & (
+  { role: "admin" } | { role: "barber"; barberId: string }
+);
 
 // The only way to make a Viewer: from the id of the signed-in user, never from the request. The
 // role and the barber come from the database, so nothing typed in the address can change them.

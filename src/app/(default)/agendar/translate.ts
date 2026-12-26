@@ -63,6 +63,8 @@ export function refusalAnswer(result: ReservationRefusal, words: Words): Booking
       return { status: "choose_again", step: 3, message: words.lost.time };
     case "time_taken":
       return { status: "choose_again", step: 3, message: words.lost.timeTaken };
+    case "visitor_limit": // R108: the form stays, with what was typed
+      return { status: "confirm_again", message: text.visitorLimit };
     case "service_changed": {
       const { priceCents, durationMinutes } = result.service;
       const price = formatShortPrice(priceCents);

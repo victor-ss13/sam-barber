@@ -22,6 +22,9 @@ import { getPool } from "@/server/db/client";
 import { addDays, wallClock } from "@/server/booking/calendar";
 import { db, newBarber, newService, request, sql, wipe } from "./booking-helpers";
 
+// R105: codes are only asked for with the demo on
+process.env.DEMO_MODE = "on";
+
 const incoming = vi.hoisted(() => ({ cookies: new Map<string, string>() }));
 vi.mock("next/headers", () => ({
   headers: async () => new Headers(),

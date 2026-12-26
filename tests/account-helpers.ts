@@ -12,6 +12,9 @@ import {
 } from "@/server/customer/codes";
 import { db, now, request, sql } from "./booking-helpers";
 
+// R105: codes are only asked for with the demo on. It holds for the file that imports this
+process.env.DEMO_MODE = "on";
+
 export const secret = "test-only-secret-with-more-than-32-characters";
 export const after = (seconds: number, from = now) => new Date(from.getTime() + seconds * 1000);
 export const day = 24 * 60 * 60;

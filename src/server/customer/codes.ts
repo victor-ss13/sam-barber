@@ -7,6 +7,8 @@ import { lockPhones } from "../booking/locks";
 import type { Database, Reader, Writer } from "../booking/offer";
 import { customerAccess, customerAccount, verificationCode } from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
+import { countVisit, type Visit } from "../demo/limit";
+import { isDemoMode } from "../env";
 import { startAccess, type NewAccess } from "./access";
 
 export const codeMinutes = 5; // R38
@@ -22,7 +24,12 @@ export type Subject = {
   accountId?: string;
 };
 
-export type LimitResult = { status: "wait"; seconds: number } | { status: "too_many" };
+// unavailable: R105, there is no sending of codes outside the demo. visitor_limit: R108
+export type LimitResult =
+  | { status: "wait"; seconds: number }
+  | { status: "too_many" }
+  | { status: "visitor_limit" }
+  | { status: "unavailable" };
 
 // A key of its own, so that this use of the secret says nothing about the others
 const keyOf = (secret: string) => createHmac("sha256", secret).update("customer-code").digest();
@@ -86,7 +93,10 @@ export async function sendCodes(
   secret: string,
   subjects: Subject[],
   now: Date,
+  visit?: Visit,
 ): Promise<LimitResult | { status: "sent"; codes: string[] }> {
+  // R105: before anything is written
+  if (!isDemoMode()) return { status: "unavailable" };
   try {
     await clean(db, now);
     return await db.transaction(async (tx) => {
@@ -102,6 +112,10 @@ export async function sendCodes(
       if (limits.length) {
         const waits = limits.map((limit) => (limit.status === "wait" ? limit.seconds : 0));
         return { status: "wait" as const, seconds: Math.max(...waits) };
+      }
+      // R108: one request, whatever the number of codes. Last lock, and only if R38 let it through
+      if (visit && !(await countVisit(tx, visit, "code", now))) {
+        return { status: "visitor_limit" as const };
       }
 
       const codes: string[] = [];
@@ -180,10 +194,11 @@ export async function requestCode(
   secret: string,
   input: unknown,
   now: Date,
+  visit?: Visit,
 ): Promise<RequestResult> {
   const { phone, error } = parsePhone(input);
   if (error) return { status: "invalid", error }; // R66: before anything is written
-  const result = await sendCodes(db, secret, [{ purpose: "enter", contact: phone }], now);
+  const result = await sendCodes(db, secret, [{ purpose: "enter", contact: phone }], now, visit);
   return result.status === "sent" ? { status: "sent", phone, code: result.codes[0] } : result;
 }
 
@@ -192,10 +207,11 @@ export async function requestEmailCode(
   secret: string,
   input: unknown,
   now: Date,
+  visit?: Visit,
 ): Promise<EmailRequestResult> {
   const { email, error } = parseEmail(input);
   if (error) return { status: "invalid", error }; // R67
-  const result = await sendCodes(db, secret, [{ purpose: "enter", contact: email }], now);
+  const result = await sendCodes(db, secret, [{ purpose: "enter", contact: email }], now, visit);
   return result.status === "sent" ? { status: "sent", email, code: result.codes[0] } : result;
 }
 

@@ -1,5 +1,6 @@
 // The changes of an account that need a code: the e-mail (R102) and the phone (R48, R101).
 import { and, asc, eq, gt, inArray, isNotNull, isNull, ne, or, sql } from "drizzle-orm";
+import type { Visit } from "../demo/limit";
 import { parseEmail, parsePhone } from "../booking/customer";
 import { isLinkCode } from "../booking/link-code";
 import { lockPhones } from "../booking/locks";
@@ -27,13 +28,14 @@ export async function requestEmailChange(
   token: unknown,
   input: unknown,
   now: Date,
+  visit?: Visit,
 ): Promise<NoAccess | Invalid | LimitResult | { status: "sent"; email: string; code: string }> {
   const account = await findAccount(db, token, now);
   if (!account) return { status: "no_access" };
   const { email, error } = parseEmail(input);
   if (error) return { status: "invalid", error };
   const subject: Subject = { purpose: "confirm_email", contact: email, accountId: account.id };
-  const result = await sendCodes(db, secret, [subject], now);
+  const result = await sendCodes(db, secret, [subject], now, visit);
   return result.status === "sent" ? { status: "sent", email, code: result.codes[0] } : result;
 }
 
@@ -109,6 +111,7 @@ export async function requestPhoneChange(
   token: unknown,
   input: { phone: unknown; proof: unknown },
   now: Date,
+  visit?: Visit,
 ): Promise<
   | NoAccess
   | Invalid
@@ -124,7 +127,7 @@ export async function requestPhoneChange(
   const contact = proofContact(account, input.proof);
   if (!contact) return { status: "no_email" };
   const subjects = phoneSubjects(account.id, phone, contact);
-  const result = await sendCodes(db, secret, subjects, now);
+  const result = await sendCodes(db, secret, subjects, now, visit);
   if (result.status !== "sent") return result;
   const [newCode, proofCode] = result.codes;
   return { status: "sent", phone, contact, newCode, proofCode };

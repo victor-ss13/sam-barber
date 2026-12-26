@@ -1,6 +1,7 @@
 // The booking by the staff (R9, R15, R64, R81 to R83). The rest of it is in reserve.ts.
 import { and, eq, exists, isNull, sql } from "drizzle-orm";
 import type { Viewer } from "../auth/viewer";
+import type { Visit } from "../demo/limit";
 import { appointment, appointmentEvent } from "../db/business-schema";
 import { readById } from "./appointment";
 import { hashLinkCode, newLinkCode } from "./link-code";
@@ -38,12 +39,16 @@ export function bookByStaff(
   viewer: Viewer,
   input: Reservation,
   now: Date,
+  visit?: Visit,
 ): Promise<StaffBookingResult> {
+  // R108: the real admin has no limit
+  const counted = viewer.role !== "admin" || viewer.demo;
   return reserve<never>(db, { ...input, barberId: barberFor(viewer, input.barberId) }, now, {
     // R83: the code ends here, and only its hash goes on. When there is a real message to send
     // (R32), it has to be put together in this file, never in the action or in the screen
     cancelTokenHash: hashLinkCode(newLinkCode()),
     creator: { actor: viewer.role, userId: viewer.userId },
+    visit: visit && counted ? { from: visit, kind: "staff_booking" } : undefined,
     findRepeated: (tx, asked) => findRepeated(tx, viewer, asked),
     // R82: no limit, so there is no other check
   });

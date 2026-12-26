@@ -14,6 +14,9 @@ import { getPool } from "@/server/db/client";
 import { db, newBarber, newService, now, request, sql, wipe } from "./booking-helpers";
 import { createUser, signIn } from "./helpers";
 
+// R105: codes are only asked for with the demo on
+process.env.DEMO_MODE = "on";
+
 const incoming = vi.hoisted(() => ({
   headers: new Headers(),
   cookies: new Map<string, string>(),

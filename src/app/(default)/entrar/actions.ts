@@ -3,6 +3,7 @@
 // Public POST endpoints. The contact and the code are untrusted: src/server/customer/ checks them
 import { redirect, RedirectType } from "next/navigation";
 import { saveAccessToken } from "@/app/_auth/customer-access";
+import { readVisit } from "@/app/_auth/visit";
 import type { Channel } from "@/components/EntryForm";
 import { locales, rootLocale } from "@/i18n/locales";
 import {
@@ -26,7 +27,7 @@ export async function requestCodeAction(channel: Channel, contact: unknown): Pro
   const now = new Date();
   const secret = getEnv().BETTER_AUTH_SECRET;
   const request = byEmail(channel) ? requestEmailCode : requestCode;
-  const result = await request(getDb(), secret, contact, now);
+  const result = await request(getDb(), secret, contact, now, await readVisit());
   if (result.status === "invalid") {
     const errors = byEmail(channel) ? text.emailErrors : text.phoneErrors;
     return { status: "invalid", error: errors[result.error] };
