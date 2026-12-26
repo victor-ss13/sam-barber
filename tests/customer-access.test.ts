@@ -191,8 +191,8 @@ describe("R39 and R66: what the request says", () => {
 describe("R95: the access", () => {
   test("R95: valid at 29:59, over at 30:00, and using it does not renew it", async () => {
     const token = await enter();
-    expect(await findAccess(db, token, after(1000))).toEqual({ phone: mine });
-    expect(await findAccess(db, token, after(1799))).toEqual({ phone: mine });
+    expect(await findAccess(db, token, after(1000))).toEqual({ kind: "phone", phone: mine });
+    expect(await findAccess(db, token, after(1799))).toEqual({ kind: "phone", phone: mine });
     expect(await findAccess(db, token, after(1800))).toBeNull();
     expect(await listCustomerAppointments(db, token, after(1800))).toEqual({
       status: "no_access",
@@ -204,7 +204,7 @@ describe("R95: the access", () => {
     const other = await enter(theirs);
     await endAccess(db, token);
     expect(await findAccess(db, token, now)).toBeNull();
-    expect(await findAccess(db, other, now)).toEqual({ phone: theirs });
+    expect(await findAccess(db, other, now)).toEqual({ kind: "phone", phone: theirs });
     for (const value of [undefined, "", "x", newLinkCode()]) {
       expect(await findAccess(db, value, now)).toBeNull();
     }

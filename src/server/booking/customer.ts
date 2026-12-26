@@ -53,13 +53,19 @@ export function parsePhone(input: unknown) {
   return { phone, error: phoneError(phone) };
 }
 
+// Where the e-mail is the only contact, as in the entrance by e-mail (R47, R67)
+export function parseEmail(input: unknown) {
+  const email = asText(input).trim().toLowerCase();
+  return { email, error: email ? emailError(email) : ("required" as const) };
+}
+
 export function parseCustomer(
   input: CustomerInput,
 ): { ok: true; customer: Customer } | { ok: false; errors: CustomerErrors } {
   const firstName = nameSchema.safeParse(input.firstName);
   const lastName = nameSchema.safeParse(input.lastName);
   const { phone, error: wrongPhone } = parsePhone(input.phone);
-  const email = asText(input.email).trim().toLowerCase();
+  const { email } = parseEmail(input.email);
 
   const errors: CustomerErrors = {
     // The message of each issue is the error code

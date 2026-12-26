@@ -12,6 +12,7 @@ import { freeTimes } from "./free-times";
 export type Database = ReturnType<typeof getDb>;
 // What a query needs, so that it runs both on its own and inside a transaction
 export type Reader = Pick<Database, "select" | "execute">;
+export type Writer = Reader & Pick<Database, "insert" | "update" | "delete">;
 
 export type OfferedService = {
   id: string;
