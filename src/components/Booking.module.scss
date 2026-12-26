@@ -12,6 +12,9 @@
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-12);
   font-family: var(--font-barlow-condensed), system-ui, sans-serif;
   font-size: var(--text-brand);
   font-weight: 600;

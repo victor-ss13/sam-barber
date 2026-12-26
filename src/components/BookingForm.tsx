@@ -8,6 +8,7 @@ import type {
   CustomerField,
   StaffBookingAnswer,
 } from "@/app/(default)/agendar/form-state";
+import { BarberPole } from "@/components/BarberPole";
 import { BookingConfirmation } from "@/components/BookingConfirmation";
 import { useBookingMemory, type Draft } from "@/components/BookingMemory";
 import { BookingProgress } from "@/components/BookingProgress";
@@ -209,6 +210,7 @@ export function BookingForm({
           <p>{labels.noScript}</p>
         </noscript>
         <button type="submit" className={`button ${styles.confirm}`} aria-disabled={pending}>
+          {pending ? <BarberPole variant="button" /> : null}
           {pending ? labels.pending : labels.submit}
         </button>
         <p role="status" className="sr-only">

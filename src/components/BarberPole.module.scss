@@ -1,0 +1,70 @@
+@use "../styles/mixins" as *;
+
+.pole {
+  flex: none;
+  width: auto;
+}
+
+.header {
+  height: 44px;
+}
+
+.large {
+  height: 260px;
+
+  @include from(lg) {
+    height: 360px;
+  }
+}
+
+.button {
+  height: var(--space-24);
+}
+
+.cap {
+  fill: var(--color-text);
+}
+
+.white {
+  fill: var(--color-pole-white);
+}
+
+.red {
+  fill: var(--color-pole-red);
+}
+
+.blue {
+  fill: var(--color-pole-blue);
+}
+
+.first,
+.again {
+  // --turn is a whole number of periods: it ends where it started
+  --turn: 0;
+}
+
+// Still unless the person accepts motion. Only the header turns on load: the closing one waits to
+// be seen (data-seen) and the one of the button lasts as long as the wait
+@include motion-ok {
+  .header .first {
+    animation: turn 3s cubic-bezier(0.3, 0.3, 0.6, 1);
+  }
+
+  :global(body:has([data-book]:hover)) .header .again {
+    animation: turn 4s linear;
+  }
+
+  :global([data-seen]) .large .first {
+    animation: turn 4s cubic-bezier(0.3, 0.3, 0.6, 1);
+  }
+
+  .button .first {
+    animation: turn 1s linear infinite;
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: translateY(var(--turn));
+  }
+}
