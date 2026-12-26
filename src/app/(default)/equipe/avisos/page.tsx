@@ -9,7 +9,8 @@ import { StaffHeader } from "@/components/StaffHeader";
 import headerStyles from "@/components/StaffHeader.module.scss";
 import { locales, rootLocale } from "@/i18n/locales";
 import { wallClock, weekdayOf } from "@/server/booking/calendar";
-import { isNoticeCursor, listNotices, type Notice } from "@/server/booking/notices";
+import { isCursor } from "@/server/booking/cursor";
+import { listNotices, type Notice } from "@/server/booking/notices";
 import { getDb } from "@/server/db/client";
 import styles from "@/styles/register.module.scss";
 import { detailsHref } from "../agenda-view";
@@ -38,7 +39,7 @@ export default async function NoticesPage({ searchParams }: Props) {
   const result = await listNotices(getDb(), viewer, { failedOnly, after: antes });
   // The role was checked above, and once more there
   if (result.status !== "found") forbidden();
-  const first = !isNoticeCursor(antes);
+  const first = !isCursor(antes);
   const empty = !first ? text.noOlder : failedOnly ? text.emptyFailed : text.empty;
 
   // The links do not prefetch: each one would read a list that may never be opened

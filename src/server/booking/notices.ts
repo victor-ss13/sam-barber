@@ -1,8 +1,9 @@
 // The notices sent to the customers, for the admin (R30, R32, R76, R84). Read only.
-import { and, desc, eq, sql } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import type { Viewer } from "../auth/viewer";
 import { appointment, barber, notification } from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
+import { microsOf, pastCursor } from "./cursor";
 import { maskName, type MaskedName } from "./mask";
 import type { Database } from "./offer";
 
@@ -25,25 +26,6 @@ export type NoticesPage = {
 };
 export type NoticesResult = { status: "not_allowed" } | ({ status: "found" } & NoticesPage);
 
-// "<microseconds since 1970>.<id>" of the last notice shown. Not a Date, which only goes down to
-// the millisecond: the comparison would repeat or skip notices. 16 digits always fit a timestamp
-const cursorFormat = /^(\d{1,16})\.([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/;
-const micros = sql<string>`(extract(epoch from ${notification.createdAt}) * 1000000)::bigint::text`;
-
-// The WhatsApp and the e-mail of one booking have the same instant, so the id decides between them,
-// here and in the order. "after" comes from the address bar: anything malformed is the first page
-const readCursor = (after: unknown) =>
-  typeof after === "string" ? cursorFormat.exec(after) : null;
-// For the screen: a page that is not the first one says other words when it is empty
-export const isNoticeCursor = (after: unknown) => readCursor(after) !== null;
-
-function olderThan(after: unknown) {
-  const cursor = readCursor(after);
-  if (!cursor) return undefined;
-  const instant = sql`timestamptz 'epoch' + ${cursor[1]}::bigint * interval '1 microsecond'`;
-  return sql`(${notification.createdAt}, ${notification.id}) < (${instant}, ${cursor[2]}::uuid)`;
-}
-
 // Instead of an offset, the page starts after the last notice seen: one that arrives in the
 // meantime goes to the top, and moves nothing. One query, whatever the number of notices.
 const noticesQuery = (
@@ -64,12 +46,18 @@ const noticesQuery = (
         startsAt: appointment.startsAt,
       },
       name: { first: appointment.customerFirstName, last: appointment.customerLastName },
-      cursor: { micros, id: notification.id },
+      cursor: { micros: microsOf(notification.createdAt), id: notification.id },
     })
     .from(notification)
     .innerJoin(appointment, eq(appointment.id, notification.appointmentId))
     .innerJoin(barber, eq(barber.id, appointment.barberId))
-    .where(and(failedOnly ? eq(notification.status, "failed") : undefined, olderThan(after)))
+    .where(
+      and(
+        failedOnly ? eq(notification.status, "failed") : undefined,
+        // The WhatsApp and the e-mail of one booking have the same instant: the id decides
+        pastCursor(notification.createdAt, notification.id, after),
+      ),
+    )
     .orderBy(desc(notification.createdAt), desc(notification.id))
     .limit(pageSize + 1); // one more, only to know whether there is another page
 
