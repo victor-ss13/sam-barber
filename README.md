@@ -1,6 +1,6 @@
 # SAM Barber
 
-Online booking for a fictional barbershop in Brazil: a portfolio demo, in Portuguese.
+Online booking for a fictional barbershop in Brazil: a portfolio demo, in Portuguese. A customer books without an account; the staff has the agenda, the records and the time off; and anyone can walk into the staff area of the demo without a password.
 
 Next.js (App Router), TypeScript, SCSS Modules, PostgreSQL 18, Drizzle and Better Auth.
 
@@ -14,7 +14,7 @@ npm ci
 npm run env:create
 ```
 
-`env:create` writes `.env` with new secrets and never replaces an existing one. `.env.example` explains each variable.
+`env:create` writes `.env` with new secrets, with the demo on, and never replaces an existing one. `.env.example` explains each variable.
 
 Then give it a database, one of two ways.
 
@@ -38,10 +38,30 @@ The tests erase the database of `TEST_DATABASE_URL`.
 ```sh
 npm run db:migrate
 npm run db:create-admin
+npm run db:demo-init
 npm run dev
 ```
 
+`db:demo-init` erases the database (only the real admins stay), writes the example and marks the database as one of the demo. It asks for the name of the database and only runs in a terminal. Without the demo, skip it and remove `DEMO_MODE` from `.env`.
+
 The site runs at http://localhost:3000 and the staff area at http://localhost:3000/equipe. Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from your `.env`.
+
+## The public demo
+
+| Variable      | What it is for                                                                     |
+| ------------- | ---------------------------------------------------------------------------------- |
+| `DEMO_MODE`   | `on` turns the demo on. Without the line it is off; any other value stops the app. |
+| `CRON_SECRET` | Opens the route of the daily cleaning, 32 characters or more.                      |
+
+With the demo on, the home page has "Ver como admin" and "Ver como barbeiro": two users of the demo, without a password, for 2 hours. They use the agenda and the time off and only see the records. Bookings and codes have a daily limit for each visitor, and the code of the customer is shown on the screen, because nothing is sent.
+
+Once a day `vercel.json` calls `GET /api/demo/reset`, with `Authorization: Bearer <CRON_SECRET>`. In one transaction it locks the tables, erases what the day left (only the real admins stay, still signed in) and writes the example again. Pages can still be read meanwhile, and writes wait. It only runs on a database that `db:demo-init` marked, and not twice within an hour. A call that fails changes nothing, and the next one is the next day. To run it by hand:
+
+```sh
+curl -H "Authorization: Bearer <CRON_SECRET>" http://localhost:3000/api/demo/reset
+```
+
+With the demo off, the entries, the codes of the customer and the cleaning are all closed.
 
 ## Day to day
 
@@ -67,9 +87,12 @@ The tables of Better Auth are generated: see the comment at the top of `scripts/
 | Design rules                          | `DESIGN.md`      |
 | Pages and API routes                  | `src/app/`       |
 | Server code, without Next.js          | `src/server/`    |
+| Public demo: example, cleaning, limit | `src/server/demo/` |
 | Text                                  | `src/i18n/`      |
 | Colors, type and spacing              | `src/styles/`    |
+| Shared components                     | `src/components/` |
 | Migrations                            | `drizzle/`       |
+| Command line                          | `scripts/`       |
 | Tests                                 | `tests/`         |
 | Credits                               | `CREDITS.md`     |
 
@@ -91,7 +114,7 @@ npm test
 docker build -t sam-barber .
 ```
 
-The image gets no secret at build time. At run time it needs `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`. It does not run migrations.
+The image gets no secret at build time. At run time it needs `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`, and for the demo also `DEMO_MODE` and `CRON_SECRET`. It does not run migrations, and nothing in it calls the cleaning.
 
 ## Problems
 
@@ -101,7 +124,9 @@ The image gets no secret at build time. At run time it needs `DATABASE_URL`, `BE
 
 Only `main` is published, on Vercel, with the database on Neon. Both run in São Paulo (`gru1` in `vercel.json`). Other branches are not deployed: `**` also covers names with a slash, and `main` stays on because a branch that matches a rule set to `true` is deployed.
 
-Variables required in Production: `DATABASE_URL` (the address with the pooler), `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`.
+Variables required in Production: `DATABASE_URL` (the address with the pooler), `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`; for the demo, also `DEMO_MODE` and `CRON_SECRET`. Without `DEMO_MODE` the customer gets no code to sign in.
+
+The first time the demo is published: apply the migrations, then run `npm run db:demo-init` once against the direct address, set as `DATABASE_URL` in the same way as below, with `DEMO_MODE=on`.
 
 To change the database:
 
