@@ -499,3 +499,73 @@
   color: var(--color-text);
   font-weight: 600;
 }
+
+// A value shown in a form, not typed
+.value {
+  margin-block: var(--space-16);
+
+  dt {
+    font-size: var(--text-label);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+// The data of the account, one per line, with the way to change it
+.account {
+  margin: 0 0 var(--space-24);
+  padding: 0;
+  border-top: var(--hairline) solid var(--color-line-strong);
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-16);
+    padding-block: var(--space-12);
+    border-bottom: var(--hairline) solid var(--color-line-strong);
+    overflow-wrap: anywhere;
+  }
+
+  li > span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+// A state said in words, with a mark that is not only its color
+.unconfirmed {
+  padding-left: var(--space-8);
+  border-left: var(--rule-accent) solid var(--color-text);
+  font-size: var(--text-label);
+}
+
+.remove {
+  margin-top: var(--space-48);
+  padding-top: var(--space-16);
+  border-top: var(--hairline) solid var(--color-line);
+}
+
+.danger {
+  color: var(--color-error);
+}
+
+// The invitation to create an account, after the list of the phone
+.keep {
+  margin-block: var(--space-48) var(--space-24);
+
+  h2 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+}
