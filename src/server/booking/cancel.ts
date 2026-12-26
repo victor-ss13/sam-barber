@@ -1,9 +1,9 @@
-// The cancellation by the customer (R6, R68 to R70). Whoever has the code of the link may cancel:
-// the code is the only proof, and nothing else from the browser says which appointment it is.
-import { eq } from "drizzle-orm";
+// The cancellation by the customer (R6, R68 to R70), by either of the two entrances: the code of
+// the link, or the access opened with a code by phone. Each one only says which rows it may reach.
+import { eq, type SQL } from "drizzle-orm";
 import { appointment, appointmentEvent } from "../db/business-schema";
 import { withoutDetails } from "../db/errors";
-import { readByHash, type PublicAppointment } from "./appointment";
+import { readById, type PublicAppointment } from "./appointment";
 import { isShortNotice } from "./calendar";
 import { hashLinkCode, isLinkCode } from "./link-code";
 import type { Database } from "./offer";
@@ -15,15 +15,20 @@ export type CancelResult =
   | { status: "closed"; appointment: PublicAppointment } // completed or no-show
   | { status: "not_found" }; // malformed or unknown code
 
-// "now" is when the request arrived (R69)
+// Whoever has the code of the link may cancel: the code is the only proof, and nothing else from
+// the browser says which appointment it is
 export async function cancelByCustomer(
   db: Database,
   code: string,
   now: Date,
 ): Promise<CancelResult> {
   if (!isLinkCode(code)) return { status: "not_found" };
-  const hash = hashLinkCode(code);
+  return cancelAsCustomer(db, eq(appointment.cancelTokenHash, hashLinkCode(code)), now);
+}
 
+// "which" is the whole proof: it goes into the WHERE of the lock, so the row of someone else is
+// neither read nor locked. "now" is when the request arrived (R69)
+export async function cancelAsCustomer(db: Database, which: SQL, now: Date): Promise<CancelResult> {
   try {
     return await db.transaction(async (tx): Promise<CancelResult> => {
       // Simultaneous requests form a queue here, and each one reads the state that the one before
@@ -35,13 +40,13 @@ export async function cancelByCustomer(
           startsAt: appointment.startsAt,
         })
         .from(appointment)
-        .where(eq(appointment.cancelTokenHash, hash))
+        .where(which)
         .for("update");
       if (!locked) return { status: "not_found" };
 
       const answer = async (status: "canceled" | "too_late" | "closed") => ({
         status,
-        appointment: (await readByHash(tx, hash))!.view,
+        appointment: (await readById(tx, locked.id))!,
       });
       switch (locked.status) {
         case "canceled_by_customer":

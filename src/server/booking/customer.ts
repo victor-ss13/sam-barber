@@ -33,7 +33,6 @@ export const randomExamplePhone = () => examplePhones + String(randomInt(10_000)
 export const formatPhone = (phone: string) =>
   phone.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
 
-// Accepts what people write around the digits: parentheses, spaces and hyphens
 function phoneError(digits: string): CustomerErrors["phone"] {
   if (!digits) return "required";
   if (!/^\d{11}$/.test(digits)) return "invalid";
@@ -48,19 +47,25 @@ function emailError(email: string): CustomerErrors["email"] {
 
 const asText = (value: unknown) => (typeof value === "string" ? value : "");
 
+// Accepts what people write around the digits: parentheses, spaces and hyphens. R66
+export function parsePhone(input: unknown) {
+  const phone = asText(input).replace(/[\s()-]/g, "");
+  return { phone, error: phoneError(phone) };
+}
+
 export function parseCustomer(
   input: CustomerInput,
 ): { ok: true; customer: Customer } | { ok: false; errors: CustomerErrors } {
   const firstName = nameSchema.safeParse(input.firstName);
   const lastName = nameSchema.safeParse(input.lastName);
-  const phone = asText(input.phone).replace(/[\s()-]/g, "");
+  const { phone, error: wrongPhone } = parsePhone(input.phone);
   const email = asText(input.email).trim().toLowerCase();
 
   const errors: CustomerErrors = {
     // The message of each issue is the error code
     firstName: firstName.error?.issues[0].message as NameError | undefined,
     lastName: lastName.error?.issues[0].message as NameError | undefined,
-    phone: phoneError(phone),
+    phone: wrongPhone,
     email: emailError(email),
   };
   if (!firstName.success || !lastName.success || errors.phone || errors.email) {
