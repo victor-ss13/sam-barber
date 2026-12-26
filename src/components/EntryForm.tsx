@@ -1,18 +1,21 @@
 "use client";
 
-import { unstable_rethrow } from "next/navigation";
-import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
-import type { CodeAnswer, verifyCodeAction } from "@/app/(default)/entrar/actions";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { CodeAnswer } from "@/app/(default)/entrar/actions";
+import { AskAgain, CodeField, SimulatedMessage } from "@/components/CodeParts";
 import { ErrorMessage } from "@/components/ErrorMessage";
 import { Field } from "@/components/Field";
+import { useCountdown, useSend } from "@/components/use-send";
 import type { Dictionary } from "@/i18n/pt";
-import styles from "./Booking.module.scss";
+
+export type Channel = "phone" | "email";
 
 type EntryFormProps = {
-  request: (phone: string) => Promise<CodeAnswer>;
-  verify: (phone: string, code: string) => ReturnType<typeof verifyCodeAction>;
-  ended: boolean;
-  simulated: string;
+  request: (channel: Channel, contact: string) => Promise<CodeAnswer>;
+  verify: (channel: Channel, contact: string, code: string) => Promise<{ error: string }>;
+  // What happened before arriving here
+  notice?: string;
+  simulated: Record<Channel, string>;
   // Only the texts that this form shows
   labels: Pick<
     Dictionary["customer"]["entry"],
@@ -29,67 +32,56 @@ type EntryFormProps = {
     | "entering"
     | "again"
     | "againIn"
-    | "ended"
     | "unknown"
     | "noScript"
+    | "byEmail"
+    | "byPhone"
+    | "emailText"
+    | "email"
+    | "emailHint"
+    | "emailCodeText"
   >;
 };
 
-const clock = (seconds: number) =>
-  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
-// Two steps on the same page. The phone and the code stay here: not in the address, not in the
+// Two steps on the same page. The contact and the code stay here: not in the address, not in the
 // storage of the browser. Reloading goes back to the first step
-export function EntryForm({ request, verify, ended, simulated, labels }: EntryFormProps) {
-  const [phone, setPhone] = useState("");
+export function EntryForm({ request, verify, notice, simulated, labels }: EntryFormProps) {
+  const [channel, setChannel] = useState<Channel>("phone");
+  const [contact, setContact] = useState("");
   const [code, setCode] = useState("");
   const [message, setMessage] = useState(""); // empty: still on the first step
-  const [left, setLeft] = useState(0); // seconds until another code may be asked
-  const [phoneError, setPhoneError] = useState("");
-  const [problem, setProblem] = useState<{ text: string } | null>(null);
-  const [pending, startTransition] = useTransition();
-  const sending = useRef(false);
-  const alert = useRef<HTMLDivElement>(null);
-  const title = useRef<HTMLHeadingElement>(null);
-  const codeField = useRef<HTMLDivElement>(null);
+  const [contactError, setContactError] = useState("");
+  const [left, setLeft] = useCountdown();
+  const { send, pending, problem, setProblem, alert } = useSend(labels.unknown);
+  const codeForm = useRef<HTMLFormElement>(null);
+  const contactForm = useRef<HTMLFormElement>(null);
+  const switched = useRef(false);
 
   useEffect(() => {
-    if (problem) alert.current?.focus();
-  }, [problem]);
+    if (contactError) contactForm.current?.querySelector("input")?.focus();
+  }, [contactError]);
   useEffect(() => {
-    if (phoneError) document.getElementById("phone")?.focus();
-  }, [phoneError]);
-  useEffect(() => {
-    if (message) codeField.current?.querySelector("input")?.focus();
+    if (message) codeForm.current?.querySelector("input")?.focus();
   }, [message]);
+  // The link that had the focus gave place to the other one: it goes to the new field
   useEffect(() => {
-    if (left <= 0) return;
-    const timer = setTimeout(() => setLeft(left - 1), 1000);
-    return () => clearTimeout(timer);
-  }, [left]);
+    if (switched.current) contactForm.current?.querySelector("input")?.focus();
+  }, [channel]);
 
-  function send(task: () => Promise<void>) {
-    // A second click arrives before "pending" is on the screen
-    if (sending.current) return;
-    sending.current = true;
+  const byPhone = channel === "phone";
+
+  function other() {
+    switched.current = true;
+    setChannel(byPhone ? "email" : "phone");
+    setContact("");
+    setContactError("");
     setProblem(null);
-    startTransition(async () => {
-      try {
-        await task();
-      } catch (failure) {
-        // The redirect after entering is an answer, not a lost one
-        unstable_rethrow(failure);
-        setProblem({ text: labels.unknown });
-      } finally {
-        sending.current = false;
-      }
-    });
   }
 
   const askCode = () =>
     send(async () => {
-      const answer = await request(phone);
-      setPhoneError(answer.status === "invalid" ? answer.error : "");
+      const answer = await request(channel, contact);
+      setContactError(answer.status === "invalid" ? answer.error : "");
       if (answer.status === "sent") {
         setMessage(answer.message);
         setCode("");
@@ -102,93 +94,76 @@ export function EntryForm({ request, verify, ended, simulated, labels }: EntryFo
 
   const check = () =>
     send(async () => {
-      const answer = await verify(phone, code);
+      const answer = await verify(channel, contact, code);
       if (answer?.error) setProblem({ text: answer.error });
     });
+
+  const submit = (action: () => void) => (event: FormEvent) => {
+    event.preventDefault();
+    action();
+  };
 
   return (
     <>
       <noscript>
         <p>{labels.noScript}</p>
       </noscript>
-      {ended && !message ? <p>{labels.ended}</p> : null}
-      <h1 ref={title}>{message ? labels.codeTitle : labels.title}</h1>
-      <p>{message ? labels.codeText : labels.text}</p>
-      {message ? (
-        <section className={styles.message} aria-labelledby="simulated">
-          <h2 id="simulated">{simulated}</h2>
-          <p>{message}</p>
-        </section>
-      ) : null}
+      {notice && !message ? <p>{notice}</p> : null}
+      <h1>{message ? labels.codeTitle : labels.title}</h1>
+      <p>
+        {message
+          ? byPhone
+            ? labels.codeText
+            : labels.emailCodeText
+          : byPhone
+            ? labels.text
+            : labels.emailText}
+      </p>
+      {message ? <SimulatedMessage title={simulated[channel]} text={message} /> : null}
       <div ref={alert} tabIndex={-1}>
-        <ErrorMessage>{pending ? undefined : problem?.text}</ErrorMessage>
+        <ErrorMessage>{problem}</ErrorMessage>
       </div>
 
       {/* method="post" and fields without a name: without JavaScript nothing goes into the address */}
       {message ? (
-        <form
-          method="post"
-          onSubmit={(event: FormEvent) => {
-            event.preventDefault();
-            check();
-          }}
-          noValidate
-        >
-          <div ref={codeField}>
-            {/* No maxLength: it would cut a code pasted with a space */}
-            <Field
-              id="code"
-              label={labels.code}
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              readOnly={pending}
-              aria-required="true"
-              value={code}
-              onChange={(event) => setCode(event.target.value)}
-            />
-          </div>
+        <form ref={codeForm} method="post" onSubmit={submit(check)} noValidate>
+          <CodeField
+            id="code"
+            label={labels.code}
+            value={code}
+            onChange={setCode}
+            pending={pending}
+          />
           <button type="submit" className="button" aria-disabled={pending}>
             {pending ? labels.entering : labels.enter}
           </button>
-          {left > 0 ? (
-            // The count is not read by a screen reader at every second
-            <p>
-              {labels.againIn} {clock(left)}
-            </p>
-          ) : (
-            <p>
-              <button type="button" className="link-tap" onClick={askCode}>
-                {labels.again}
-              </button>
-            </p>
-          )}
+          <AskAgain left={left} label={labels.again} waiting={labels.againIn} onAsk={askCode} />
         </form>
       ) : (
-        <form
-          method="post"
-          onSubmit={(event: FormEvent) => {
-            event.preventDefault();
-            askCode();
-          }}
-          noValidate
-        >
-          <Field
-            id="phone"
-            label={labels.phone}
-            hint={labels.phoneHint}
-            error={phoneError || undefined}
-            type="tel"
-            autoComplete="off"
-            readOnly={pending}
-            aria-required="true"
-            value={phone}
-            onChange={(event) => setPhone(event.target.value)}
-          />
-          <button type="submit" className="button" aria-disabled={pending}>
-            {pending ? labels.sending : labels.send}
-          </button>
-        </form>
+        <>
+          <form ref={contactForm} method="post" onSubmit={submit(askCode)} noValidate>
+            <Field
+              id={channel}
+              label={byPhone ? labels.phone : labels.email}
+              hint={byPhone ? labels.phoneHint : labels.emailHint}
+              error={contactError || undefined}
+              type={byPhone ? "tel" : "email"}
+              autoComplete="off"
+              readOnly={pending}
+              aria-required="true"
+              value={contact}
+              onChange={(event) => setContact(event.target.value)}
+            />
+            <button type="submit" className="button" aria-disabled={pending}>
+              {pending ? labels.sending : labels.send}
+            </button>
+          </form>
+          <p>
+            <button type="button" className="link-tap" onClick={other}>
+              {byPhone ? labels.byEmail : labels.byPhone}
+            </button>
+          </p>
+        </>
       )}
       <p role="status" className="sr-only">
         {pending ? (message ? labels.entering : labels.sending) : ""}

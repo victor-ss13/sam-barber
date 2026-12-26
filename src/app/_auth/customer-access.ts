@@ -1,19 +1,19 @@
 // The cookie of the customer who entered with a code. It only holds the random value of the access:
-// the phone, the deadline and everything else is read from the database
+// the phone or the account, the deadline and everything else is read from the database
 import { cookies } from "next/headers";
 import { redirect, RedirectType } from "next/navigation";
-import { accessMinutes } from "@/server/customer/access";
 
 const name = "sam_barber_access";
 
 export const readAccessToken = async () => (await cookies()).get(name)?.value;
 
-export async function saveAccessToken(token: string) {
+// The cookie lasts as long as the access: 30 minutes without an account, 30 days with one
+export async function saveAccessToken(token: string, maxAgeSeconds: number) {
   (await cookies()).set(name, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
-    maxAge: accessMinutes * 60,
+    maxAge: maxAgeSeconds,
     path: "/",
   });
 }

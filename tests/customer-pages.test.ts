@@ -81,12 +81,12 @@ async function booked(time: string, phone = mine) {
   return rows[0].id as string;
 }
 async function codeFor(phone: string) {
-  const answer = await requestCodeAction(phone);
+  const answer = await requestCodeAction("phone", phone);
   if (answer.status !== "sent") throw new Error(answer.status);
   return answer.message.match(/\d{6}/)![0];
 }
 async function enter(phone = mine) {
-  await expect(verifyCodeAction(phone, await codeFor(phone))).rejects.toThrow(
+  await expect(verifyCodeAction("phone", phone, await codeFor(phone))).rejects.toThrow(
     "redirect /meus-horarios",
   );
 }
@@ -95,7 +95,7 @@ const html = (node: React.ReactNode) =>
   renderToStaticMarkup(node as never).replaceAll("&amp;", "&");
 const entry = async (query: Record<string, string> = {}) =>
   html(await EntryPage({ searchParams: Promise.resolve(query) }));
-const list = async () => html(await MyAppointmentsPage());
+const list = async () => html(await MyAppointmentsPage({ searchParams: Promise.resolve({}) }));
 const detail = async (id: string) =>
   html(await MyAppointmentPage({ params: Promise.resolve({ id }) }));
 const status = async (id: string) =>
@@ -104,18 +104,18 @@ const private_ = /Zuleica|Quaresma|11900|90000-1111|z@example|Motivo/;
 
 describe("R37 and R45: entering", () => {
   test("R45: the message is in the answer of the request; the phone and the code are not in a page", async () => {
-    const answer = await requestCodeAction("(11) 90000-1111");
+    const answer = await requestCodeAction("phone", "(11) 90000-1111");
     expect(answer).toMatchObject({ status: "sent", seconds: 60 });
     const page = await entry();
     expect(page).toContain(pt.customer.entry.phoneHint);
     expect(page).toContain('href="/"');
     expect(page).not.toMatch(private_);
-    expect(await requestCodeAction("11900001111")).toEqual({
+    expect(await requestCodeAction("phone", "11900001111")).toEqual({
       status: "wait",
       seconds: 60,
       error: "Aguarde 60 segundos para pedir outro código.",
     });
-    expect(await requestCodeAction("11987654321")).toEqual({
+    expect(await requestCodeAction("phone", "11987654321")).toEqual({
       status: "invalid",
       error: pt.customer.entry.phoneErrors.not_example,
     });
@@ -133,13 +133,17 @@ describe("R37 and R45: entering", () => {
   test("R93: a wrong code says one sentence, and opens nothing", async () => {
     const code = await codeFor(mine);
     const wrong = code === "000000" ? "000001" : "000000";
-    expect(await verifyCodeAction(mine, wrong)).toEqual({ error: pt.customer.entry.wrong });
+    expect(await verifyCodeAction("phone", mine, wrong)).toEqual({
+      error: pt.customer.entry.wrong,
+    });
     for (const [phone, value] of [
       [theirs, code],
       [null, null],
       [{}, []],
     ]) {
-      expect(await verifyCodeAction(phone, value)).toEqual({ error: pt.customer.entry.wrong });
+      expect(await verifyCodeAction("phone", phone, value)).toEqual({
+        error: pt.customer.entry.wrong,
+      });
     }
     expect(incoming.cookies.size).toBe(0);
   });
