@@ -17,7 +17,10 @@ export const metadata: Metadata = { title: text.metaTitle };
 type Props = { searchParams?: Promise<{ fim?: string | string[] }> };
 
 export default async function EntryPage({ searchParams }: Props) {
-  if (await findAccess(getDb(), await readAccessToken(), new Date())) redirect("/meus-horarios");
+  // The cookie first: it is what tells the build that this page is made per request, before anything
+  // asks for the database, which the build does not have
+  const token = await readAccessToken();
+  if (await findAccess(getDb(), token, new Date())) redirect("/meus-horarios");
   const ended = (await searchParams)?.fim === "1";
   // Only texts: a function cannot go to the browser
   const { title, phone, phoneHint, send, sending, codeTitle, codeText, code } = text;

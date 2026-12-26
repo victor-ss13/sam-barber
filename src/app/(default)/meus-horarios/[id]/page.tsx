@@ -19,7 +19,8 @@ const text = dict.appointment;
 // One reading per request, shared by the title and the page. The access comes first: without it,
 // the answer does not depend on the id
 const load = cache(async (id: string) => {
-  const result = await findCustomerAppointment(getDb(), await readAccessToken(), id, new Date());
+  const token = await readAccessToken(); // before the database: see entrar/page.tsx
+  const result = await findCustomerAppointment(getDb(), token, id, new Date());
   if (result.status === "no_access") accessEnded();
   return result.status === "found" ? result.appointment : null;
 });

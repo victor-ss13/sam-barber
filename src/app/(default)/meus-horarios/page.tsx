@@ -18,7 +18,8 @@ const text = dict.customer.list;
 export const metadata: Metadata = { title: text.metaTitle };
 
 export default async function MyAppointmentsPage() {
-  const result = await listCustomerAppointments(getDb(), await readAccessToken(), new Date());
+  const token = await readAccessToken(); // before the database: see entrar/page.tsx
+  const result = await listCustomerAppointments(getDb(), token, new Date());
   if (result.status === "no_access") accessEnded();
 
   return (
