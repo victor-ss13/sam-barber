@@ -556,7 +556,8 @@
   border-top: var(--hairline) solid var(--color-line);
 }
 
-.danger {
+// Two classes: a plain button.link-tap takes the color of the text
+.remove .danger {
   color: var(--color-error);
 }
 
