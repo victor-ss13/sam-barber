@@ -25,27 +25,33 @@ test("the migrations create the database from nothing", async () => {
     "rate_limit",
     "service",
     "session",
+    "time_off",
     "user",
     "verification",
     "working_hours",
   ]);
 });
 
-test("0004 goes over a database with appointments, and the code before it still works", async () => {
-  const pool = getPool();
-  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+// The database as it was before the migration of that number
+async function migrateBefore(index: number) {
   const folder = await mkdtemp(join(tmpdir(), "sam-barber-migrations-"));
   try {
-    // The migrations as they were before this one
     await cp("drizzle", folder, { recursive: true });
     const journalPath = join(folder, "meta", "_journal.json");
     const journal = JSON.parse(await readFile(journalPath, "utf8"));
-    journal.entries = journal.entries.filter((entry: { idx: number }) => entry.idx < 4);
+    journal.entries = journal.entries.filter((entry: { idx: number }) => entry.idx < index);
     await writeFile(journalPath, JSON.stringify(journal));
-    await migrate(drizzle(pool), { migrationsFolder: folder });
+    await migrate(drizzle(getPool()), { migrationsFolder: folder });
   } finally {
     await rm(folder, { recursive: true });
   }
+}
+
+test("0004 goes over a database with appointments, and the code before it still works", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  // The migrations as they were before this one
+  await migrateBefore(4);
 
   await pool.query(`insert into barber (name) values ('Caio');
     insert into service (name, duration_minutes, price_cents) values ('Corte', 60, 5000)`);
@@ -94,5 +100,47 @@ test("0004 goes over a database with appointments, and the code before it still 
     "update appointment set status = 'canceled_by_customer' where status = 'scheduled'",
   );
   // Leaves the database as the other files expect it
+  await rebuildDatabase(process.env.DATABASE_URL!);
+});
+
+test("0005 goes over a database at 0004 with data and changes no existing row", async () => {
+  const pool = getPool();
+  await pool.query("drop schema drizzle cascade; drop schema public cascade; create schema public");
+  await migrateBefore(5);
+  await pool.query(`insert into barber (name) values ('Caio');
+    insert into service (name, duration_minutes, price_cents) values ('Corte', 60, 5000);
+    insert into working_hours (barber_id, weekday, position, starts_at, ends_at)
+      select id, 1, 1, '09:00', '18:00' from barber;
+    insert into appointment (barber_id, service_id, service_name, price_cents, starts_at, ends_at,
+        customer_first_name, customer_last_name, customer_phone, cancel_token_hash)
+      select b.id, s.id, 'Corte', 5000, '2027-01-05 13:00Z', '2027-01-05 14:00Z', 'Pessoa',
+        'Exemplo', '11900000000', repeat('a', 64) from barber b, service s;
+    insert into appointment_event (appointment_id, to_status, actor)
+      select id, 'scheduled', 'customer' from appointment;
+    insert into notification (appointment_id, channel, kind, status)
+      select id, 'whatsapp', 'booked', 'simulated' from appointment`);
+  const state = async () => {
+    const tables = ["barber", "service", "working_hours", "appointment", "appointment_event"];
+    const rows = [];
+    for (const table of [...tables, "notification"]) {
+      rows.push((await pool.query(`select * from ${table}`)).rows);
+    }
+    // The constraints and indexes of the tables that already existed
+    const { rows: shape } = await pool.query(
+      `select conrelid::regclass::text as on_table, conname, pg_get_constraintdef(oid) as definition
+       from pg_constraint where connamespace = 'public'::regnamespace
+         and conrelid <> coalesce(to_regclass('time_off'), 0) order by 1, 2`,
+    );
+    return { rows, shape };
+  };
+  const before = await state();
+
+  await runMigrations(process.env.DATABASE_URL!);
+
+  expect(await state()).toEqual(before);
+  const { rows } = await pool.query(
+    "select conname from pg_constraint where conname like 'time_off%'",
+  );
+  expect(rows.map((row) => row.conname)).toContain("time_off_barber_overlap");
   await rebuildDatabase(process.env.DATABASE_URL!);
 });

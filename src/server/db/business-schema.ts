@@ -243,3 +243,29 @@ export const notification = pgTable(
     check("notification_status_check", oneOf("status", ["simulated", "sent", "failed"])),
   ],
 );
+
+// R85 to R89. Whole days are stored from midnight to midnight of São Paulo. R87 is enforced by
+// "time_off_barber_overlap", an exclusion constraint written by hand in drizzle/0005_time_off.sql,
+// which db:generate does not see: a migration that recreates this table must bring it back.
+export const timeOff = pgTable(
+  "time_off",
+  {
+    id: uuid("id")
+      .default(sql`pg_catalog.gen_random_uuid()`)
+      .primaryKey(),
+    barberId: uuid("barber_id")
+      .notNull()
+      .references(() => barber.id, { onDelete: "restrict" }),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  () => [
+    check("time_off_order_check", sql`starts_at < ends_at`),
+    check(
+      "time_off_quarter_hour_check",
+      sql`starts_at = date_bin('15 minutes', starts_at, timestamptz '2000-01-01 00:00:00+00')
+        and ends_at = date_bin('15 minutes', ends_at, timestamptz '2000-01-01 00:00:00+00')`,
+    ),
+  ],
+);

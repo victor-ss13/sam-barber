@@ -91,6 +91,7 @@ export async function wipeAppointments() {
 }
 export async function wipe() {
   await wipeAppointments();
+  await sql("delete from time_off");
   await sql("delete from working_hours");
   await sql("delete from barber");
   await sql("delete from service");
