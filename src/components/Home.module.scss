@@ -1,0 +1,304 @@
+@use "../styles/mixins" as *;
+
+// The home page: header, the price list next to the title, the sections and the closing
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+  min-height: var(--header-h);
+  padding-block: var(--space-8);
+}
+
+.links {
+  display: none;
+  flex-wrap: wrap;
+  column-gap: var(--space-24);
+  font-weight: 500;
+
+  a {
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @include from(lg) {
+    display: flex;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.phoneNav {
+  position: relative;
+
+  @include from(lg) {
+    display: none;
+  }
+}
+
+.menu {
+  summary {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  > div {
+    position: absolute;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 12rem;
+    margin-top: var(--space-4);
+    padding: var(--space-8) var(--space-16);
+    border: var(--hairline) solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font-weight: 500;
+  }
+}
+
+// On a phone the button of the first screen is right below: the header keeps only "Menu"
+.headerBook {
+  display: none;
+
+  @include from(md) {
+    display: block;
+  }
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-48);
+  padding-block: var(--space-24) var(--section-pad);
+
+  h1 {
+    margin-block: 0 var(--space-16);
+
+    span {
+      display: block;
+    }
+  }
+
+  h2 {
+    margin-block: 0 var(--space-16);
+  }
+
+  > * {
+    min-width: 0;
+  }
+
+  @include from(lg) {
+    grid-template-columns: minmax(0, 32.5rem) minmax(0, 1fr);
+    gap: var(--space-64);
+    padding-top: var(--space-64);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-top: var(--space-24);
+
+  :global(.button) {
+    width: 100%;
+  }
+
+  @include from(md) {
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    :global(.button) {
+      width: auto;
+    }
+  }
+}
+
+.prices {
+  margin: 0;
+  padding: 0;
+  border-top: var(--hairline) solid var(--color-line-strong);
+  list-style: none;
+
+  li {
+    border-bottom: var(--hairline) solid var(--color-line-strong);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-16);
+    min-height: var(--space-64);
+    padding: var(--space-12) var(--space-8);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-surface);
+    }
+
+    svg {
+      flex: none;
+    }
+  }
+}
+
+.service {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  color: var(--color-muted);
+  font-size: var(--text-label);
+  font-weight: 400;
+}
+
+.price {
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: var(--text-price);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+// Title on the left and content aligned with the price list, on desktop
+.section {
+  padding-block: var(--section-pad);
+  border-top: var(--hairline) solid var(--color-line);
+
+  > div {
+    display: grid;
+    gap: var(--space-24);
+
+    > * {
+      min-width: 0;
+    }
+
+    @include from(lg) {
+      grid-template-columns: minmax(0, 32.5rem) minmax(0, 1fr);
+      gap: var(--space-64);
+    }
+  }
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.barbers,
+.steps {
+  display: grid;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barbers li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+
+  > div {
+    min-width: 0;
+  }
+}
+
+.initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-64);
+  height: var(--space-64);
+  border: var(--hairline) solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: var(--text-h3);
+  font-weight: 600;
+}
+
+.closing {
+  padding-block: var(--section-pad);
+  background: var(--color-surface);
+  text-align: center;
+
+  :global(.container) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  :global(.button) {
+    @include from(md) {
+      min-width: 16rem;
+    }
+  }
+
+  // Full width on phones, like every filled button
+  :global(#book-last) {
+    width: 100%;
+
+    @include from(md) {
+      width: auto;
+    }
+  }
+}
+
+.wordmark {
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-size: var(--text-wordmark);
+  font-weight: 600;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  padding-block: var(--space-32);
+  color: var(--color-muted);
+  font-size: var(--text-label);
+}
+
+.fixed {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  visibility: hidden;
+  padding: var(--space-12) var(--gutter);
+  border-top: var(--hairline) solid var(--color-line);
+  background: var(--color-bg);
+
+  &[data-shown] {
+    visibility: visible;
+  }
+
+  @include from(md) {
+    display: none;
+  }
+}
+
+// What takes the focus stays above that button
+:global(html):has(.fixed[data-shown]) {
+  scroll-padding-bottom: var(--space-96);
+}

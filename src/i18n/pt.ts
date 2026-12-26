@@ -46,6 +46,14 @@ function monthTitle(first: string, last: string) {
   return capitalize(`${monthOf(first)}${year} e ${end}`);
 }
 
+// "terça a sábado", "segunda, quarta e sexta"
+function barberDays(days: number[]) {
+  const names = days.map((day) => weekdays[day]);
+  const run = days.length > 2 && days.every((day, i) => i === 0 || day === days[i - 1] + 1);
+  if (run) return `${names[0]} a ${names.at(-1)}`;
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names.join("");
+}
+
 export const pt = {
   meta: {
     title: "SAM Barber",
@@ -59,9 +67,31 @@ export const pt = {
     notice: "Site de demonstração. Esta barbearia não existe.",
   },
   home: {
-    title: "SAM Barber",
+    navLabel: "Seções",
+    menu: "Menu",
+    links: { services: "Serviços", barbers: "Barbeiros", place: "Onde fica" },
+    mine: "Meus horários",
     book: "Agendar horário",
-    mine: "Ver meus horários",
+    // Two sentences, each in its own line (DESIGN.md)
+    title: ["Escolha o horário.", "O resto é na cadeira."],
+    support: "Marque seu corte em poucos passos, sem criar conta.",
+    seeServices: "Ver serviços e preços",
+    services: "Serviços e preços",
+    noServices: "Nenhum serviço disponível no momento.",
+    barbers: "Quem atende",
+    // Weekdays of a barber, 0 is Sunday: a run reads "terça a sábado"
+    days: (days: number[]) => barberDays(days),
+    how: "Como funciona",
+    steps: [
+      { title: "Escolha", text: "Serviço, barbeiro e horário." },
+      { title: "Confirme", text: "Só nome e celular. Sem criar conta." },
+      { title: "Receba o link", text: "Se precisar, cancele por ele até 2 horas antes." },
+    ],
+    place: "Horário e local",
+    hours: "Terça a sexta, das 9h às 20h. Sábado, das 9h às 18h.",
+    address: "Rua de exemplo, 100. Endereço fictício.",
+    closing: "Agende seu horário",
+    footer: "Projeto de portfólio. Nenhum agendamento é real.",
   },
   // The entrance of the customer with a code (R37) and what it opens
   customer: {
