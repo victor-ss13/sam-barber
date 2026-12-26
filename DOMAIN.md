@@ -128,6 +128,14 @@ Regras do negócio da barbearia. Aprovado em 17/12/2026. É a fonte da verdade p
 - **R94.** Sem conta, a lista mostra os agendamentos com estado "Agendado" que ainda não começaram, daquele celular, tenham sido feitos pelo site ou pela equipe. Nome, celular e e-mail não aparecem.
 - **R95.** Os 30 minutos de R40 contam da validação do código e não se renovam com o uso. "Sair" encerra o acesso na hora.
 - **R96.** Para o cliente, o agendamento de outro celular e o que não existe têm a mesma resposta.
+- **R97.** Cada celular tem no máximo uma conta. Quem valida o código de um celular que tem conta entra nela, por 30 dias contados da entrada, sem renovar com o uso. "Sair" encerra só aquele aparelho.
+- **R98.** Ao ser criada, a conta recebe os agendamentos daquele celular com estado "Agendado" que ainda não começaram. Depois, recebe todo agendamento novo com o celular dela, feito pelo site ou pela equipe, com ou sem entrar na conta.
+- **R99.** "Próximos" são os "Agendado" que ainda não começaram. "Anteriores" são os que já começaram e não foram cancelados; o que ainda não teve resultado aparece sem estado. "Cancelados" são os cancelados pelo cliente ou pela barbearia.
+- **R100.** Quem agenda conectado usa sempre o celular da conta. Nome e e-mail vêm preenchidos e podem ser mudados só naquele agendamento, sem alterar a conta.
+- **R101.** Ao trocar o celular da conta, os agendamentos dela que ainda não começaram e estão "Agendado" passam para o número novo, e os do número novo entram na conta. Os outros aparelhos são desconectados. Número que já tem conta é recusado. Passar do limite de R28 com a troca não cancela nada.
+- **R102.** O e-mail da conta só é trocado depois de confirmado por código. Um e-mail confirmado pertence a uma única conta; e-mail não confirmado não reserva o endereço.
+- **R103.** Excluir a conta apaga nome, sobrenome, celular e e-mail dela e desconecta todos os aparelhos. Os agendamentos continuam na agenda da barbearia, como foram feitos. Criar outra conta depois não traz o histórico de volta.
+- **R104.** Um código serve só para o que foi pedido (entrar, confirmar e-mail ou trocar de número), e só para a conta que pediu. Os limites de R38 contam todos os códigos daquele contato, juntos.
 
 ### Só para a demo pública
 
@@ -168,23 +176,23 @@ erDiagram
   APPOINTMENT ||--o{ NOTIFICATION : "gera"
   APPOINTMENT ||--o{ APPOINTMENT_EVENT : "registra"
   USER |o--o| BARBER : "acessa como"
-  USER ||--o| CUSTOMER_ACCOUNT : "acessa como"
-  VERIFICATION_CODE }o..o{ CUSTOMER_ACCESS : "abre, sem conta"
+  VERIFICATION_CODE }o..o{ CUSTOMER_ACCESS : "abre"
+  CUSTOMER_ACCOUNT |o--o{ CUSTOMER_ACCESS : "entra por"
   CUSTOMER_ACCOUNT |o--o{ APPOINTMENT : "reúne"
 
   USER {
     uuid id PK
-    text email UK "🔒 opcional para cliente"
-    timestamptz email_verified_at "opcional"
-    text phone UK "🔒 só cliente"
+    text email UK "🔒"
     enum role "admin, barber ou customer"
     boolean must_change_password "senha provisória"
   }
   CUSTOMER_ACCOUNT {
     uuid id PK
-    uuid user_id FK "único"
     text first_name "🔒"
     text last_name "🔒"
+    text phone UK "🔒"
+    text email "🔒 opcional; único entre os confirmados"
+    timestamptz email_confirmed_at "opcional"
     timestamptz created_at
   }
   VERIFICATION_CODE {
@@ -198,7 +206,8 @@ erDiagram
   }
   CUSTOMER_ACCESS {
     uuid id PK
-    text phone "🔒"
+    text phone "🔒 sem conta"
+    uuid account_id FK "com conta; um dos dois"
     text token_hash UK
     timestamptz created_at
     timestamptz expires_at
@@ -274,7 +283,7 @@ O banco também impede duas folgas sobrepostas do mesmo barbeiro (R87), com outr
 
 `APPOINTMENT_EVENT` guarda cada mudança de estado, com quem fez e quando.
 
-`USER` e a sessão seguem o formato do Better Auth, que pode dar outros nomes e colunas. `VERIFICATION_CODE` e `CUSTOMER_ACCESS` são tabelas próprias: quem entra por código sem conta não é um usuário (R40). O Better Auth exige e-mail em todo usuário: para a conta de cliente sem e-mail, a solução é definida na fatia da conta.
+`USER` e a sessão seguem o formato do Better Auth, que pode dar outros nomes e colunas, e são só da equipe. `CUSTOMER_ACCOUNT`, `VERIFICATION_CODE` e `CUSTOMER_ACCESS` são tabelas próprias: a conta de cliente não é um usuário do Better Auth, que exige e-mail em todo usuário e guarda o token da sessão em claro. Com tabelas separadas, uma conta de cliente nunca chega à área interna (R44).
 
 ## 6. Pendências
 
